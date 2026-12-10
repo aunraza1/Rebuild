@@ -63,3 +63,10 @@ listing. The 3D code loads when its section approaches the viewport and renders
 on scroll and resize rather than in a continuous loop. Reduced-motion preferences
 and WebGL failures retain the photograph and readable chapter content. The model
 is disposed when leaving the page. Existing routes remain available in the header.
+
+## Claude Code design workflow
+
+Start with [design/README.md](design/README.md) and invoke `/design-orchestrator` in Claude Code.
+The project includes 17 design skills, eight specialist agents, a staged architectural 3D workflow,
+and resumable design/QA records. Existing engineering standards remain in AGENTS.md;
+CLAUDE.md adds the creative workflow. This setup does not itself redesign the website.

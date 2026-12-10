@@ -3,11 +3,12 @@
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { inquiryUrl } from '@/config/contact';
 
 const chapters = [
   {
     number: '01',
-    word: 'Inspect.',
+    label: 'Inspect',
     title: 'Start with a closer look.',
     description:
       'Understand the property before handover. Plan the repairs and finishing work your home needs.',
@@ -16,7 +17,7 @@ const chapters = [
   },
   {
     number: '02',
-    word: 'Move.',
+    label: 'Move',
     title: 'Bring your life along.',
     description: 'Packing, transport and furniture placement, coordinated around your moving date.',
     href: '/services/complete-shifting',
@@ -24,14 +25,14 @@ const chapters = [
   },
   {
     number: '03',
-    word: 'Live.',
+    label: 'Live',
     title: 'Make the space your own.',
     description:
       'From the first deep clean to the last curtain fitting. Bring your move-in essentials into one plan.',
     href: '/move-in-package',
     action: 'Explore the move-in package',
   },
-];
+] as const;
 
 export function ScrollHome() {
   const rootRef = useRef<HTMLElement>(null);
@@ -42,10 +43,13 @@ export function ScrollHome() {
     const canvas = canvasRef.current;
     if (!root || !canvas) return;
     let disposed = false;
+    let initializing = false;
     let cleanup: (() => void) | undefined;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
     async function initialize() {
-      if (!root || !canvas || motion.matches) return;
+      if (!root || !canvas || motion.matches || cleanup || initializing) return;
+      initializing = true;
       try {
         const [{ createHomeScene }, { gsap }, { ScrollTrigger }] = await Promise.all([
           import('./home-scene'),
@@ -61,32 +65,60 @@ export function ScrollHome() {
           scene.resize(entry.contentRect.width, entry.contentRect.height);
           scene.render(progress);
         });
-        if (canvas?.parentElement) resize.observe(canvas.parentElement);
-        root?.setAttribute('data-scene-ready', 'true');
+        if (canvas.parentElement) resize.observe(canvas.parentElement);
+        const onContextLost = (event: Event) => {
+          event.preventDefault();
+          root.removeAttribute('data-scene-ready');
+        };
+        canvas.addEventListener('webglcontextlost', onContextLost);
         const trigger = ScrollTrigger.create({
           trigger: root,
           start: 'top top',
           end: 'bottom bottom',
           onUpdate: (self) => {
             progress = self.progress;
+            root.style.setProperty('--story-progress', progress.toFixed(4));
             scene.render(progress);
           },
         });
         const context = gsap.context(() => {
-          gsap.from('.story-kicker', { y: 16, opacity: 0, duration: 0.7, clearProps: 'all' });
+          gsap.from('.story-intro > *', {
+            y: 18,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.08,
+            ease: 'power2.out',
+            clearProps: 'all',
+          });
+          gsap.utils.toArray<HTMLElement>('.story-chapter .story-copy').forEach((copy) => {
+            gsap.from(copy, {
+              y: 28,
+              opacity: 0,
+              duration: 0.6,
+              ease: 'power2.out',
+              clearProps: 'all',
+              scrollTrigger: { trigger: copy, start: 'top 80%', once: true },
+            });
+          });
         }, root);
+        scene.render(0);
+        root.setAttribute('data-scene-ready', 'true');
         cleanup = () => {
           trigger.kill();
           context.revert();
           resize.disconnect();
+          canvas.removeEventListener('webglcontextlost', onContextLost);
           scene.dispose();
-          root?.removeAttribute('data-scene-ready');
+          root.removeAttribute('data-scene-ready');
+          root.style.removeProperty('--story-progress');
         };
-        scene.render(0);
       } catch (error) {
         console.warn('The home scene is unavailable; showing the property photograph.', error);
+      } finally {
+        initializing = false;
       }
     }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
@@ -112,7 +144,7 @@ export function ScrollHome() {
   }, []);
 
   return (
-    <section className="home-story" ref={rootRef} aria-label="From property to home">
+    <section className="home-story" ref={rootRef} aria-labelledby="home-title">
       <div className="story-stage" aria-hidden="true">
         <div className="story-photo">
           <Image
@@ -123,12 +155,40 @@ export function ScrollHome() {
             sizes="100vw"
           />
         </div>
+        <div className="story-grid" />
         <div className="story-canvas">
           <canvas ref={canvasRef} />
         </div>
-        <div className="story-orbit" />
+        <div className="story-progress">
+          <span />
+        </div>
       </div>
       <div className="story-chapters">
+        <div className="story-chapter story-chapter--intro">
+          <div className="story-copy story-intro">
+            <p className="story-kicker">Design &amp; Realty · Bahria Town Karachi</p>
+            <h1 id="home-title">
+              A new address.
+              <br />
+              <em>A better beginning.</em>
+            </h1>
+            <p>
+              From your first property inspection to the last curtain fitting. We help you find,
+              move into and care for your home.
+            </p>
+            <div className="story-actions">
+              <a className="button button--brass" href={inquiryUrl('planning my move')}>
+                Plan your move <span aria-hidden="true">↗</span>
+              </a>
+              <Link className="story-link" href="/services">
+                Explore our services <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+          <p className="story-scroll" aria-hidden="true">
+            Scroll to assemble the study ↓
+          </p>
+        </div>
         {chapters.map((chapter) => (
           <section
             className="story-chapter"
@@ -136,30 +196,22 @@ export function ScrollHome() {
             aria-labelledby={`chapter-${chapter.number}`}
           >
             <div className="story-copy">
-              <div className="story-kicker">
-                {chapter.number} / 03 <span>REBUILD · BAHRIA TOWN KARACHI</span>
-              </div>
-              {chapter.number === '01' ? (
-                <h1 id={`chapter-${chapter.number}`}>{chapter.title}</h1>
-              ) : (
-                <h2 id={`chapter-${chapter.number}`}>{chapter.title}</h2>
-              )}
+              <p className="story-kicker">
+                <span className="story-index">{chapter.number}</span> {chapter.label}
+              </p>
+              <h2 id={`chapter-${chapter.number}`}>{chapter.title}</h2>
               <p>{chapter.description}</p>
               <Link className="story-link" href={chapter.href}>
-                {chapter.action} <span aria-hidden="true">↗</span>
+                {chapter.action} <span aria-hidden="true">→</span>
               </Link>
             </div>
             <div className="story-word" aria-hidden="true">
-              {chapter.word}
-            </div>
-            <div className="story-scroll">
-              {chapter.number === '03'
-                ? 'YOUR HOME. EVERY DETAIL.'
-                : 'SCROLL TO BUILD YOUR NEXT CHAPTER ↓'}
+              {chapter.label}.
             </div>
           </section>
         ))}
       </div>
+      <p className="story-note">Illustrative architectural study — not a property listing.</p>
     </section>
   );
 }

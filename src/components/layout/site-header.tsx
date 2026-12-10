@@ -1,29 +1,36 @@
 import Link from 'next/link';
 import { whatsapp } from '@/config/contact';
 
+const navigation = [
+  { href: '/services', label: 'Services' },
+  { href: '/move-in-package', label: 'Move-in package' },
+  { href: '/contact', label: 'Contact' },
+] as const;
+
 export function SiteHeader() {
   return (
     <>
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <div className="announcement">
-        Your home. Every detail taken care of. <span>Bahria Town Karachi</span>
-      </div>
       <header className="header">
-        <Link href="/" className="brand">
-          <span className="brand-icon">R</span>
+        <Link href="/" className="brand" aria-label="Rebuild Design & Realty home">
+          <span className="brand-icon" aria-hidden="true">
+            R
+          </span>
           <span>
-            rebuild<small>Design & Realty</small>
+            rebuild<small>Design &amp; Realty</small>
           </span>
         </Link>
         <nav aria-label="Main navigation">
-          <Link href="/services">Our services</Link>
-          <Link href="/move-in-package">Move-in package</Link>
-          <Link href="/contact">Contact</Link>
+          {navigation.map((item) => (
+            <Link key={item.href} href={item.href}>
+              {item.label}
+            </Link>
+          ))}
         </nav>
         <a className="nav-cta" href={whatsapp}>
-          Let’s talk <span>↗</span>
+          Let’s talk <span aria-hidden="true">↗</span>
         </a>
       </header>
     </>
