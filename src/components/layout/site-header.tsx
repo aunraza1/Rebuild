@@ -1,11 +1,47 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { whatsapp } from '@/config/contact';
+import { Suspense } from 'react';
+import { SiteNav, type NavService } from '@/components/layout/site-nav';
+import { consultationLink } from '@/config/navigation';
+import { services } from '@/features/services/services';
 
-const navigation = [
-  { href: '/services', label: 'Services' },
-  { href: '/move-in-package', label: 'Move-in package' },
-  { href: '/contact', label: 'Contact' },
-] as const;
+const navServices: NavService[] = services.map((service) => ({
+  id: service.id,
+  href: `/services/${service.slug}`,
+  label: service.navLabel,
+  summary: service.summary,
+}));
+navServices.push({
+  id: '06',
+  href: '/real-estate',
+  label: 'Real Estate',
+  summary: 'Property buying and selling and property investment consultancy.',
+});
+
+/** Static bar shown while the route-aware navigation streams in on dynamic routes. */
+function NavFallback() {
+  return (
+    <header className="nav" data-scrolled>
+      <div className="nav-bar">
+        <Link href="/" className="nav-logo" aria-label="Rebuild Design and Realty — home">
+          <Image
+            src="/brand/rebuild-logo.png"
+            alt="Rebuild Design and Realty"
+            width={767}
+            height={264}
+            sizes="160px"
+          />
+        </Link>
+        <Link
+          className="button button--accent nav-cta nav-cta--always"
+          href={consultationLink.href}
+        >
+          {consultationLink.label}
+        </Link>
+      </div>
+    </header>
+  );
+}
 
 export function SiteHeader() {
   return (
@@ -13,26 +49,9 @@ export function SiteHeader() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <header className="header">
-        <Link href="/" className="brand" aria-label="Rebuild Design & Realty home">
-          <span className="brand-icon" aria-hidden="true">
-            R
-          </span>
-          <span>
-            rebuild<small>Design &amp; Realty</small>
-          </span>
-        </Link>
-        <nav aria-label="Main navigation">
-          {navigation.map((item) => (
-            <Link key={item.href} href={item.href}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <a className="nav-cta" href={whatsapp}>
-          Let’s talk <span aria-hidden="true">↗</span>
-        </a>
-      </header>
+      <Suspense fallback={<NavFallback />}>
+        <SiteNav services={navServices} />
+      </Suspense>
     </>
   );
 }

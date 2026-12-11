@@ -1,128 +1,94 @@
-import Image from 'next/image';
-import { ScrollHome } from '@/features/home/components/scroll-home';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ServiceGrid } from '@/features/services/components/service-grid';
-import { inquiryUrl, phone, whatsapp } from '@/config/contact';
+import { FilmHero } from '@/features/home/components/film-hero';
+import { HomeMotion } from '@/features/home/components/home-motion';
+import { ServiceShowcase } from '@/features/home/components/service-showcase';
+import { consultationLink } from '@/config/navigation';
+import { phone, phoneDisplay, whatsapp } from '@/config/contact';
+import { getService } from '@/features/services/services';
+
+export const metadata: Metadata = {
+  title: {
+    absolute:
+      'Rebuild Design & Realty — Renovation, Construction & Property Services, Bahria Town Karachi',
+  },
+  description:
+    'Renovation and interiors, property inspection, construction, property management, facility management and real estate in Bahria Town Karachi — one partner for the whole property journey.',
+  alternates: { canonical: '/' },
+};
+
+const STEPS = [
+  ['Tell us about your property', 'Location, the help you need and your timeline.'],
+  ['Agree a clear plan', 'Scope, visit where needed and a written quote.'],
+  ['One team delivers', 'Work coordinated through a single point of contact.'],
+  ['Stay informed', 'Photographs and updates until the job is done.'],
+] as const;
+
+const INDUSTRIES = getService('facility-management')?.industries ?? [];
 
 export default function Home() {
   return (
-    <>
-      <main id="main">
-        <ScrollHome />
-        <section id="services" className="section">
-          <div className="section-heading">
-            <div className="eyebrow">Your home, from start to settled</div>
-            <h2>
-              Six services.
-              <br />
-              One familiar team.
-            </h2>
+    <main id="main">
+      <FilmHero />
+      <ServiceShowcase />
+      <HomeMotion />
+
+      <section className="band band--tint" aria-labelledby="industries-title">
+        <div className="split-head">
+          <p className="eyebrow">Facility management · Industries we serve</p>
+          <h2 id="industries-title">Beyond homes, for organizations.</h2>
+          <p>
+            Manpower, housekeeping and building maintenance for the facilities that keep Karachi
+            working.
+          </p>
+        </div>
+        <ul className="industry-list">
+          {INDUSTRIES.map((industry) => (
+            <li key={industry}>{industry}</li>
+          ))}
+        </ul>
+        <Link className="button button--primary section-cta" href="/services/facility-management">
+          Explore facility management →
+        </Link>
+      </section>
+
+      <section className="band" aria-labelledby="process-title">
+        <div className="split-head">
+          <p className="eyebrow">How it works</p>
+          <h2 id="process-title">Simple from the first message.</h2>
+        </div>
+        <ol className="process-line">
+          {STEPS.map(([title, description]) => (
+            <li key={title}>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="band band--navy home-contact" aria-labelledby="contact-title">
+        <div className="home-contact-inner">
+          <div>
+            <p className="eyebrow">Start a conversation</p>
+            <h2 id="contact-title">Tell us about your property.</h2>
             <p>
-              Buying a place, moving the family or giving a room a fresh start? Bring it all to
-              Rebuild Design & Realty.
+              Share the location and what you need. We discuss the scope, visit where needed and
+              confirm a written quote before any work begins.
             </p>
           </div>
-          <ServiceGrid />
-          <Link className="text-link section-more" href="/services">
-            Compare all services →
-          </Link>
-        </section>
-        <section id="package" className="package">
-          <div className="package-image">
-            <Image
-              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"
-              alt="Bright furnished living room illustrating a home after moving in"
-              fill
-              sizes="(max-width: 800px) 100vw, 50vw"
-            />
-          </div>
-          <div className="package-copy">
-            <div className="eyebrow">The complete move-in package</div>
-            <h2>
-              You bring the family.
-              <br />
-              We handle the details.
-            </h2>
-            <p>
-              Shifting ke baad bhi bohat kuch baqi hota hai. Let’s make a plan for all of it, before
-              moving day.
-            </p>
-            <ul className="package-list">
-              {[
-                'Pre-move property inspection & repair checklist',
-                'Packing, transport & furniture placement',
-                'Deep cleaning & pest-control coordination',
-                'Electrical, plumbing & appliance setup',
-                'Curtains, locks & finishing touches',
-              ].map((x) => (
-                <li key={x}>
-                  <span>✓</span>
-                  {x}
-                </li>
-              ))}
-            </ul>
-            <Link className="text-link text-link--light" href="/move-in-package">
-              See what the package covers →
+          <div className="home-contact-actions">
+            <Link className="button button--accent" href={consultationLink.href}>
+              {consultationLink.label} →
             </Link>
-            <p className="fine">
-              Your package is tailored to your property and needs. Work, materials, timing and
-              pricing are confirmed in your quote.
-            </p>
-            <a className="button button--brass" href={inquiryUrl('a tailored move-in package')}>
-              Build my package ↗
+            <a className="text-link text-link--light" href={whatsapp}>
+              WhatsApp us ↗
+            </a>
+            <a className="text-link text-link--light" href={`tel:${phone}`}>
+              Call {phoneDisplay}
             </a>
           </div>
-        </section>
-        <section id="process" className="section process">
-          <div>
-            <div className="eyebrow">A simpler way home</div>
-            <h2>
-              Tell us what’s next.
-              <br />
-              We’ll plan the rest.
-            </h2>
-          </div>
-          <div className="steps">
-            {[
-              [
-                '01',
-                'Tell us about your home',
-                'Share your property location, the help you need and your preferred date.',
-              ],
-              [
-                '02',
-                'Agree on a clear plan',
-                'We discuss the scope, arrange a visit where needed and provide a tailored quote.',
-              ],
-              [
-                '03',
-                'Let’s get it done',
-                'Your agreed services are coordinated through one point of contact.',
-              ],
-            ].map(([n, t, d]) => (
-              <div key={n}>
-                <span>{n}</span>
-                <h3>{t}</h3>
-                <p>{d}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-        <section className="contact contact--dark">
-          <span className="eyebrow">Bahria Town Karachi</span>
-          <h2>
-            Your next chapter
-            <br />
-            starts with a conversation.
-          </h2>
-          <a className="button button--brass" href={whatsapp}>
-            Chat on WhatsApp ↗
-          </a>
-          <a className="phone" href={`tel:${phone}`}>
-            0323 2970705
-          </a>
-        </section>
-      </main>
-    </>
+        </div>
+      </section>
+    </main>
   );
 }

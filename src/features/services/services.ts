@@ -1,89 +1,520 @@
+/**
+ * Centralized service content.
+ * Service names and scope (`inclusions`, `industries`) follow the official service list supplied
+ * by Rebuild Design & Realty (2026-12-11). Supporting copy describes what can be discussed and
+ * quoted — not guarantees, statistics or credentials.
+ */
+
+export type Signature = 'renovation' | 'inspection' | 'construction' | 'management' | 'facility';
+
+export type Faq = { question: string; answer: string };
+export type Step = { title: string; description: string };
+export type Point = { title: string; description: string };
+
 export type Service = {
   id: string;
   slug: string;
+  signature: Signature;
+  navLabel: string;
   title: string;
-  subtitle: string;
-  description: string;
-  scope: readonly string[];
-  preparation: string;
+  headline: string;
+  summary: string;
+  intro: string;
+  problems: readonly Point[];
+  solutions: readonly Point[];
+  inclusions: readonly Point[];
+  industries?: readonly string[];
+  benefits: readonly Point[];
+  process: readonly Step[];
+  faqs: readonly Faq[];
+  inquirySubject: string;
+  cta: string;
+  metaDescription: string;
+};
+
+const quoteFaq: Faq = {
+  question: 'How is pricing decided?',
+  answer:
+    'Every property and scope is different. We visit or review the details first and confirm a written quote before any work begins.',
 };
 
 export const services: readonly Service[] = [
   {
     id: '01',
-    title: 'Property inspection',
-    subtitle: 'Know your home before you move.',
-    description:
-      'A practical check of plumbing, electrical fittings, seepage, finishes and visible defects before handover.',
-    slug: 'property-inspection',
-    scope: [
-      'Plumbing and electrical fittings',
-      'Visible seepage and finish defects',
-      'Pre-handover repair checklist',
+    slug: 'renovation',
+    signature: 'renovation',
+    navLabel: 'Renovation & Interiors',
+    title: 'Renovation, Remodeling & Interior Solutions',
+    headline: 'Reimagine. Redesign. Rebuild.',
+    summary: 'Residential and commercial renovation, interior design, remodeling and furnishing.',
+    intro:
+      'Whether it is a home, an office or a commercial space, we plan the layout, finishes and furnishing together, then deliver the work through one coordinated team.',
+    problems: [
+      {
+        title: 'Too many contractors',
+        description:
+          'Separate teams for civil work, electrical, carpentry and finishing make timelines and accountability hard to manage.',
+      },
+      {
+        title: 'Spaces that do not work',
+        description:
+          'Awkward layouts, poor storage and weak lighting remain even after expensive cosmetic changes.',
+      },
+      {
+        title: 'Unclear budgets',
+        description: 'Without an agreed scope, costs grow as decisions are made on site.',
+      },
     ],
-    preparation:
-      'Share the property location, handover date and any visible concerns. Access to the property will need to be arranged.',
+    solutions: [
+      {
+        title: 'Design before demolition',
+        description: 'Space planning, materials and finishes are agreed before work starts.',
+      },
+      {
+        title: 'One coordinated team',
+        description: 'Civil, technical and finishing trades are scheduled and supervised together.',
+      },
+      {
+        title: 'A written scope and quote',
+        description: 'You know what is included before the first wall is opened.',
+      },
+    ],
+    inclusions: [
+      {
+        title: 'Residential & Commercial Renovation',
+        description: 'Homes, villas, apartments, offices and commercial spaces.',
+      },
+      {
+        title: 'Interior Design & Space Planning',
+        description:
+          'Layouts, materials, lighting and finishes planned around how the space is used.',
+      },
+      {
+        title: 'Interior & Exterior Remodeling',
+        description: 'Kitchens, bathrooms, flooring, facades and structural layout changes.',
+      },
+      {
+        title: 'Finishing & Furnishing Solutions',
+        description: 'Paint, ceilings, woodwork, fixtures and furniture to complete the space.',
+      },
+    ],
+    benefits: [
+      {
+        title: 'One point of contact',
+        description: 'Design, trades and finishing coordinated by the same team.',
+      },
+      {
+        title: 'Decisions made early',
+        description: 'Fewer surprises on site because scope and finishes are agreed first.',
+      },
+      {
+        title: 'Inspection-led planning',
+        description: 'Hidden defects can be assessed before the renovation is designed.',
+      },
+    ],
+    process: [
+      { title: 'Brief', description: 'Tell us about the space, how you use it and your budget.' },
+      { title: 'Site visit', description: 'We measure, assess the condition and discuss options.' },
+      {
+        title: 'Design and quote',
+        description: 'Layout, finishes and a written scope with pricing.',
+      },
+      { title: 'Delivery', description: 'Coordinated work on site with progress updates.' },
+    ],
+    faqs: [
+      {
+        question: 'Do you work on commercial spaces as well as homes?',
+        answer: 'Yes. We take on residential and commercial renovation and remodeling.',
+      },
+      {
+        question: 'Can you handle furnishing as well as construction work?',
+        answer: 'Yes. Finishing and furnishing can be included in the same scope.',
+      },
+      quoteFaq,
+    ],
+    inquirySubject: 'renovation, remodeling or interior work',
+    cta: 'Discuss your renovation',
+    metaDescription:
+      'Residential and commercial renovation, interior design, space planning, remodeling and furnishing in Bahria Town Karachi.',
   },
   {
     id: '02',
-    title: 'Complete shifting',
-    subtitle: 'From packed boxes to settled in.',
-    description:
-      'Packing, transport, unloading and placement, coordinated around your moving date.',
-    slug: 'complete-shifting',
-    scope: ['Packing and transport', 'Unloading at your new home', 'Furniture placement'],
-    preparation:
-      'Share both locations, your moving date, the items to move and any stairs or access restrictions.',
+    slug: 'property-inspection',
+    signature: 'inspection',
+    navLabel: 'Inspection & Assessment',
+    title: 'Property Inspection & Assessment',
+    headline: 'Know before you own.',
+    summary:
+      'Pre-purchase inspection, condition reports, renovation estimates and market valuation.',
+    intro:
+      'Fresh paint can hide a great deal. Before you buy, we inspect the property, document its condition, estimate what it will cost to put right and give you a view of its current market value.',
+    problems: [
+      {
+        title: 'Hidden seepage and leakage',
+        description:
+          'Damp patches and peeling paint often point to concealed plumbing leaks or failed waterproofing.',
+      },
+      {
+        title: 'Structural issues that are hard to judge',
+        description: 'Cracks and movement look similar to an untrained eye.',
+      },
+      {
+        title: 'Unknown repair costs',
+        description: 'Buyers often discover the cost of repairs only after the deal is done.',
+      },
+    ],
+    solutions: [
+      {
+        title: 'A structured inspection',
+        description: 'Exterior, roof, every room, electrical and plumbing points checked in order.',
+      },
+      {
+        title: 'A written condition report',
+        description: 'Findings photographed and recorded with their location in the property.',
+      },
+      {
+        title: 'Costs and value together',
+        description: 'Renovation estimates and a market valuation to inform your decision.',
+      },
+    ],
+    inclusions: [
+      {
+        title: 'Pre-Purchase Property Inspection',
+        description:
+          'Complete inspection of houses, villas, apartments and commercial properties before purchase.',
+      },
+      {
+        title: 'Renovation Assessment',
+        description: 'Identifying required repairs, replacements and renovation work.',
+      },
+      {
+        title: 'Renovation Cost Estimation',
+        description: 'Estimated expenses for necessary renovation and repairs.',
+      },
+      {
+        title: 'Property Condition Report',
+        description: 'Identifying structural issues, seepage, leakage and other defects.',
+      },
+      {
+        title: 'Property Market Valuation',
+        description: 'Estimated current market value of the property.',
+      },
+    ],
+    benefits: [
+      {
+        title: 'Negotiate with evidence',
+        description: 'A documented report is easier to discuss than a verbal concern.',
+      },
+      {
+        title: 'Budget before you commit',
+        description: 'Know the likely repair costs before money changes hands.',
+      },
+      {
+        title: 'One team for the follow-up',
+        description: 'Findings can flow straight into renovation or property management.',
+      },
+    ],
+    process: [
+      { title: 'Share the property', description: 'Location, property type and your concerns.' },
+      { title: 'Arrange access', description: 'We agree a visit time with you or the seller.' },
+      { title: 'On-site inspection', description: 'A structured walkthrough with photographs.' },
+      {
+        title: 'Report and estimate',
+        description: 'Condition report, cost estimate and valuation as requested.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which property types do you inspect?',
+        answer: 'Houses, villas, apartments and commercial properties.',
+      },
+      {
+        question: 'Can you inspect a property if I am not in Karachi?',
+        answer:
+          'Yes. Once access is arranged we carry out the visit and share the report with you remotely.',
+      },
+      quoteFaq,
+    ],
+    inquirySubject: 'a property inspection or assessment',
+    cta: 'Book an inspection',
+    metaDescription:
+      'Pre-purchase property inspection, condition reports, renovation cost estimates and market valuation in Bahria Town Karachi.',
   },
   {
     id: '03',
-    title: 'Move-in essentials',
-    subtitle: 'The little things that make it home.',
-    description:
-      'Deep cleaning, pest control, locks, curtain fittings, appliance installation and everyday setup.',
-    slug: 'move-in-essentials',
-    scope: [
-      'Deep cleaning and pest-control coordination',
-      'Locks and curtain fittings',
-      'Appliance installation and home setup',
+    slug: 'construction',
+    signature: 'construction',
+    navLabel: 'Construction & Development',
+    title: 'Construction & Development',
+    headline: 'Built right from the ground up.',
+    summary: 'Residential and commercial construction, grey structure, civil works and extensions.',
+    intro:
+      'From grey structure to a finished building, or an extension to an existing property, we plan and supervise construction with the same team that handles your finishing and upkeep.',
+    problems: [
+      {
+        title: 'Supervision from a distance',
+        description: 'Owners who cannot be on site struggle to track progress and quality.',
+      },
+      {
+        title: 'Disconnected phases',
+        description: 'Grey structure and finishing teams often work without a shared plan.',
+      },
+      {
+        title: 'Scope that keeps changing',
+        description: 'Unclear drawings and specifications lead to delays and extra cost.',
+      },
     ],
-    preparation:
-      'Share your move-in date, property condition and the installations or finishing work you need.',
+    solutions: [
+      {
+        title: 'Planned phases',
+        description: 'Structure, services and finishing scheduled as one programme.',
+      },
+      {
+        title: 'Site supervision',
+        description: 'Work is supervised on site, with progress shared with you.',
+      },
+      {
+        title: 'Agreed specifications',
+        description: 'Scope and materials are agreed in writing before work starts.',
+      },
+    ],
+    inclusions: [
+      {
+        title: 'Residential & Commercial Construction',
+        description: 'New homes, villas and commercial buildings.',
+      },
+      {
+        title: 'Grey Structure Construction',
+        description: 'Foundations, frame, masonry and roof slabs.',
+      },
+      {
+        title: 'Civil & Structural Works',
+        description: 'Civil and structural work for new and existing buildings.',
+      },
+      {
+        title: 'Property Extensions & Development',
+        description: 'Additional floors, rooms and development of existing property.',
+      },
+    ],
+    benefits: [
+      {
+        title: 'Structure to finish',
+        description: 'Construction, renovation and interiors from one partner.',
+      },
+      {
+        title: 'Visible progress',
+        description: 'Regular updates, whether you are in Karachi or abroad.',
+      },
+      {
+        title: 'Clear commitments',
+        description: 'Written scope and pricing before work begins.',
+      },
+    ],
+    process: [
+      { title: 'Brief and plot', description: 'Your plot or property, plans and requirements.' },
+      { title: 'Scope and quote', description: 'Phases, specifications and pricing agreed.' },
+      { title: 'Construction', description: 'Supervised work on site, phase by phase.' },
+      { title: 'Handover', description: 'Completion walkthrough and next steps for finishing.' },
+    ],
+    faqs: [
+      {
+        question: 'Do you build grey structure only?',
+        answer: 'Yes, grey structure can be taken on its own or followed by finishing work.',
+      },
+      {
+        question: 'Can you extend an existing property?',
+        answer: 'Yes. Extensions and additional development are part of this service.',
+      },
+      quoteFaq,
+    ],
+    inquirySubject: 'construction or development',
+    cta: 'Discuss your project',
+    metaDescription:
+      'Residential and commercial construction, grey structure, civil and structural works and property extensions in Bahria Town Karachi.',
   },
   {
     id: '04',
-    title: 'Maintenance & repairs',
-    subtitle: 'Keep your home working beautifully.',
-    description:
-      'Electrical, plumbing, AC servicing and general repairs, with the scope agreed before work begins.',
-    slug: 'maintenance-repairs',
-    scope: ['Electrical and plumbing repairs', 'AC servicing', 'General maintenance'],
-    preparation:
-      'Describe the issue, the property location and any relevant photos. Mention urgent concerns when you contact us.',
+    slug: 'property-management',
+    signature: 'management',
+    navLabel: 'Property Management',
+    title: 'Property Management',
+    headline: 'Miles away. Never out of touch.',
+    summary: 'Overseas management, caretaking, maintenance, housekeeping and expense management.',
+    intro:
+      'For owners abroad or simply busy, we look after the property: supervision, repairs, housekeeping and the bills that come with it, with updates you can rely on.',
+    problems: [
+      {
+        title: 'No one on the ground',
+        description: 'Owners abroad depend on relatives or neighbours to check the property.',
+      },
+      {
+        title: 'Small issues become big repairs',
+        description: 'Leaks and electrical faults left unnoticed grow expensive.',
+      },
+      {
+        title: 'Scattered expenses',
+        description: 'Utility bills, maintenance charges and service payments are hard to track.',
+      },
+    ],
+    solutions: [
+      {
+        title: 'Regular supervision',
+        description: 'Scheduled visits with photographs and notes.',
+      },
+      {
+        title: 'Repairs handled',
+        description: 'Issues are diagnosed and fixed with your approval.',
+      },
+      {
+        title: 'Expenses managed',
+        description: 'Bills and service payments organized and reported.',
+      },
+    ],
+    inclusions: [
+      {
+        title: 'Overseas Property Management',
+        description: 'Your property looked after while you live abroad.',
+      },
+      {
+        title: 'Property Caretaking & Supervision',
+        description: 'Scheduled visits and supervision of the property.',
+      },
+      {
+        title: 'Property Maintenance & Repairs',
+        description: 'Electrical, plumbing, AC, paint and general repairs.',
+      },
+      { title: 'Housekeeping & Upkeep', description: 'Cleaning and day-to-day upkeep.' },
+      {
+        title: 'Property Expense & Service Management',
+        description: 'Bills, service charges and payments organized for you.',
+      },
+    ],
+    benefits: [
+      { title: 'Peace of mind', description: 'Someone you trust looks after the property.' },
+      { title: 'Value protected', description: 'Regular upkeep prevents costly decline.' },
+      { title: 'One contact', description: 'Supervision, repairs and expenses in one place.' },
+    ],
+    process: [
+      { title: 'Tell us about the property', description: 'Location, access and what you need.' },
+      { title: 'Agree a plan', description: 'Visit frequency, services and reporting.' },
+      { title: 'Ongoing care', description: 'Supervision, upkeep and repairs as agreed.' },
+      { title: 'Regular updates', description: 'Photographs, notes and expense summaries.' },
+    ],
+    faqs: [
+      {
+        question: 'I live abroad. How will I know what is happening?',
+        answer: 'We share photographs and updates after visits and before any repair work.',
+      },
+      {
+        question: 'Do you need my approval before repairs?',
+        answer: 'Yes. Repairs are quoted and approved by you before work begins.',
+      },
+      quoteFaq,
+    ],
+    inquirySubject: 'property management',
+    cta: 'Manage my property',
+    metaDescription:
+      'Overseas property management, caretaking, maintenance, housekeeping and expense management in Bahria Town Karachi.',
   },
   {
     id: '05',
-    title: 'Design & renovation',
-    subtitle: 'Make more of the space you have.',
-    description: 'Painting, kitchens, bathrooms, interiors and thoughtful upgrades for your home.',
-    slug: 'design-renovation',
-    scope: [
-      'Painting and interior upgrades',
-      'Kitchen and bathroom renovation',
-      'Scope and materials planning',
+    slug: 'facility-management',
+    signature: 'facility',
+    navLabel: 'Facility Management',
+    title: 'Facility Management',
+    headline: 'Facilities that keep running.',
+    summary: 'Manpower, housekeeping, building maintenance and site operations for organizations.',
+    intro:
+      'For offices, hospitals, schools, commercial buildings and industrial sites, we provide the people and maintenance that keep a facility clean, safe and working.',
+    problems: [
+      {
+        title: 'Too many vendors',
+        description: 'Cleaning, electrical, plumbing and HVAC handled by separate suppliers.',
+      },
+      {
+        title: 'Reactive maintenance',
+        description: 'Faults are fixed only after they disrupt operations.',
+      },
+      {
+        title: 'Staffing gaps',
+        description: 'Finding reliable technical and support staff takes time.',
+      },
     ],
-    preparation:
-      'Share the rooms you want to change, your priorities, preferred timing and budget range.',
-  },
-  {
-    id: '06',
-    title: 'Real estate',
-    subtitle: 'Find your next address.',
-    description: 'Support with buying, selling and renting property in Bahria Town Karachi.',
-    slug: 'real-estate',
-    scope: ['Buying a property', 'Selling a property', 'Renting in Bahria Town Karachi'],
-    preparation:
-      'Tell us whether you are buying, selling or renting, along with the location, property type and budget or asking price.',
+    solutions: [
+      {
+        title: 'One service partner',
+        description: 'Manpower, housekeeping and maintenance under one agreement.',
+      },
+      {
+        title: 'Planned upkeep',
+        description: 'Routine maintenance scheduled to reduce breakdowns.',
+      },
+      {
+        title: 'On-site supervision',
+        description: 'Operations supervised and reported to your team.',
+      },
+    ],
+    inclusions: [
+      {
+        title: 'Technical & Non-Technical Manpower Supply',
+        description: 'Technicians and support staff for your facility.',
+      },
+      {
+        title: 'Housekeeping & Janitorial Services',
+        description: 'Cleaning and hygiene for shared and working areas.',
+      },
+      {
+        title: 'Civil Works & Building Maintenance',
+        description: 'Repairs and upkeep of the building fabric.',
+      },
+      {
+        title: 'Electrical, Plumbing & HVAC Maintenance',
+        description: 'Building services kept in working order.',
+      },
+      {
+        title: 'Commercial & Institutional Maintenance',
+        description: 'Maintenance programmes for organizations.',
+      },
+      { title: 'Renovation & Repair Works', description: 'Upgrades and repairs to facilities.' },
+      {
+        title: 'Site Operations & Supervision',
+        description: 'Day-to-day site operations managed and supervised.',
+      },
+    ],
+    industries: [
+      'Corporate Offices',
+      'Hospitals & Healthcare Facilities',
+      'Commercial Buildings',
+      'Educational Institutions',
+      'Industrial Facilities',
+    ],
+    benefits: [
+      { title: 'Fewer vendors', description: 'One partner accountable for the facility.' },
+      { title: 'Less downtime', description: 'Planned maintenance instead of emergencies.' },
+      { title: 'Flexible staffing', description: 'Manpower matched to your requirements.' },
+    ],
+    process: [
+      { title: 'Site assessment', description: 'We review the facility and your requirements.' },
+      { title: 'Service proposal', description: 'Scope, staffing and maintenance schedule.' },
+      { title: 'Mobilization', description: 'Staff and services deployed on site.' },
+      { title: 'Ongoing reporting', description: 'Supervision and regular updates to your team.' },
+    ],
+    faqs: [
+      {
+        question: 'Which facilities do you serve?',
+        answer:
+          'Corporate offices, hospitals and healthcare facilities, commercial buildings, educational institutions and industrial facilities.',
+      },
+      {
+        question: 'Can we take only manpower or only maintenance?',
+        answer: 'Yes. Services can be taken individually or combined.',
+      },
+      quoteFaq,
+    ],
+    inquirySubject: 'facility management',
+    cta: 'Request a proposal',
+    metaDescription:
+      'Facility management in Karachi: manpower supply, housekeeping, building, electrical, plumbing and HVAC maintenance and site operations.',
   },
 ];
 

@@ -1,22 +1,64 @@
 import type { Metadata } from 'next';
-import { PageIntro } from '@/components/shared/page-intro';
+import Link from 'next/link';
+import { PageHero } from '@/components/shared/page-hero';
+import { photos } from '@/config/photos';
 import { ServiceGrid } from '@/features/services/components/service-grid';
 
 export const metadata: Metadata = {
-  title: 'Home & Property Services',
+  title: 'Services',
   description:
-    'Explore property inspection, shifting, move-in setup, repairs, renovation and real estate services in Bahria Town Karachi.',
+    'Renovation and interiors, property inspection, construction, property management and facility management in Bahria Town Karachi — one partner for the whole property journey.',
+  alternates: { canonical: '/services' },
 };
+
+const JOURNEY = [
+  ['Before you buy', 'Inspection & assessment', '/services/property-inspection'],
+  ['When you build', 'Construction & development', '/services/construction'],
+  ['When it is time for change', 'Renovation & interiors', '/services/renovation'],
+  ['While you live abroad', 'Property management', '/services/property-management'],
+  ['For organizations', 'Facility management', '/services/facility-management'],
+] as const;
 
 export default function ServicesPage() {
   return (
     <main id="main">
-      <PageIntro
-        title="Home & property services"
-        description="Choose the support your home needs. Explore the scope of each service and what to share when you contact us."
-      />
-      <section className="section page-content" aria-label="Available services">
+      <PageHero
+        image={photos.heroHouseDusk}
+        crumbs={[{ label: 'Services' }]}
+        eyebrow="Services"
+        title={
+          <>
+            Every stage of your property,
+            <br />
+            <span className="accent">one partner.</span>
+          </>
+        }
+        lead="From inspection and construction to renovation and long-term care, choose the support your property needs — or combine services into one coordinated plan."
+      >
+        <Link className="button button--primary" href="/book-consultation">
+          Book a consultation →
+        </Link>
+      </PageHero>
+      <section className="band" aria-label="All services">
         <ServiceGrid />
+      </section>
+      <section className="band band--navy" aria-labelledby="journey-title">
+        <div className="split-head">
+          <p className="eyebrow">The property journey</p>
+          <h2 id="journey-title">Where we help.</h2>
+        </div>
+        <ol className="journey">
+          {JOURNEY.map(([moment, label, href]) => (
+            <li key={href}>
+              <span>{moment}</span>
+              <Link href={href}>{label} →</Link>
+            </li>
+          ))}
+          <li>
+            <span>Finding the right place</span>
+            <Link href="/real-estate">Real estate →</Link>
+          </li>
+        </ol>
       </section>
     </main>
   );

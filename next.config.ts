@@ -15,6 +15,48 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Preserve links to the previous service routes.
+  async redirects() {
+    return [
+      {
+        source: '/services/complete-shifting',
+        destination: '/services/property-management',
+        permanent: true,
+      },
+      {
+        source: '/services/move-in-essentials',
+        destination: '/services/property-management',
+        permanent: true,
+      },
+      { source: '/move-in-package', destination: '/services/property-management', permanent: true },
+      {
+        source: '/services/relocation',
+        destination: '/services/property-management',
+        permanent: true,
+      },
+      {
+        source: '/services/overseas-property-management',
+        destination: '/services/property-management',
+        permanent: true,
+      },
+      {
+        source: '/services/maintenance',
+        destination: '/services/property-management',
+        permanent: true,
+      },
+      {
+        source: '/services/maintenance-repairs',
+        destination: '/services/property-management',
+        permanent: true,
+      },
+      {
+        source: '/services/design-renovation',
+        destination: '/services/renovation',
+        permanent: true,
+      },
+      { source: '/services/real-estate', destination: '/real-estate', permanent: true },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

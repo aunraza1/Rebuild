@@ -1,0 +1,108 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { PageHero } from '@/components/shared/page-hero';
+import { photos } from '@/config/photos';
+import { InquiryForm } from '@/components/shared/inquiry-form';
+import { FaqList } from '@/components/shared/faq-list';
+import { serviceArea } from '@/config/contact';
+
+export const metadata: Metadata = {
+  title: 'Real Estate',
+  description: `Property buying and selling and property investment consultancy in ${serviceArea}, with inspection and valuation support from one partner.`,
+  alternates: { canonical: '/real-estate' },
+};
+
+const PATHS = [
+  ['Property Buying', 'Shortlisting, viewings and a pre-purchase inspection before you commit.'],
+  ['Property Selling', 'Preparing the property, presenting it well and handling enquiries.'],
+  [
+    'Property Investment Consultancy',
+    'Understanding options and value, then managing the property once you own it.',
+  ],
+] as const;
+
+const FAQS = [
+  {
+    question: 'Do you only deal in Bahria Town Karachi?',
+    answer: `Our focus is ${serviceArea}. Tell us what you are looking for and we will advise.`,
+  },
+  {
+    question: 'Can you inspect a property before I buy it?',
+    answer: 'Yes. Our property inspection service can be arranged before you make a decision.',
+  },
+  {
+    question: 'Where can I see available properties?',
+    answer:
+      'Published listings appear on the property listings page. You can also share your requirements and we will contact you with suitable options.',
+  },
+];
+
+export default function RealEstatePage() {
+  return (
+    <main id="main">
+      <PageHero
+        image={photos.realEstateAerialCommunity}
+        crumbs={[{ label: 'Real Estate' }]}
+        eyebrow="Real estate"
+        title={
+          <>
+            The right property.
+            <br />
+            <span className="accent">The right beginning.</span>
+          </>
+        }
+        lead="Property buying and selling and investment consultancy — with inspection, valuation and management available from the same team."
+      >
+        <Link className="button button--primary" href="/properties">
+          View property listings →
+        </Link>
+        <a className="text-link" href="#requirements">
+          Share your requirements ↓
+        </a>
+      </PageHero>
+      <section className="band" aria-labelledby="paths-title">
+        <div className="split-head">
+          <p className="eyebrow">How we help</p>
+          <h2 id="paths-title">Three ways we help.</h2>
+        </div>
+        <ol className="problem-list">
+          {PATHS.map(([title, description]) => (
+            <li key={title}>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="band band--tint" aria-labelledby="re-faq">
+        <div className="split-head">
+          <p className="eyebrow">Questions</p>
+          <h2 id="re-faq">Frequently asked.</h2>
+        </div>
+        <FaqList faqs={FAQS} />
+      </section>
+      <section className="band band--navy" id="requirements" aria-labelledby="req-title">
+        <div className="inquiry-layout">
+          <div>
+            <p className="eyebrow">Property search</p>
+            <h2 id="req-title">Tell us what you are looking for.</h2>
+            <p>Property type, purpose, budget and preferred precinct help us shortlist options.</p>
+          </div>
+          <InquiryForm
+            subject="buying, renting or selling property"
+            heading="Property requirements"
+            selects={[
+              { name: 'purpose', label: 'I want to', options: ['Buy', 'Sell', 'Invest'] },
+              {
+                name: 'type',
+                label: 'Property type',
+                options: ['House / villa', 'Apartment', 'Plot', 'Commercial'],
+              },
+            ]}
+            messageLabel="Budget, size and other requirements"
+          />
+        </div>
+      </section>
+    </main>
+  );
+}

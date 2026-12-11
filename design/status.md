@@ -1,30 +1,104 @@
 # Orchestration status
 
-## Current scope
+## Current scope (2026-12-11, run 2)
 
-Premium architectural 3D redesign of all existing routes (2026-12-11 run): `/`, `/services`, six service details, `/move-in-package`, `/contact`, not-found. Route contracts, contact config and verified copy preserved.
+Brand-aligned multi-page redesign from the user's specification and supplied logo. Logo colors are the theme (navy #273B6D, orange #FF7500). Content was sourced from general industry practice because no Rebuild business specification was found online or in the repo. Nothing here claims credentials, statistics, testimonials, listings or completed projects.
 
 ## Gates
 
-| Gate        | State            | Evidence                                                                                                               |
-| ----------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| 0 Audit     | Passed           | Next 16.5.1, vanilla Three 0.187 + GSAP 3.15; no browser MCP tools; headless Chrome via DevTools protocol used instead |
-| 1 Direction | Passed           | "Architectural chapters" selected; tokens in design-system.md                                                          |
-| 2 Contracts | Passed           | scene-spec.md / motion-storyboard.md updated to the implemented ranges                                                 |
-| 3 Hero      | Passed (lab)     | design/evidence/home\_\* at 1440, 768, 390; progress 0/.25/.5/.75/1; reduced motion; no-JS                             |
-| 4 Rollout   | Passed (lab)     | design/evidence for services, detail (1440, 320), package, contact (390), 404                                          |
-| 5 Review    | Partially passed | See qa-report.md; lifecycle, real-device performance, live preference toggle and context-loss simulation not run       |
-| 6 Delivery  | Done             | Summary delivered; uncommitted changes in working tree                                                                 |
+| Gate        | State            | Evidence / note                                                                                                                   |
+| ----------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 0 Audit     | Passed           | 3D was rendering in headless Chrome. The likely cause on the user's machine is OS Reduce Motion or disabled WebGL. Unconfirmed.   |
+| 1 Direction | Passed           | Logo-derived tokens in `src/app/globals.css`. Fonts: Outfit (headings), Quicksand (labels), Geist (body).                         |
+| 2 Contracts | Passed (interim) | 8-scene state documented in `home-scene.ts` header and motion-storyboard.md.                                                      |
+| 3 Hero      | Blocked (assets) | The 8-scene story works on the procedural placeholder villa. A photoreal villa needs a licensed GLB, which has not been supplied. |
+| 4 Rollout   | Passed (lab)     | All 15 requested routes plus redirects from the old routes. Evidence in design/evidence/v2.                                       |
+| 5 Review    | Partial          | 1920/1440/1280/768/390/360 captured. Real devices, keyboard walkthrough, Lighthouse and live reduced-motion toggle not run.       |
+| 6 Delivery  | Done             | Uncommitted working tree.                                                                                                         |
 
-## Decision log
+## Decisions
 
-- Removed the duplicate second hero on `/`; its promise, copy and WhatsApp CTA moved into the 3D story intro (single h1).
-- Added Instrument Serif (next/font) as display face; body now actually uses Geist (previously fell back to Arial).
-- Services shown as an editorial numbered index rather than a card grid (shared by `/` and `/services`).
-- Inner-page intros use a dark forest band with a faint blueprint grid; dark header on `/` via `body:has(.home-story)`.
-- Scene rebuilt procedurally (no external assets): two-storey study, three assembly phases, three-key camera path, warm interior glow in "Live".
-- Used the user's already-running dev server on :3000 (did not stop it).
+- Forms validate input and open a prefilled WhatsApp message. There is no backend and nothing is stored.
+- No new dependencies. R3F, Drei and Lenis were not added; vanilla Three.js and GSAP plus native scroll are used.
+- Old routes return 308 to the new ones (next.config.ts).
+- `/properties` and `/projects` hold typed, empty data modules and show honest empty states. Unknown slugs render not-found with `noindex`, but HTTP status is 200 because the response streams (Cache Components behavior).
+- Navigation sits in Suspense with a static fallback bar, which is required for dynamic routes under Cache Components.
 
-## Next action
+## Next actions (need the owner)
 
-Manual checks on a real phone and a low-end laptop: scroll smoothness, route-away/back, live reduced-motion toggle. Optionally replace the Unsplash stock photos with verified client photography, then commit.
+1. Licensed villa GLB. Drop it at `public/models/villa.glb` (path in `src/features/home/scene-config.ts`) and it loads automatically, replacing the procedural shell. Inspection and maintenance marker positions will need tuning per model. Free, real Bahria-specific models were not found online (searched 2026-12-11). Candidates: CGTrader "Realistic Pakistani residential architecture" (paid), Sketchfab CC-BY villas (login required).
+2. Official business specification, to replace the industry-standard copy in `src/features/services/services.ts`.
+3. Verified listings and approved projects with photos.
+4. Production domain for `metadataBase`, sitemap and robots.
+5. Logo as SVG.
+
+## Run 3 — photo-cinematic direction (2026-12-11)
+
+User feedback: the procedural 3D villa and SVG room "don't feel real"; the reference was a photoreal villa render.
+Decision: replace the WebGL villa with a photo-cinematic scroll story (framed full-height photo per chapter, crossfade + slow zoom, GSAP word reveals kept). The relocation signature now steps through real photographs. Service heroes, About and Real Estate heroes carry photographs via `PhotoFigure`.
+
+- Removed: `home-scene.ts`, `scene-config.ts`, `room-scene.ts`, Poly Haven test assets (`public/models`, `public/textures`, `public/env`). The `three` dependency is now unused; removal left to the owner.
+- Photos: `src/config/photos.ts`, files in `public/images`, Unsplash License, credited in captions, labelled illustrative (several look like AI renders, not Rebuild work). Credits: Arthur Baudry, Naksha Banwao, Zoshua Colah, Vitaly Gariev, Dina Badamshina, Puscas Adryan, Joel Muniz, bhagya laxmi, Caroline Badran.
+- Verified: prettier, lint, typecheck, build pass; headless Chrome at 1440 and 390/360 — no overflow, 1 h1.
+- Next: replace stock photos with Rebuild's own project/site photography when available (same `photos.ts` entries).
+
+## Run 4 — 3D restored with a real house model (2026-12-11)
+
+User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep the 3D pattern with any real bungalow model.
+- `public/models/villa.glb`: "Modern Two-Story House", mint.gg free 3D models, CC0 1.0 (https://mint.gg/free-3d-models/modern-two-story-house). 1 mesh, textured, 1.5 MB. Its back face is plain, so camera keys stay on the front hemisphere.
+- `public/env/sky_1k.hdr`: Poly Haven kloofendal_38d_partly_cloudy, CC0 (image-based lighting).
+- `home-scene.ts` rewritten around the GLB: HDRI env, soft sun shadows, lawn plinth, inspection/maintenance markers anchored to the model bounds, overseas rings, golden-hour shift; villa-dusk photo is the fallback poster.
+- Relocation signature, service/about/real-estate heroes keep their photographs.
+- Verified: prettier, lint, typecheck, build; headless Chrome 1440/390 no overflow.
+- Next: a higher-detail licensed GLB (CGTrader ~$30–45) can replace villa.glb with no code change.
+
+## Run 5 — AI scroll film replaces the WebGL villa (2026-12-11)
+
+- Source clips: Google Flow (Veo), generated by the owner from prompts in this session; kept outside the repo in `../Rebuild-assets/`. Illustrative only — labelled as an AI-generated architectural study.
+- Film: 6 chapters, 0.4s crossfades, 20.4s → 245 WebP frames at 12fps, 1280px, 15 MB in `public/film/` (`start.webp` is the poster). Chapter fractions are documented in `film-sequence.ts`. Assembly is the disassembly clip reversed; facade glide trimmed to 2.4s (hard cut at 2.5s). Unused alternate: `House_lights_turn_on_at_bfb6a0e4.mp4`.
+- Code: `src/features/home/components/film-sequence.ts` (progressive frame loader + cover-fit canvas scrubber) replaces `home-scene.ts`; `scroll-home.tsx` keeps its GSAP chapters, reduced-motion path and poster fallback.
+- Now unused: `three`/`@types/three` dependencies, `public/models/villa.glb`, `public/env/sky_1k.hdr` — removal left to the owner.
+- Verified: prettier, lint, typecheck, build; headless Chrome 1440×900 and 390×844 at 7 scroll points — film ready, no overflow, one h1, no console errors.
+- Retake candidates: a 1080p re-export from Flow (clips are 720p), and a longer facade glide without a cut.
+
+## Run 6 — premium pass + official services (2026-12-11)
+
+- Home film: full-bleed dark cinema stage below the nav, navy scrim, restrained type, chapter scale and frame removed. Frames rebuilt at 1920px (lanczos + light sharpen, q78, 32 MB). Crop anchored near the top (rooflines kept). Player eases toward scroll and blends adjacent frames; frames pre-decoded.
+- Services now follow the owner's official list: renovation, property-inspection, construction (new), property-management (merges overseas + maintenance), facility-management (new, with industries), plus /real-estate (buying, selling, investment consultancy). Relocation removed; old routes 308 to /services/property-management.
+- Unused now: signatures/relocation-story.tsx, signatures/moving-estimate.tsx and their CSS — removal left to the owner.
+- Verified: lint, typecheck, build; all 33 official items render; routes 200, redirects 308; headless Chrome 1440 and 390, no overflow or console errors.
+
+## Run 7 — site-wide premium pass (2026-12-11)
+
+- Film stills (`public/images/film/*.webp`, config `src/config/film-stills.ts`) used as cinematic backdrops: every PageHero (`image` prop) and every service hero, labelled "Illustrative concept imagery". Source film and frame-build script saved in `../Rebuild-assets/`.
+- Service grid replaced by image cards (5 services + Real Estate). Full-bleed image break on service pages. Footer statement over the night aerial.
+- Type refined site-wide (Outfit 300–700 now loaded; lighter headings, line eyebrows, square uppercase buttons).
+- `ScrollReveal` client component (in layout, under Suspense): fade-up on scroll; content stays visible without JS and for reduced motion.
+- Verified: lint, typecheck, build; headless Chrome 1440 and 390 on services, a service page, about, contact, real estate — no overflow, no console errors.
+
+## Run 8 — photographic redesign, film removed (2026-12-11)
+
+- Home: pinned scroll film removed (scroll-home, film-sequence, split-words, public/film deleted). New `HomeHero` (real photo, headline, consultation + WhatsApp + call, trust cues taken from existing service commitments), `ServiceShowcase` (alternating rows, one photo per service), `HomeMotion` (GSAP ScrollTrigger parallax on photos only: transform, no pinning, reduced-motion off), industries, process, contact band.
+- Photos: 8 Unsplash photos in `public/images/stock/`, registered with photographer and source page in `src/config/photos.ts` (`servicePhotos` map). Each photo page was checked for "Free to use under the Unsplash License" (not Unsplash+). Rejected Unsplash+ and 3D-render candidates. Hero: Michael Brown, Nikon D850, https://unsplash.com/photos/cUoXTLVFQ9M.
+- Page and service heroes, service cards and footer now use these photos. Film stills remain only in sample project/listing galleries.
+- Dead film-story CSS removed (103 rules); backup of the previous stylesheet was kept outside the repo during the change.
+- Verified: lint, typecheck, build; Chrome audit of 13 pages — all visible images load, all have alt, one h1 each, no overflow, no console errors or failed requests, all 23 internal links return 200; home scroll: 0 frames over 50 ms.
+
+## Run 9 — film restored, lighter and short; elegant serif type (2026-12-11)
+
+- Owner wants the 3D film kept but smooth. `FilmHero` (client): sticky stage inside a 240svh section (200svh on mobile) over native scroll, with no GSAP pin. Hero copy and CTAs show from the first paint and fade by 14% progress. Three captions, a progress hairline, skip link. Reduced motion shows the poster at 100svh.
+- Frames: 184 at 10fps, 1600px, q74, 18 MB. The assembly clip is reversed and played at 2× to remove the near-static stretch (it read as "scroll frozen"). The build script is saved as `../Rebuild-assets/build-frames.py`.
+- Player (`film-sequence.ts`): decode-before-use, coarse-to-fine loading, eased playhead, adjacent-frame blending, DPR capped at 1.25.
+- Type: Cormorant Garamond serif for headings with italic orange accents; sans kept for body, labels and buttons.
+- Verified: lint, typecheck, build; 13-page audit (images, alt, h1, links 200, no errors); home scroll 0–1 frames over 50 ms in headless Chrome.
+
+## Run 10 — one-take film
+- Replaced the multi-clip film with a single continuous Flow shot (8s, 1280x720, 24fps): 192 WebP frames (17 MB); FILM_FRAME_COUNT=192.
+- Retimed captions: assembly 0.16–0.38, facade 0.42–0.72, interior 0.78–1.
+- lint, typecheck and build pass; a headless 1440px scroll shows every part and caption; no console errors and no overflow.
+
+## Run 11 — mobile pass
+- Phone hero slimmed (heading and actions only, scrim at the bottom); hero and caption type reduced.
+- Fixed the mobile menu drawer, which was clipped to the header height by backdrop-filter.
+- Form fields at 16px (no iOS focus zoom); 44px journey links; small print raised to 11px.
+- Audit of 16 routes at 320/375/414/768: no horizontal overflow, no JS errors, images load at 750w on phones.
