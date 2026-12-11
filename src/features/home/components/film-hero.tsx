@@ -123,7 +123,14 @@ export function FilmHero() {
     <section className="film-hero" ref={rootRef} aria-labelledby="home-title">
       <div className="film-stage">
         <div className="film-media" aria-hidden="true">
-          <Image src="/film/start.webp" alt="" fill priority sizes="100vw" />
+          {/* Portrait screens cover-crop by height, so request width for 16:9 at full height. */}
+          <Image
+            src="/film/start.webp"
+            alt=""
+            fill
+            priority
+            sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
+          />
           <canvas ref={canvasRef} />
         </div>
         <div className="film-scrim" aria-hidden="true" />

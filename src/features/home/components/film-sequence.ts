@@ -4,7 +4,7 @@
  * toward it and neighbouring frames are blended, so scrubbing reads as continuous motion.
  *
  * Performance: every other source frame is used and each is converted once into an ImageBitmap
- * at full source resolution (smaller on phones). Bitmaps stay decoded, so drawing is a cheap blit; HTMLImageElements
+ * at full source resolution (phones keep only the visible centre strip). Bitmaps stay decoded, so drawing is a cheap blit; HTMLImageElements
  * can be evicted from Chrome's decode cache and re-decoded synchronously mid-scroll, which is what
  * made scrubbing stutter. Memory is about 350 MB on desktop and far less on phones.
  */
@@ -19,6 +19,8 @@ const READY_FRAMES = 8;
 const LOAD_CONCURRENCY = 6;
 /** Source frames are 1280px wide: never resample above that, never below what the screen shows. */
 const SOURCE_WIDTH = 1280;
+/** Extra width kept around the visible strip on portrait screens. */
+const PORTRAIT_CROP_SLACK = 1.2;
 /** Canvas backing density cap; 2 keeps retina screens sharp without 3× phone canvases. */
 const MAX_RATIO = 2;
 /** Crop overflow mostly from the bottom (street) so rooflines are never cut. */
@@ -42,10 +44,10 @@ export function createFilmSequence(canvas: HTMLCanvasElement): FilmSequence {
   const context: CanvasRenderingContext2D = maybeContext;
 
   const ratio = Math.min(window.devicePixelRatio || 1, MAX_RATIO);
-  const bitmapWidth = Math.min(
-    SOURCE_WIDTH,
-    Math.round((canvas.parentElement?.clientWidth ?? window.innerWidth) * ratio),
-  );
+  const viewWidth = canvas.parentElement?.clientWidth ?? window.innerWidth;
+  const viewHeight = canvas.parentElement?.clientHeight ?? window.innerHeight;
+  const viewAspect = viewWidth / Math.max(1, viewHeight);
+  const bitmapWidth = Math.min(SOURCE_WIDTH, Math.round(viewWidth * ratio));
 
   const frames: (ImageBitmap | undefined)[] = new Array(FRAMES);
   let disposed = false;
@@ -78,7 +80,18 @@ export function createFilmSequence(canvas: HTMLCanvasElement): FilmSequence {
     const image = new Image();
     image.src = url;
     await image.decode();
-    const height = Math.round((bitmapWidth / image.naturalWidth) * image.naturalHeight);
+    const { naturalWidth, naturalHeight } = image;
+    // Portrait screens (phones) cover-crop the landscape frame by height. Downscaling by width
+    // there and upscaling again made the film blurry, so keep source resolution and store only
+    // the visible centre strip (plus slack for toolbar resizes), which also keeps memory low.
+    if (viewAspect < naturalWidth / naturalHeight) {
+      const cropWidth = Math.min(
+        naturalWidth,
+        Math.round(naturalHeight * viewAspect * PORTRAIT_CROP_SLACK),
+      );
+      return createImageBitmap(image, (naturalWidth - cropWidth) / 2, 0, cropWidth, naturalHeight);
+    }
+    const height = Math.round((bitmapWidth / naturalWidth) * naturalHeight);
     return createImageBitmap(image, {
       resizeWidth: bitmapWidth,
       resizeHeight: height,
