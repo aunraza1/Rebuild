@@ -135,10 +135,10 @@ export function SiteNav({ services }: { services: readonly NavService[] }) {
       <div className="nav-bar">
         <Link href="/" className="nav-logo" aria-label="Rebuild Design and Realty — home">
           <Image
-            src="/brand/rebuild-logo.png"
+            src="/brand/rebuild-logo-v2.png"
             alt="Rebuild Design and Realty"
-            width={767}
-            height={264}
+            width={900}
+            height={309}
             priority
             sizes="160px"
           />

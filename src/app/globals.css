@@ -240,8 +240,6 @@ body:has(
   display: block;
   flex: none;
   width: 132px;
-  /* Logo artwork is supplied on white; multiply blends it into light surfaces. */
-  mix-blend-mode: multiply;
 }
 .nav-logo img {
   display: block;
@@ -1595,9 +1593,6 @@ body:has(
 .footer-logo {
   display: inline-block;
   width: 168px;
-  padding: 12px 16px;
-  border-radius: var(--radius);
-  background: var(--white);
 }
 .footer-logo img {
   display: block;
@@ -2530,26 +2525,10 @@ body:has([data-variant='cinema']) .nav {
   color: var(--navy);
 }
 
-.home-contact-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: end;
-}
-.home-contact-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 28px;
-}
 
 @media (max-width: 900px) {
   .showcase-head,
-  .home-contact-inner {
-    grid-template-columns: 1fr;
-    row-gap: 16px;
-  }
-  .showcase-row {
+    .showcase-row {
     grid-template-columns: 1fr;
     gap: 28px;
   }
@@ -2564,13 +2543,6 @@ body:has([data-variant='cinema']) .nav {
   }
 }
 
-/* The home page ends with its own contact band; skip the footer's duplicate call to action. */
-body:has(.home-contact) .footer-statement {
-  display: none;
-}
-body:has(.home-contact) .footer-grid {
-  border-top: 0;
-}
 
 /* =====================================================================
    Elegant type: high-contrast serif display, italic accents
@@ -2913,4 +2885,275 @@ body:has(.film-hero) .nav {
    drawer is open so the drawer covers the whole viewport. */
 body .nav:has(.drawer) {
   backdrop-filter: none;
+}
+
+/* =====================================================================
+   Compact footer (all pages): shorter statement band, smaller type and spacing.
+   ===================================================================== */
+.footer {
+  padding-bottom: 24px;
+}
+.footer-statement {
+  padding: clamp(48px, 6vw, 72px) var(--gutter) clamp(32px, 4vw, 44px);
+}
+.footer-big {
+  font-size: clamp(24px, 2.6vw, 36px);
+  line-height: 1.15;
+}
+.footer-grid {
+  gap: 32px;
+  padding: 40px 0 32px;
+}
+.footer-logo {
+  width: 132px;
+}
+.footer-brand p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.footer-col {
+  gap: 2px;
+  font-size: 15px;
+}
+.footer-col .eyebrow {
+  margin-bottom: 10px;
+  font-size: 11px;
+}
+.footer-col a {
+  padding: 5px 0;
+}
+.footer-note {
+  padding-top: 18px;
+  font-size: 12px;
+}
+/* Plain navy statement band (no photo); .footer-grid's top border separates it from the links. */
+.footer-statement {
+  padding: clamp(40px, 5vw, 56px) var(--gutter) clamp(28px, 3vw, 36px);
+}
+@media (max-width: 1000px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =====================================================================
+   Home: industries (facility management) — photo + numbered list
+   ===================================================================== */
+.industries-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.industries-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 640px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #0b1430;
+  box-shadow: 0 40px 80px -40px #0b143073;
+}
+.industries-media img {
+  object-fit: cover;
+  transition: transform 900ms var(--ease);
+}
+.industries-media:hover img {
+  transform: scale(1.04);
+}
+.industries-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, #0b1430cc 100%);
+}
+.industries-media figcaption {
+  position: absolute;
+  inset: auto 20px 18px;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.industries-chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--orange);
+  font: 600 11px var(--font-eyebrow);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--navy-deep);
+}
+.industries-credit {
+  font: 500 10px var(--font-eyebrow);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffffb3;
+}
+.industries-copy h2 {
+  margin: 16px 0 14px;
+}
+.industries-copy h2 .accent {
+  display: block;
+}
+.industries-lead {
+  max-width: 46ch;
+  margin: 0;
+}
+.industries-list {
+  margin: 32px 0 36px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.industries-list li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+/* Orange rule grows along the row on hover. */
+.industries-list li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 0;
+  height: 1px;
+  background: var(--orange);
+  transition: width 500ms var(--ease);
+}
+.industries-list li:hover::after {
+  width: 100%;
+}
+.industries-no {
+  min-width: 28px;
+  font: 500 12px var(--font-eyebrow);
+  letter-spacing: 0.12em;
+  color: var(--orange-text);
+}
+.industries-name {
+  font: 400 clamp(19px, 1.6vw, 24px) / 1.25 var(--font-heading);
+  color: var(--navy);
+  transition: transform 400ms var(--ease);
+}
+.industries-list li:hover .industries-name {
+  transform: translateX(6px);
+}
+@media (max-width: 900px) {
+  .industries-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .industries-media {
+    aspect-ratio: 16 / 10;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .industries-media:hover img,
+  .industries-list li:hover .industries-name {
+    transform: none;
+  }
+}
+
+/* =====================================================================
+   Home: how it works — intro beside numbered step cards
+   ===================================================================== */
+.process-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.process-intro h2 {
+  margin: 16px 0 14px;
+}
+.process-intro h2 .accent {
+  display: block;
+}
+.process-intro > p:not(.eyebrow) {
+  max-width: 38ch;
+  margin: 0;
+}
+.process-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 28px;
+}
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.process-steps li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 28px 28px 30px;
+  border-top: 2px solid var(--navy);
+  border-radius: 0 0 10px 10px;
+  background: var(--surface);
+  transition:
+    transform 400ms var(--ease),
+    box-shadow 400ms var(--ease),
+    border-color 400ms var(--ease);
+}
+.process-steps li:hover {
+  transform: translateY(-4px);
+  border-color: var(--orange);
+  box-shadow: 0 24px 48px -28px #0b143059;
+}
+/* Lining figures in the display sans: the serif's old-style numerals read as uneven. */
+.process-no {
+  font: 300 44px / 1 var(--font-display), sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--orange);
+}
+.process-steps h3 {
+  margin: 8px 0 0;
+  font-size: 22px;
+  color: var(--navy);
+}
+.process-steps p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+@media (max-width: 1000px) {
+  .process-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .process-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .process-steps li {
+    padding: 22px 22px 24px;
+  }
+  .process-no {
+    font-size: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-steps li:hover {
+    transform: none;
+  }
 }

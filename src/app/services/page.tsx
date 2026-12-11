@@ -7,7 +7,7 @@ import { ServiceGrid } from '@/features/services/components/service-grid';
 export const metadata: Metadata = {
   title: 'Services',
   description:
-    'Renovation and interiors, property inspection, construction, property management and facility management in Bahria Town Karachi — one partner for the whole property journey.',
+    'Property inspection, renovation and interiors, construction, property management and facility management in Bahria Town Karachi — one partner for the whole property journey.',
   alternates: { canonical: '/services' },
 };
 

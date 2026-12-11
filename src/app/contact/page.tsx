@@ -7,7 +7,7 @@ import { services } from '@/features/services/services';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
-  description: `Contact Rebuild Design & Realty about renovation, interiors, property inspection, construction, property management, facility management and real estate in ${serviceArea}.`,
+  description: `Contact Rebuild Design & Realty about property inspection, renovation, interiors, construction, property management, facility management and real estate in ${serviceArea}.`,
   alternates: { canonical: '/contact' },
 };
 

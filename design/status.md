@@ -102,3 +102,13 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 - Fixed the mobile menu drawer, which was clipped to the header height by backdrop-filter.
 - Form fields at 16px (no iOS focus zoom); 44px journey links; small print raised to 11px.
 - Audit of 16 routes at 320/375/414/768: no horizontal overflow, no JS errors, images load at 750w on phones.
+
+## Run 17 — logo, footer (2026-12-12)
+- Note: the working tree was reset to HEAD outside this session; Runs 13–16 are no longer on disk (staged copies remain as dangling git blobs). Owner has not yet said whether to recover them.
+- Logo: white background removed (colour-to-alpha) → `public/brand/rebuild-logo-dark.png`; white/orange variant `rebuild-logo-light.png` for the navy footer. Footer logo chip and the nav multiply blend removed.
+- Footer identical on all routes (the home-only rule hiding the statement band is gone), consultation button removed, compact sizing block at the end of globals.css. Footer height at 1432×692 ≈ 500px.
+- `film-sequence.ts` carries an unmeasured ImageBitmap loader (scroll-lag fix in progress).
+- Run 18: home industries section redesigned (IndustriesSection: portrait photo + numbered list); styles at end of globals.css. Dev server CSS HMR missed the edit; verified on a production build.
+- Run 19: home 'How it works' redesigned (ProcessSection: intro + contact links beside 2×2 numbered step cards, lining-figure numerals); styles at end of globals.css. Verified on production build at 1432×692 and 390.
+- Run 20: new logo (owner-supplied, already transparent) → public/brand/rebuild-logo-v2.png (900×309); old logo files removed. Film blur fixed: bitmaps at full 1280 source width (phones: screen width), canvas density up to 2× (was 1024 / 1.25×). Verified at 2× DPR: canvas 2864×1232, ready. Source clip is 720p, so a 1080p re-export would be sharper still.
+- Run 21: Property Inspection & Assessment is now service 01 everywhere (services.ts order + ids swapped with Renovation, 02); text lists in metadata, about, footer and hero reordered to lead with inspection. Verified in browser: mega menu, footer, home showcase, /services, contact select.

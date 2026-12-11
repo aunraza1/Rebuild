@@ -134,7 +134,7 @@ export function FilmHero() {
             Your property, <em className="accent">in one capable team.</em>
           </h1>
           <p className="lead">
-            Renovation, construction, inspection, property and facility management, and real estate
+            Inspection, renovation, construction, property and facility management, and real estate
             — planned, quoted and delivered by one partner.
           </p>
           <div className="actions">

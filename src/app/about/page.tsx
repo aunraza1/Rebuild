@@ -6,7 +6,7 @@ import { serviceArea } from '@/config/contact';
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: `Rebuild Design & Realty is a property and lifestyle partner in ${serviceArea}, covering renovation, inspection, construction, property and facility management and real estate.`,
+  description: `Rebuild Design & Realty is a property and lifestyle partner in ${serviceArea}, covering inspection, renovation, construction, property and facility management and real estate.`,
   alternates: { canonical: '/about' },
 };
 
@@ -34,7 +34,7 @@ export default function AboutPage() {
             <span className="accent">Built around your life.</span>
           </>
         }
-        lead={`Rebuild Design & Realty brings renovation, inspection, construction, property management, facility management and real estate together for homeowners, tenants and overseas owners in ${serviceArea}.`}
+        lead={`Rebuild Design & Realty brings inspection, renovation, construction, property management, facility management and real estate together for homeowners, tenants and overseas owners in ${serviceArea}.`}
       />
       <section className="band" aria-label="Our role">
         <div className="about-statement">

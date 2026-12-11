@@ -38,7 +38,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: { default: 'Rebuild Design & Realty', template: '%s | Rebuild Design & Realty' },
   description:
-    'Renovation and interiors, property inspection, construction, property management, facility management and real estate in Bahria Town Karachi.',
+    'Property inspection, renovation and interiors, construction, property management, facility management and real estate in Bahria Town Karachi.',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

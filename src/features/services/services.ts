@@ -41,104 +41,6 @@ const quoteFaq: Faq = {
 export const services: readonly Service[] = [
   {
     id: '01',
-    slug: 'renovation',
-    signature: 'renovation',
-    navLabel: 'Renovation & Interiors',
-    title: 'Renovation, Remodeling & Interior Solutions',
-    headline: 'Reimagine. Redesign. Rebuild.',
-    summary: 'Residential and commercial renovation, interior design, remodeling and furnishing.',
-    intro:
-      'Whether it is a home, an office or a commercial space, we plan the layout, finishes and furnishing together, then deliver the work through one coordinated team.',
-    problems: [
-      {
-        title: 'Too many contractors',
-        description:
-          'Separate teams for civil work, electrical, carpentry and finishing make timelines and accountability hard to manage.',
-      },
-      {
-        title: 'Spaces that do not work',
-        description:
-          'Awkward layouts, poor storage and weak lighting remain even after expensive cosmetic changes.',
-      },
-      {
-        title: 'Unclear budgets',
-        description: 'Without an agreed scope, costs grow as decisions are made on site.',
-      },
-    ],
-    solutions: [
-      {
-        title: 'Design before demolition',
-        description: 'Space planning, materials and finishes are agreed before work starts.',
-      },
-      {
-        title: 'One coordinated team',
-        description: 'Civil, technical and finishing trades are scheduled and supervised together.',
-      },
-      {
-        title: 'A written scope and quote',
-        description: 'You know what is included before the first wall is opened.',
-      },
-    ],
-    inclusions: [
-      {
-        title: 'Residential & Commercial Renovation',
-        description: 'Homes, villas, apartments, offices and commercial spaces.',
-      },
-      {
-        title: 'Interior Design & Space Planning',
-        description:
-          'Layouts, materials, lighting and finishes planned around how the space is used.',
-      },
-      {
-        title: 'Interior & Exterior Remodeling',
-        description: 'Kitchens, bathrooms, flooring, facades and structural layout changes.',
-      },
-      {
-        title: 'Finishing & Furnishing Solutions',
-        description: 'Paint, ceilings, woodwork, fixtures and furniture to complete the space.',
-      },
-    ],
-    benefits: [
-      {
-        title: 'One point of contact',
-        description: 'Design, trades and finishing coordinated by the same team.',
-      },
-      {
-        title: 'Decisions made early',
-        description: 'Fewer surprises on site because scope and finishes are agreed first.',
-      },
-      {
-        title: 'Inspection-led planning',
-        description: 'Hidden defects can be assessed before the renovation is designed.',
-      },
-    ],
-    process: [
-      { title: 'Brief', description: 'Tell us about the space, how you use it and your budget.' },
-      { title: 'Site visit', description: 'We measure, assess the condition and discuss options.' },
-      {
-        title: 'Design and quote',
-        description: 'Layout, finishes and a written scope with pricing.',
-      },
-      { title: 'Delivery', description: 'Coordinated work on site with progress updates.' },
-    ],
-    faqs: [
-      {
-        question: 'Do you work on commercial spaces as well as homes?',
-        answer: 'Yes. We take on residential and commercial renovation and remodeling.',
-      },
-      {
-        question: 'Can you handle furnishing as well as construction work?',
-        answer: 'Yes. Finishing and furnishing can be included in the same scope.',
-      },
-      quoteFaq,
-    ],
-    inquirySubject: 'renovation, remodeling or interior work',
-    cta: 'Discuss your renovation',
-    metaDescription:
-      'Residential and commercial renovation, interior design, space planning, remodeling and furnishing in Bahria Town Karachi.',
-  },
-  {
-    id: '02',
     slug: 'property-inspection',
     signature: 'inspection',
     navLabel: 'Inspection & Assessment',
@@ -239,6 +141,104 @@ export const services: readonly Service[] = [
     cta: 'Book an inspection',
     metaDescription:
       'Pre-purchase property inspection, condition reports, renovation cost estimates and market valuation in Bahria Town Karachi.',
+  },
+  {
+    id: '02',
+    slug: 'renovation',
+    signature: 'renovation',
+    navLabel: 'Renovation & Interiors',
+    title: 'Renovation, Remodeling & Interior Solutions',
+    headline: 'Reimagine. Redesign. Rebuild.',
+    summary: 'Residential and commercial renovation, interior design, remodeling and furnishing.',
+    intro:
+      'Whether it is a home, an office or a commercial space, we plan the layout, finishes and furnishing together, then deliver the work through one coordinated team.',
+    problems: [
+      {
+        title: 'Too many contractors',
+        description:
+          'Separate teams for civil work, electrical, carpentry and finishing make timelines and accountability hard to manage.',
+      },
+      {
+        title: 'Spaces that do not work',
+        description:
+          'Awkward layouts, poor storage and weak lighting remain even after expensive cosmetic changes.',
+      },
+      {
+        title: 'Unclear budgets',
+        description: 'Without an agreed scope, costs grow as decisions are made on site.',
+      },
+    ],
+    solutions: [
+      {
+        title: 'Design before demolition',
+        description: 'Space planning, materials and finishes are agreed before work starts.',
+      },
+      {
+        title: 'One coordinated team',
+        description: 'Civil, technical and finishing trades are scheduled and supervised together.',
+      },
+      {
+        title: 'A written scope and quote',
+        description: 'You know what is included before the first wall is opened.',
+      },
+    ],
+    inclusions: [
+      {
+        title: 'Residential & Commercial Renovation',
+        description: 'Homes, villas, apartments, offices and commercial spaces.',
+      },
+      {
+        title: 'Interior Design & Space Planning',
+        description:
+          'Layouts, materials, lighting and finishes planned around how the space is used.',
+      },
+      {
+        title: 'Interior & Exterior Remodeling',
+        description: 'Kitchens, bathrooms, flooring, facades and structural layout changes.',
+      },
+      {
+        title: 'Finishing & Furnishing Solutions',
+        description: 'Paint, ceilings, woodwork, fixtures and furniture to complete the space.',
+      },
+    ],
+    benefits: [
+      {
+        title: 'One point of contact',
+        description: 'Design, trades and finishing coordinated by the same team.',
+      },
+      {
+        title: 'Decisions made early',
+        description: 'Fewer surprises on site because scope and finishes are agreed first.',
+      },
+      {
+        title: 'Inspection-led planning',
+        description: 'Hidden defects can be assessed before the renovation is designed.',
+      },
+    ],
+    process: [
+      { title: 'Brief', description: 'Tell us about the space, how you use it and your budget.' },
+      { title: 'Site visit', description: 'We measure, assess the condition and discuss options.' },
+      {
+        title: 'Design and quote',
+        description: 'Layout, finishes and a written scope with pricing.',
+      },
+      { title: 'Delivery', description: 'Coordinated work on site with progress updates.' },
+    ],
+    faqs: [
+      {
+        question: 'Do you work on commercial spaces as well as homes?',
+        answer: 'Yes. We take on residential and commercial renovation and remodeling.',
+      },
+      {
+        question: 'Can you handle furnishing as well as construction work?',
+        answer: 'Yes. Finishing and furnishing can be included in the same scope.',
+      },
+      quoteFaq,
+    ],
+    inquirySubject: 'renovation, remodeling or interior work',
+    cta: 'Discuss your renovation',
+    metaDescription:
+      'Residential and commercial renovation, interior design, space planning, remodeling and furnishing in Bahria Town Karachi.',
   },
   {
     id: '03',

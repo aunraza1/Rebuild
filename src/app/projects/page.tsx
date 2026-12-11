@@ -8,7 +8,7 @@ import { projects } from '@/features/projects/projects';
 export const metadata: Metadata = {
   title: 'Projects & Portfolio',
   description:
-    'Renovation, inspection, construction, property and facility management projects by Rebuild Design & Realty in Bahria Town Karachi.',
+    'Inspection, renovation, construction, property and facility management projects by Rebuild Design & Realty in Bahria Town Karachi.',
   alternates: { canonical: '/projects' },
 };
 

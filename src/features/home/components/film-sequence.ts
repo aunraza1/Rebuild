@@ -1,19 +1,30 @@
 /**
- * Scroll-linked villa film: the owner's Google Flow clips (illustrative, AI-generated) sliced into
+ * Scroll-linked villa film: the owner's Google Flow clip (illustrative, AI-generated) sliced into
  * WebP frames under /public/film. Progress 0–1 maps to a fractional frame; the playhead eases
  * toward it and neighbouring frames are blended, so scrubbing reads as continuous motion.
- * Frames are decoded before use and loaded coarse-to-fine, so any scroll position has a frame.
+ *
+ * Performance: every other source frame is used and each is converted once into an ImageBitmap
+ * at full source resolution (smaller on phones). Bitmaps stay decoded, so drawing is a cheap blit; HTMLImageElements
+ * can be evicted from Chrome's decode cache and re-decoded synchronously mid-scroll, which is what
+ * made scrubbing stutter. Memory is about 350 MB on desktop and far less on phones.
  */
 
 export const FILM_FRAME_COUNT = 192;
 const FRAME_PATH = '/film';
-/** Frames that must be decoded before the canvas replaces the poster. */
-const READY_FRAMES = 16;
+/** Use every Nth source frame; blending between them keeps motion smooth. */
+const FRAME_STEP = 2;
+const FRAMES = Math.ceil(FILM_FRAME_COUNT / FRAME_STEP);
+/** Frames that must be ready before the canvas replaces the poster. */
+const READY_FRAMES = 8;
 const LOAD_CONCURRENCY = 6;
+/** Source frames are 1280px wide: never resample above that, never below what the screen shows. */
+const SOURCE_WIDTH = 1280;
+/** Canvas backing density cap; 2 keeps retina screens sharp without 3× phone canvases. */
+const MAX_RATIO = 2;
 /** Crop overflow mostly from the bottom (street) so rooflines are never cut. */
 const VERTICAL_ANCHOR = 0.2;
 /** Fraction of the remaining distance covered per animation frame. */
-const EASE = 0.18;
+const EASE = 0.2;
 
 export type FilmSequence = {
   ready: Promise<void>;
@@ -22,19 +33,27 @@ export type FilmSequence = {
   dispose: () => void;
 };
 
-const frameUrl = (index: number) => `${FRAME_PATH}/${String(index).padStart(4, '0')}.webp`;
+const frameUrl = (slot: number) =>
+  `${FRAME_PATH}/${String(Math.min(slot * FRAME_STEP, FILM_FRAME_COUNT - 1)).padStart(4, '0')}.webp`;
 
 export function createFilmSequence(canvas: HTMLCanvasElement): FilmSequence {
   const maybeContext = canvas.getContext('2d', { alpha: false });
   if (!maybeContext) throw new Error('Canvas 2D context unavailable');
   const context: CanvasRenderingContext2D = maybeContext;
 
-  const frames: (HTMLImageElement | undefined)[] = new Array(FILM_FRAME_COUNT);
+  const ratio = Math.min(window.devicePixelRatio || 1, MAX_RATIO);
+  const bitmapWidth = Math.min(
+    SOURCE_WIDTH,
+    Math.round((canvas.parentElement?.clientWidth ?? window.innerWidth) * ratio),
+  );
+
+  const frames: (ImageBitmap | undefined)[] = new Array(FRAMES);
   let disposed = false;
   let target = 0;
   let playhead = 0;
   let raf = 0;
   let loadedCount = 0;
+  let settled = 0;
   let resolveReady: () => void = () => undefined;
   let rejectReady: (reason: unknown) => void = () => undefined;
   const ready = new Promise<void>((resolve, reject) => {
@@ -42,57 +61,77 @@ export function createFilmSequence(canvas: HTMLCanvasElement): FilmSequence {
     rejectReady = reject;
   });
 
-  // Coarse-to-fine order: every 16th frame first, then fill in.
+  // Coarse-to-fine order: every 8th slot first, then fill in, so any position has a nearby frame.
   const order: number[] = [];
   const queued = new Set<number>();
-  for (let step = 16; step >= 1; step = Math.floor(step / 2)) {
-    for (let index = 0; index < FILM_FRAME_COUNT; index += step) {
-      if (!queued.has(index)) {
-        queued.add(index);
-        order.push(index);
+  for (let step = 8; step >= 1; step = Math.floor(step / 2)) {
+    for (let slot = 0; slot < FRAMES; slot += step) {
+      if (!queued.has(slot)) {
+        queued.add(slot);
+        order.push(slot);
       }
     }
   }
   let cursor = 0;
 
-  function loadNext(): void {
-    if (disposed || cursor >= order.length) return;
-    const index = order[cursor++];
+  async function toBitmap(url: string): Promise<ImageBitmap> {
     const image = new Image();
-    image.src = frameUrl(index);
-    image
-      .decode()
-      .then(() => {
-        if (disposed) return;
-        frames[index] = image;
-        loadedCount += 1;
-        if (loadedCount === READY_FRAMES) resolveReady();
-        if (Math.abs(index - playhead) < 2) schedule();
-      })
-      .catch(() => {
-        if (index === 0) rejectReady(new Error(`Film frame failed: ${frameUrl(index)}`));
-      })
-      .finally(loadNext);
+    image.src = url;
+    await image.decode();
+    const height = Math.round((bitmapWidth / image.naturalWidth) * image.naturalHeight);
+    return createImageBitmap(image, {
+      resizeWidth: bitmapWidth,
+      resizeHeight: height,
+      resizeQuality: 'high',
+    });
   }
 
-  function nearestLoaded(index: number): HTMLImageElement | undefined {
-    for (let offset = 0; offset < FILM_FRAME_COUNT; offset += 1) {
-      const before = frames[index - offset];
+  function loadNext(): void {
+    if (disposed || cursor >= order.length) return;
+    const slot = order[cursor++];
+    toBitmap(frameUrl(slot))
+      .then((bitmap) => {
+        if (disposed) {
+          bitmap.close();
+          return;
+        }
+        frames[slot] = bitmap;
+        loadedCount += 1;
+        if (loadedCount === READY_FRAMES) resolveReady();
+        if (Math.abs(slot - playhead) < 2) schedule();
+      })
+      .catch(() => {
+        console.warn(`Film frame failed to load: ${frameUrl(slot)}`);
+      })
+      .finally(() => {
+        settled += 1;
+        // Everything has been tried: show whatever loaded rather than staying on the poster.
+        if (settled === FRAMES) {
+          if (loadedCount > 0) resolveReady();
+          else rejectReady(new Error('No film frames could be loaded'));
+        }
+        loadNext();
+      });
+  }
+
+  function nearestLoaded(slot: number): ImageBitmap | undefined {
+    for (let offset = 0; offset < FRAMES; offset += 1) {
+      const before = frames[slot - offset];
       if (before) return before;
-      const after = frames[index + offset];
+      const after = frames[slot + offset];
       if (after) return after;
     }
     return undefined;
   }
 
-  function paint(image: HTMLImageElement, alpha: number): void {
+  function paint(bitmap: ImageBitmap, alpha: number): void {
     const { width, height } = canvas;
-    const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
-    const drawWidth = image.naturalWidth * scale;
-    const drawHeight = image.naturalHeight * scale;
+    const scale = Math.max(width / bitmap.width, height / bitmap.height);
+    const drawWidth = bitmap.width * scale;
+    const drawHeight = bitmap.height * scale;
     context.globalAlpha = alpha;
     context.drawImage(
-      image,
+      bitmap,
       (width - drawWidth) / 2,
       (height - drawHeight) * VERTICAL_ANCHOR,
       drawWidth,
@@ -106,8 +145,8 @@ export function createFilmSequence(canvas: HTMLCanvasElement): FilmSequence {
     const first = nearestLoaded(base);
     if (!first) return;
     paint(first, 1);
-    const second = frames[Math.min(base + 1, FILM_FRAME_COUNT - 1)];
-    if (second && second !== first && blend > 0.02) paint(second, blend);
+    const second = frames[Math.min(base + 1, FRAMES - 1)];
+    if (second && second !== first && blend > 0.04) paint(second, blend);
     context.globalAlpha = 1;
   }
 
@@ -129,8 +168,6 @@ export function createFilmSequence(canvas: HTMLCanvasElement): FilmSequence {
   return {
     ready,
     resize(width, height) {
-      // Frames are 1600px wide; a higher backing ratio adds cost without detail.
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.25);
       canvas.width = Math.max(1, Math.round(width * ratio));
       canvas.height = Math.max(1, Math.round(height * ratio));
       context.imageSmoothingEnabled = true;
@@ -138,12 +175,13 @@ export function createFilmSequence(canvas: HTMLCanvasElement): FilmSequence {
       schedule();
     },
     render(progress) {
-      target = Math.min(1, Math.max(0, progress)) * (FILM_FRAME_COUNT - 1);
+      target = Math.min(1, Math.max(0, progress)) * (FRAMES - 1);
       schedule();
     },
     dispose() {
       disposed = true;
       if (raf) cancelAnimationFrame(raf);
+      frames.forEach((bitmap) => bitmap?.close());
       frames.fill(undefined);
     },
   };
