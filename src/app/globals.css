@@ -2525,10 +2525,9 @@ body:has([data-variant='cinema']) .nav {
   color: var(--navy);
 }
 
-
 @media (max-width: 900px) {
   .showcase-head,
-    .showcase-row {
+  .showcase-row {
     grid-template-columns: 1fr;
     gap: 28px;
   }
@@ -2542,7 +2541,6 @@ body:has([data-variant='cinema']) .nav {
     margin-top: 28px;
   }
 }
-
 
 /* =====================================================================
    Elegant type: high-contrast serif display, italic accents
@@ -2629,16 +2627,59 @@ body:has(.film-hero) .nav {
   object-fit: cover;
   object-position: 50% 20%;
 }
+.film-media video,
 .film-media canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
   opacity: 0;
   transition: opacity 600ms var(--ease);
 }
-[data-film-ready] .film-media canvas {
+/* Canvas (frame player) shows first; on desktop the sharp video replaces it once downloaded. */
+[data-film-ready]:not([data-film-video]) .film-media canvas,
+[data-film-video] .film-media video {
   opacity: 1;
+}
+/* Shown only while the film downloads, so a still frame never reads as a broken scroll. */
+.film-loading {
+  position: absolute;
+  top: calc(var(--nav-h) + 16px);
+  right: 16px;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #0b1430b3;
+  color: var(--white);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[data-film-loading] .film-loading {
+  display: inline-flex;
+}
+.film-loading-bar {
+  position: relative;
+  width: 44px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #ffffff40;
+}
+.film-loading-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--orange);
+  transform: scaleX(var(--film-load, 0.05));
+  transform-origin: left;
+  transition: transform 200ms linear;
 }
 .film-scrim {
   position: absolute;
@@ -3120,7 +3161,9 @@ body .nav:has(.drawer) {
 }
 /* Lining figures in the display sans: the serif's old-style numerals read as uneven. */
 .process-no {
-  font: 300 44px / 1 var(--font-display), sans-serif;
+  font:
+    300 44px / 1 var(--font-display),
+    sans-serif;
   font-variant-numeric: lining-nums tabular-nums;
   letter-spacing: -0.02em;
   color: var(--orange);

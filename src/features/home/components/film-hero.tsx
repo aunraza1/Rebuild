@@ -48,27 +48,40 @@ function captionOpacity(progress: number, from: number, to: number): number {
 
 export function FilmHero() {
   const rootRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
+    const video = videoRef.current;
     const canvas = canvasRef.current;
-    if (!root || !canvas) return;
+    if (!root || !video || !canvas) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (motion.matches) return;
 
     let cleanup: (() => void) | undefined;
     let cancelled = false;
 
-    void import('./film-sequence').then(({ createFilmSequence }) => {
+    void import('./film-player').then(({ createHeroFilm }) => {
       if (cancelled) return;
-      const film = createFilmSequence(canvas);
+      const loading = root.querySelector<HTMLElement>('.film-loading');
+      root.setAttribute('data-film-loading', '');
+      // Phones report preview-set progress, desktop the sharp video download; the film already
+      // follows scroll meanwhile, and the indicator explains why it may look soft.
+      const onProgress = (fraction: number) => {
+        loading?.style.setProperty('--film-load', fraction.toFixed(3));
+        if (fraction >= 1) root.removeAttribute('data-film-loading');
+      };
+      const film = createHeroFilm({
+        video,
+        canvas,
+        onProgress,
+        onSharpVideo: () => root.setAttribute('data-film-video', ''),
+      });
       const intro = root.querySelector<HTMLElement>('.film-intro');
       const captions = Array.from(root.querySelectorAll<HTMLElement>('.film-caption'));
-      let frame = 0;
 
       const update = () => {
-        frame = 0;
         const rect = root.getBoundingClientRect();
         const distance = rect.height - window.innerHeight;
         const progress = distance > 0 ? Math.min(1, Math.max(0, -rect.top / distance)) : 0;
@@ -86,30 +99,33 @@ export function FilmHero() {
           caption.style.transform = `translateY(${(1 - opacity) * 16}px)`;
         });
       };
-      const onScroll = () => {
-        if (!frame) frame = requestAnimationFrame(update);
-      };
-      const resize = new ResizeObserver(([entry]) => {
-        if (entry) film.resize(entry.contentRect.width, entry.contentRect.height);
-        update();
-      });
-      if (canvas.parentElement) resize.observe(canvas.parentElement);
+      // Scroll events already fire once per rendered frame; seeking straight away (rather than
+      // on the next animation frame) keeps the film one frame closer to the finger.
+      const onScroll = update;
       window.addEventListener('scroll', onScroll, { passive: true });
       film.ready
         .then(() => {
-          if (!cancelled) root.setAttribute('data-film-ready', '');
+          if (cancelled) return;
+          root.setAttribute('data-film-ready', '');
         })
-        .catch((error: unknown) =>
-          console.warn('Villa film unavailable; keeping the poster.', error),
-        );
+        .catch((error: unknown) => {
+          root.removeAttribute('data-film-loading');
+          console.warn('Villa film unavailable; keeping the poster.', error);
+        });
+      const onResize = () => {
+        film.resize?.();
+        update();
+      };
+      window.addEventListener('resize', onResize);
       update();
 
       cleanup = () => {
         window.removeEventListener('scroll', onScroll);
-        if (frame) cancelAnimationFrame(frame);
-        resize.disconnect();
+        window.removeEventListener('resize', onResize);
         film.dispose();
         root.removeAttribute('data-film-ready');
+        root.removeAttribute('data-film-video');
+        root.removeAttribute('data-film-loading');
       };
     });
 
@@ -131,6 +147,7 @@ export function FilmHero() {
             priority
             sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
           />
+          <video ref={videoRef} muted playsInline preload="none" />
           <canvas ref={canvasRef} />
         </div>
         <div className="film-scrim" aria-hidden="true" />
@@ -174,6 +191,10 @@ export function FilmHero() {
         <a className="film-skip" href="#services">
           Scroll to explore · Skip to services ↓
         </a>
+        <p className="film-loading" role="status">
+          <span className="film-loading-bar" aria-hidden="true" />
+          Loading film
+        </p>
         <p className="film-note">Illustrative AI-generated architectural film</p>
         <span className="film-progress" aria-hidden="true" />
       </div>
