@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
-import { phone, phoneDisplay, serviceArea, whatsapp } from '@/config/contact';
+import { serviceArea } from '@/config/contact';
 import { consultationLink } from '@/config/navigation';
 
 /** Trust cues limited to commitments already stated in the service content. */
@@ -57,7 +57,11 @@ export function FilmHero() {
     const canvas = canvasRef.current;
     if (!root || !video || !canvas) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motion.matches) return;
+    if (motion.matches) {
+      // No film for reduced motion: the poster stays, so there is nothing to wait for.
+      root.removeAttribute('data-film-loading');
+      return;
+    }
 
     let cleanup: (() => void) | undefined;
     let cancelled = false;
@@ -136,7 +140,9 @@ export function FilmHero() {
   }, []);
 
   return (
-    <section className="film-hero" ref={rootRef} aria-labelledby="home-title">
+    // The loading pill is on from the first paint (before any JS arrives), so the still poster
+    // never looks like a broken scroll; the effect clears it once the film responds.
+    <section className="film-hero" ref={rootRef} aria-labelledby="home-title" data-film-loading="">
       <div className="film-stage">
         <div className="film-media" aria-hidden="true">
           {/* Portrait screens cover-crop by height, so request width for 16:9 at full height. */}
@@ -165,12 +171,6 @@ export function FilmHero() {
             <Link className="button button--accent" href={consultationLink.href}>
               {consultationLink.label} <span aria-hidden="true">→</span>
             </Link>
-            <a className="text-link" href={whatsapp}>
-              WhatsApp us <span aria-hidden="true">↗</span>
-            </a>
-            <a className="text-link" href={`tel:${phone}`}>
-              Call {phoneDisplay}
-            </a>
           </div>
           <ul className="home-assurances" aria-label="How we work">
             {ASSURANCES.map((item) => (
@@ -195,7 +195,6 @@ export function FilmHero() {
           <span className="film-loading-bar" aria-hidden="true" />
           Loading film
         </p>
-        <p className="film-note">Illustrative AI-generated architectural film</p>
         <span className="film-progress" aria-hidden="true" />
       </div>
     </section>

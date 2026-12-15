@@ -89,8 +89,8 @@ export function OverseasReport() {
         <p className="eyebrow">How you stay informed</p>
         <h3>Reports you can act on, wherever you are.</h3>
         <p>
-          Today, reports are shared by WhatsApp and email with photographs. This interface shows the
-          kind of information each update covers.
+          Today, reports are shared with photographs. This interface shows the kind of information
+          each update covers.
         </p>
         <ul className="sign-list">
           <li>Visit date and photographs</li>

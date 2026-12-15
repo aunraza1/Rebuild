@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { phone, phoneDisplay, serviceArea, whatsapp } from '@/config/contact';
+import { phone, phoneDisplay, serviceArea } from '@/config/contact';
 import { primaryNavigation } from '@/config/navigation';
 import { photos } from '@/config/photos';
 import { services } from '@/features/services/services';
@@ -40,7 +40,6 @@ export function SiteFooter() {
         </nav>
         <div className="footer-col">
           <span className="eyebrow">Contact</span>
-          <a href={whatsapp}>WhatsApp ↗</a>
           <a href={`tel:${phone}`}>{phoneDisplay}</a>
           <span>{serviceArea}</span>
         </div>

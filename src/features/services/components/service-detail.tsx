@@ -4,17 +4,18 @@ import type { ReactNode } from 'react';
 import { Breadcrumbs } from '@/components/shared/breadcrumbs';
 import { FaqList } from '@/components/shared/faq-list';
 import { InquiryForm } from '@/components/shared/inquiry-form';
-import { inquiryUrl } from '@/config/contact';
-import { photos, servicePhotos } from '@/config/photos';
+import { phone, phoneDisplay } from '@/config/contact';
+import { photos, problemPhotos, servicePhotos } from '@/config/photos';
 import { services, type Service, type Signature } from '@/features/services/services';
-import { InspectionHotspots } from './signatures/inspection-hotspots';
+import { ServiceIcon } from './service-icon';
+import { InspectionWalkthrough } from './signatures/inspection-walkthrough';
 import { MaintenanceSystems } from './signatures/maintenance-systems';
 import { OverseasReport } from './signatures/overseas-report';
 import { RenovationCompare } from './signatures/renovation-compare';
 
 const SIGNATURES: Record<Signature, { title: string; node?: ReactNode }> = {
   renovation: { title: 'Before and after', node: <RenovationCompare /> },
-  inspection: { title: 'Explore an inspection', node: <InspectionHotspots /> },
+  inspection: { title: 'Thorough, on site, documented.' },
   construction: { title: 'Planned, supervised, delivered.' },
   management: { title: 'What an owner update covers', node: <OverseasReport /> },
   facility: { title: 'Every system in the building', node: <MaintenanceSystems /> },
@@ -44,11 +45,8 @@ export function ServiceDetail({ service }: { service: Service }) {
           <h1>{service.headline}</h1>
           <p className="lead">{service.intro}</p>
           <div className="actions">
-            <a className="button button--primary" href={inquiryUrl(service.inquirySubject)}>
+            <a className="button button--primary" href="#inquiry">
               {service.cta} <span aria-hidden="true">↗</span>
-            </a>
-            <a className="text-link" href="#inquiry">
-              Send a detailed inquiry ↓
             </a>
           </div>
         </div>
@@ -60,29 +58,60 @@ export function ServiceDetail({ service }: { service: Service }) {
           <p className="eyebrow">The challenge</p>
           <h2 id="problems-title">What usually goes wrong.</h2>
         </div>
-        <ol className="problem-list">
-          {service.problems.map((problem) => (
-            <li key={problem.title}>
-              <h3>{problem.title}</h3>
-              <p>{problem.description}</p>
-            </li>
-          ))}
+        <ol className="problem-cards">
+          {service.problems.map((problem, index) => {
+            const photo = problemPhotos[problem.title];
+            return (
+              <li key={problem.title} data-photo={photo ? '' : undefined}>
+                {photo ? (
+                  <div className="problem-media">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 33vw"
+                    />
+                  </div>
+                ) : null}
+                <div className="problem-body">
+                  <span className="problem-badge" aria-hidden="true">
+                    <ServiceIcon text={problem.title} />
+                  </span>
+                  <span className="problem-num" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h3>{problem.title}</h3>
+                  <p>{problem.description}</p>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </section>
 
-      <figure className="image-break" aria-hidden="true">
-        <Image src={breakPhoto.src} alt="" fill sizes="100vw" />
-        <figcaption>{service.title}</figcaption>
-      </figure>
+      {service.signature === 'inspection' ? (
+        <InspectionWalkthrough />
+      ) : (
+        <figure className="image-break" aria-hidden="true">
+          <Image src={breakPhoto.src} alt="" fill sizes="100vw" />
+          <figcaption>{service.title}</figcaption>
+        </figure>
+      )}
 
       <section className="band band--tint" aria-labelledby="signature-title">
         <div className="split-head">
           <p className="eyebrow">Our approach</p>
           <h2 id="signature-title">{signature.title}</h2>
         </div>
-        <ul className="solution-list">
-          {service.solutions.map((solution) => (
+        <ul className="solution-cards">
+          {service.solutions.map((solution, index) => (
             <li key={solution.title}>
+              <span className="card-icon" aria-hidden="true">
+                <ServiceIcon text={solution.title} />
+              </span>
+              <span className="card-num" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
               <h3>{solution.title}</h3>
               <p>{solution.description}</p>
             </li>
@@ -134,7 +163,12 @@ export function ServiceDetail({ service }: { service: Service }) {
         <div className="benefit-row">
           {service.benefits.map((benefit, index) => (
             <article key={benefit.title}>
-              <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <div className="benefit-top" aria-hidden="true">
+                <span className="benefit-icon">
+                  <ServiceIcon text={benefit.title} />
+                </span>
+                <span className="benefit-num">{String(index + 1).padStart(2, '0')}</span>
+              </div>
               <h3>{benefit.title}</h3>
               <p>{benefit.description}</p>
             </article>
@@ -147,9 +181,13 @@ export function ServiceDetail({ service }: { service: Service }) {
           <p className="eyebrow">How it works</p>
           <h2 id="process-title">From first message to done.</h2>
         </div>
-        <ol className="process-line">
-          {service.process.map((step) => (
+        <ol className="svc-process">
+          {service.process.map((step, index) => (
             <li key={step.title}>
+              <span className="process-node" aria-hidden="true">
+                <ServiceIcon text={step.title} />
+                <small>{index + 1}</small>
+              </span>
               <h3>{step.title}</h3>
               <p>{step.description}</p>
             </li>
@@ -170,9 +208,9 @@ export function ServiceDetail({ service }: { service: Service }) {
           <div>
             <p className="eyebrow">Start here</p>
             <h2 id="inquiry-title">{service.cta}.</h2>
-            <p>Share a few details and continue the conversation on WhatsApp.</p>
-            <a className="text-link text-link--light" href={inquiryUrl(service.inquirySubject)}>
-              Prefer a quick chat? Message us directly ↗
+            <p>Share a few details and we will get back to you.</p>
+            <a className="text-link text-link--light" href={`tel:${phone}`}>
+              Prefer to talk? Call {phoneDisplay}
             </a>
           </div>
           <InquiryForm subject={service.inquirySubject} heading={`Inquiry: ${service.navLabel}`} />

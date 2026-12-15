@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { whatsapp } from '@/config/contact';
 import { consultationLink } from '@/config/navigation';
 
 const STEPS = [
@@ -21,9 +20,6 @@ export function ProcessSection() {
           </h2>
           <p>Every enquiry follows the same four steps, so you always know what happens next.</p>
           <div className="process-links">
-            <a className="text-link" href={whatsapp}>
-              WhatsApp us <span aria-hidden="true">↗</span>
-            </a>
             <Link className="text-link" href={consultationLink.href}>
               {consultationLink.label} <span aria-hidden="true">→</span>
             </Link>

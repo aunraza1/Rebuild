@@ -82,7 +82,7 @@ export function InquiryForm({
           {error('name')}
         </label>
         <label className="field">
-          <span>Phone / WhatsApp *</span>
+          <span>Phone *</span>
           <input {...field('phone')} type="tel" autoComplete="tel" inputMode="tel" required />
           {error('phone')}
         </label>

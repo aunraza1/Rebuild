@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const STEPS = [
   ['Send your request', 'Choose the service and share your property details.'],
-  ['We confirm a time', 'We reply on WhatsApp to agree a call or site visit.'],
+  ['We confirm a time', 'We get back to you to agree a call or site visit.'],
   ['Consultation', 'We discuss scope, priorities, timing and next steps.'],
   ['Your quote', 'You receive a clear scope and quote before any work begins.'],
 ] as const;
@@ -26,7 +26,7 @@ export default function BookConsultationPage() {
         crumbs={[{ label: 'Book a Consultation' }]}
         eyebrow="Consultation"
         title="Book a consultation."
-        lead="Tell us about your property and what you are planning. Consultation requests are confirmed by WhatsApp — there is no online calendar booking."
+        lead="Tell us about your property and what you are planning. We confirm every request personally — there is no online calendar booking."
       />
       <section className="band" aria-label="Consultation request">
         <div className="inquiry-layout inquiry-layout--light">
@@ -55,7 +55,7 @@ export default function BookConsultationPage() {
               {
                 name: 'format',
                 label: 'Preferred format',
-                options: ['Phone call', 'WhatsApp call', 'Site visit'],
+                options: ['Phone call', 'Site visit'],
               },
             ]}
             messageLabel="What would you like to discuss?"

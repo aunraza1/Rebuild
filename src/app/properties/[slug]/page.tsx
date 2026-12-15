@@ -155,7 +155,7 @@ async function PropertyContent({ params }: { params: PageProps<'/properties/[slu
           <div>
             <p className="eyebrow">Enquire</p>
             <h2 id="enquire-title">Ask about this property.</h2>
-            <p>Share a few details and continue the conversation on WhatsApp.</p>
+            <p>Share a few details and we will get back to you.</p>
           </div>
           <InquiryForm subject={`the property "${property.title}"`} heading="Property enquiry" />
         </div>

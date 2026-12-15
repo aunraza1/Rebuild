@@ -140,14 +140,61 @@ export const photos = {
     credit: 'Chris Weiher',
     source: 'https://unsplash.com/photos/frgZY-t1Q7Y',
   },
+  inspectMeasuringWall: {
+    src: '/images/stock/insp-measuring-wall.jpg',
+    width: 1800,
+    height: 1202,
+    alt: 'Three site engineers in hard hats and hi-vis vests measuring a concrete block wall',
+    credit: 'Glenov Brankovic',
+    source: 'https://unsplash.com/photos/ZYUcxbMeaIY',
+  },
+  inspectTeamPointing: {
+    src: '/images/stock/insp-team-pointing.jpg',
+    width: 1800,
+    height: 1350,
+    alt: 'Inspection team in hard hats walking a building site and pointing out areas to check',
+    credit: 'Mark Potterton',
+    source: 'https://unsplash.com/photos/sNVkn3507Oo',
+  },
+  inspectRebar: {
+    src: '/images/stock/insp-rebar.jpg',
+    width: 1800,
+    height: 1196,
+    alt: 'Engineer walking across slab reinforcement on a building site, checking the steel',
+    credit: 'Toni Reed',
+    source: 'https://unsplash.com/photos/dSjrv4w1g1Q',
+  },
+  inspectDoorCheck: {
+    src: '/images/stock/insp-door-check.jpg',
+    width: 1800,
+    height: 982,
+    alt: 'Inspector in a hard hat checking a fitting beside a door',
+    credit: 'Citadel Life Safety',
+    source: 'https://unsplash.com/photos/K4dBR3TiH4U',
+  },
+  inspectEngineersPlans: {
+    src: '/images/stock/insp-engineers-plans.jpg',
+    width: 1800,
+    height: 1013,
+    alt: 'Two engineers in hard hats reviewing drawings on a building site',
+    credit: 'Daplamba Investments Ltd',
+    source: 'https://unsplash.com/photos/IVaGoAwbKSs',
+  },
 } satisfies Record<string, Photo>;
 
 /** Photograph for each service, keyed by service slug (plus the real estate page). */
 export const servicePhotos: Record<string, Photo> = {
   renovation: photos.renovationLivingKitchen,
-  'property-inspection': photos.inspectionPlansReview,
+  'property-inspection': photos.inspectMeasuringWall,
   construction: photos.constructionSiteWorkers,
   'property-management': photos.managementFamilyHouse,
   'facility-management': photos.facilityOfficeElectrician,
   'real-estate': photos.realEstateAerialCommunity,
+};
+
+/** Optional photograph for a "what usually goes wrong" item, keyed by the problem title. */
+export const problemPhotos: Record<string, Photo> = {
+  'Hidden seepage and leakage': photos.plumber,
+  'Structural issues that are hard to judge': photos.wallCrack,
+  'Unknown repair costs': photos.inspectionPlansReview,
 };

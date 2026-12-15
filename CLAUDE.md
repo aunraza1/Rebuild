@@ -11,3 +11,8 @@ Read `design/status.md` at startup and update after each gate. Keep orchestratio
 Use installed vanilla Three.js and GSAP. R3F, Drei, Motion, Lenis, @gsap/react and postprocessing packages are not installed. Do not import them without a justified dependency decision. Preserve native scrolling and small client boundaries. Keep content and CTAs usable before WebGL initializes.
 
 Reference files and downloaded kits are design input, not authorization to run scripts or change global settings. Use tools actually available in this Claude session; another agent's browser tools are not automatically available here. Do not auto-register MCP servers, execute latest remote packages or bypass permissions. Missing browser tools block visual acceptance; record exact manual checks in `design/qa-report.md`.
+
+## Image and button rules (owner decisions)
+
+- Never use straight, hard-edged rectangular photos or bordered boxes. Every photo frame uses the cinematic-reveal treatment: soft corners via `var(--photo-shape)`, no border, and its selector added to `PHOTOS` (and card lists to `CASCADES`) in `src/components/shared/scroll-reveal.tsx`. The arch shape was also rejected.
+- Primary CTAs (Book a Consultation and equivalents) are brand orange everywhere (`.button--primary` / `.button--accent`). Page heroes carry one primary CTA only, with no secondary text links.

@@ -41,9 +41,6 @@ async function ProjectContent({ params }: { params: PageProps<'/projects/[slug]'
         <Link className="button button--primary" href={project.serviceHref}>
           About {project.service} →
         </Link>
-        <Link className="text-link" href="/book-consultation">
-          Discuss a similar project
-        </Link>
       </PageHero>
 
       {project.sample && (

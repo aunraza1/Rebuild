@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { PageHero } from '@/components/shared/page-hero';
 import { photos } from '@/config/photos';
 import { InquiryForm } from '@/components/shared/inquiry-form';
-import { inquiryUrl, phone, phoneDisplay, serviceArea } from '@/config/contact';
+import { phone, phoneDisplay, serviceArea } from '@/config/contact';
 import { services } from '@/features/services/services';
 
 export const metadata: Metadata = {
@@ -19,15 +19,9 @@ export default function ContactPage() {
         crumbs={[{ label: 'Contact Us' }]}
         eyebrow="Contact"
         title="Let’s talk about your property."
-        lead="Message us on WhatsApp, call, or send the details below. We discuss the scope first and arrange a visit where needed."
+        lead="Call us or send the details below. We discuss the scope first and arrange a visit where needed."
         aside={
           <dl className="contact-card">
-            <div>
-              <dt>WhatsApp</dt>
-              <dd>
-                <a href={inquiryUrl('help with my property')}>Start a chat ↗</a>
-              </dd>
-            </div>
             <div>
               <dt>Phone</dt>
               <dd>
