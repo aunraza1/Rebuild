@@ -93,6 +93,24 @@ export default function RealEstatePage() {
           />
         </div>
       </section>
+      <section className="band list-cta" aria-labelledby="list-cta-title">
+        <div className="list-cta-inner">
+          <div>
+            <p className="eyebrow">Property owners</p>
+            <h2 id="list-cta-title">
+              Selling or renting out? <span className="accent">List it with us.</span>
+            </h2>
+            <p>
+              Share your plot, villa or apartment. We review every submission, and only its type and
+              size are shown publicly.
+            </p>
+          </div>
+          <Link className="button button--primary" href="/list-your-property">
+            List your property <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
+
       <section className="band band--tint" aria-labelledby="re-faq">
         <div className="split-head">
           <p className="eyebrow">Questions</p>

@@ -135,3 +135,20 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 
 ## Run 33 — Reverted Runs 31–32 on home (owner preferred previous version)
 - Home restored to the committed (HEAD) original: FilmHero, ServiceShowcase rows, HomeMotion, Process. Industries moved from Home to About ("Industries we have served", owner-confirmed). Services page keeps the stacking cards via new ServiceStack component.
+
+## Run 34 — Leads database + admin portal
+- Drizzle ORM + postgres.js + Zod. Tables: leads, admins, admin_sessions (migration drizzle/0000, applied).
+- Public InquiryForm now saves to DB via server action (honeypot, server validation). No WhatsApp.
+- Public pages moved into src/app/(site) route group (URLs unchanged); /admin has its own chrome, noindex.
+- /admin/login, /admin/leads (status tabs, search, pagination), /admin/leads/[id] (status update), /admin/leads/export (CSV).
+- Auth: scrypt passwords, random session token (SHA-256 stored), httpOnly cookie scoped to /admin, 12h.
+- Admin accounts: ADMIN_PASSWORD=… pnpm admin:create <email> "<Name>".
+- Blocker: the running dev server must be restarted after the route-group move before build/QA.
+
+## Run 35 — Property listing submissions
+- /list-your-property (public form) → property_listings (pending). Admin /admin/listings approve/reject.
+- Approved listings show on /properties with type, purpose, size and RB reference only.
+- Initial admin account created. Login placeholders added. E2E verified in headless Chrome; test rows deleted. Build passes.
+
+## Run 36 — Admin shell
+- Admin email corrected. Portal pages moved to src/app/admin/(portal) with sidebar (grouped nav from features/admin/shell/nav.ts) + sticky header (section title, account, sign out); off-canvas drawer under 960px.

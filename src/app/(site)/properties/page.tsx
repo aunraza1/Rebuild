@@ -5,6 +5,22 @@ import { Suspense } from 'react';
 import { PageHero } from '@/components/shared/page-hero';
 import { photos } from '@/config/photos';
 import { filterProperties, purposeLabels, typeLabels } from '@/features/properties/properties';
+import { publicListings } from '@/features/listings/service';
+import {
+  formatReference,
+  formatSize,
+  LISTING_PURPOSE_LABELS,
+  LISTING_TYPE_LABELS,
+} from '@/features/listings/labels';
+import type { ListingType } from '@/lib/server/db/schema';
+
+/** Maps the sample-listing type filter onto owner-listing types. */
+const OWNER_TYPE: Record<string, ListingType> = {
+  house: 'villa',
+  plot: 'plot',
+  apartment: 'apartment',
+  commercial: 'commercial',
+};
 
 export const metadata: Metadata = {
   title: 'Property Listings',
@@ -26,6 +42,13 @@ async function Listings({
   const purpose = single(params.purpose);
   const type = single(params.type);
   const results = filterProperties({ purpose, type });
+  // Owner listings are for sale or rent only, so an "investment" filter excludes them.
+  const ownerListings =
+    purpose === 'investment'
+      ? []
+      : (await publicListings(type ? OWNER_TYPE[type] : undefined)).filter(
+          (listing) => !purpose || listing.purpose === purpose,
+        );
 
   return (
     <>
@@ -56,7 +79,26 @@ async function Listings({
           Apply filters
         </button>
       </form>
-      {results.length === 0 ? (
+      {ownerListings.length > 0 ? (
+        <ul className="owner-listings" aria-label="Owner listings">
+          {ownerListings.map((listing) => (
+            <li key={listing.id}>
+              <span className="owner-listing-meta">
+                {LISTING_PURPOSE_LABELS[listing.purpose]} · Ref {formatReference(listing.reference)}
+              </span>
+              <strong>{LISTING_TYPE_LABELS[listing.type]}</strong>
+              <span className="owner-listing-size">
+                {formatSize(listing.size, listing.sizeUnit)}
+              </span>
+              <span className="owner-listing-area">Bahria Town Karachi</span>
+              <Link className="owner-listing-link" href="/contact#inquiry">
+                Enquire about this property <span aria-hidden="true">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {results.length === 0 && ownerListings.length === 0 ? (
         <div className="empty-state">
           <h2>No published listings{purpose || type ? ' match these filters' : ' yet'}.</h2>
           <p>
@@ -67,7 +109,8 @@ async function Listings({
             Share my requirements →
           </Link>
         </div>
-      ) : (
+      ) : null}
+      {results.length > 0 ? (
         <ul className="listing-cards">
           {results.map((property) => (
             <li key={property.slug}>
@@ -106,7 +149,7 @@ async function Listings({
             </li>
           ))}
         </ul>
-      )}
+      ) : null}
     </>
   );
 }
@@ -125,6 +168,23 @@ export default function PropertiesPage({ searchParams }: PageProps<'/properties'
         <Suspense fallback={<p className="loading">Loading listings…</p>}>
           <Listings searchParams={searchParams} />
         </Suspense>
+      </section>
+      <section className="band band--tint list-cta" aria-labelledby="list-cta-title">
+        <div className="list-cta-inner">
+          <div>
+            <p className="eyebrow">Property owners</p>
+            <h2 id="list-cta-title">
+              Selling or renting out? <span className="accent">List it with us.</span>
+            </h2>
+            <p>
+              Share your plot, villa or apartment. We review every submission, and only its type and
+              size are shown publicly.
+            </p>
+          </div>
+          <Link className="button button--primary" href="/list-your-property">
+            List your property <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       </section>
     </main>
   );

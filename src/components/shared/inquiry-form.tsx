@@ -1,12 +1,13 @@
 'use client';
 
-import { useId, useState, type FormEvent } from 'react';
-import { whatsappMessageUrl } from '@/config/contact';
+import { useActionState, useEffect, useId, useRef, startTransition, type FormEvent } from 'react';
+import { submitInquiry } from '@/features/leads/actions';
+import type { InquiryField, InquiryState } from '@/features/leads/schema';
 
 export type SelectField = { name: string; label: string; options: readonly string[] };
 
 type Props = {
-  /** Used in the WhatsApp message, e.g. "a property inspection". */
+  /** Stored with the lead, e.g. "a property inspection". */
   subject: string;
   heading?: string;
   selects?: readonly SelectField[];
@@ -14,14 +15,9 @@ type Props = {
   submitLabel?: string;
 };
 
-type Errors = Partial<Record<'name' | 'phone' | 'message', string>>;
+const INITIAL: InquiryState = { status: 'idle' };
 
-const PHONE_PATTERN = /^[+\d][\d\s-]{6,18}$/;
-
-/**
- * There is no inquiry backend. The form validates input and opens a prefilled WhatsApp
- * conversation with the business; nothing is stored on this website.
- */
+/** Inquiry form: validated and stored on the server, then shown in the admin portal. */
 export function InquiryForm({
   subject,
   heading = 'Send an inquiry',
@@ -30,42 +26,33 @@ export function InquiryForm({
   submitLabel = 'Submit',
 }: Props) {
   const id = useId();
-  const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const [state, formAction, pending] = useActionState(submitInquiry, INITIAL);
+  const errors = state.status === 'error' ? (state.fieldErrors ?? {}) : {};
 
+  useEffect(() => {
+    if (state.status === 'success') formRef.current?.reset();
+    if (state.status === 'error') {
+      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+    }
+  }, [state]);
+
+  // Submitting manually (instead of `action=`) keeps the typed values if the server rejects them.
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending) return;
     const data = new FormData(event.currentTarget);
-    const value = (key: string) => String(data.get(key) ?? '').trim();
-    const next: Errors = {};
-    if (value('name').length < 2) next.name = 'Please enter your name.';
-    if (!PHONE_PATTERN.test(value('phone'))) next.phone = 'Please enter a valid phone number.';
-    if (value('message').length < 5) next.message = 'Please add a short description.';
-    setErrors(next);
-    if (Object.keys(next).length > 0) {
-      event.currentTarget.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
-      return;
-    }
-    const lines = [
-      `Hi Rebuild, I would like to discuss ${subject}.`,
-      `Name: ${value('name')}`,
-      `Phone: ${value('phone')}`,
-      value('location') && `Property location: ${value('location')}`,
-      ...selects.map((field) => value(field.name) && `${field.label}: ${value(field.name)}`),
-      value('date') && `Preferred date: ${value('date')}`,
-      `Details: ${value('message')}`,
-    ].filter(Boolean);
-    window.open(whatsappMessageUrl(lines.join('\n')), '_blank', 'noopener,noreferrer');
-    setSent(true);
+    data.set('sourcePath', window.location.pathname);
+    startTransition(() => formAction(data));
   }
 
-  const field = (name: keyof Errors) => ({
+  const field = (name: InquiryField) => ({
     id: `${id}-${name}`,
     name,
     'aria-invalid': errors[name] ? true : undefined,
     'aria-describedby': errors[name] ? `${id}-${name}-error` : undefined,
   });
-  const error = (name: keyof Errors) =>
+  const error = (name: InquiryField) =>
     errors[name] && (
       <span className="field-error" id={`${id}-${name}-error`}>
         {errors[name]}
@@ -73,8 +60,22 @@ export function InquiryForm({
     );
 
   return (
-    <form className="inquiry-form" onSubmit={onSubmit} noValidate aria-labelledby={`${id}-title`}>
+    <form
+      ref={formRef}
+      className="inquiry-form"
+      onSubmit={onSubmit}
+      noValidate
+      aria-labelledby={`${id}-title`}
+      aria-busy={pending || undefined}
+    >
       <h3 id={`${id}-title`}>{heading}</h3>
+      <input type="hidden" name="subject" value={subject} />
+      <div className="form-honeypot" aria-hidden="true">
+        <label>
+          Company
+          <input name="company" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
       <div className="form-grid">
         <label className="field">
           <span>Full name *</span>
@@ -101,7 +102,7 @@ export function InquiryForm({
         {selects.map((select) => (
           <label className="field" key={select.name}>
             <span>{select.label}</span>
-            <select id={`${id}-${select.name}`} name={select.name} defaultValue="">
+            <select id={`${id}-${select.name}`} name={`detail:${select.label}`} defaultValue="">
               <option value="">Select…</option>
               {select.options.map((option) => (
                 <option key={option}>{option}</option>
@@ -115,11 +116,14 @@ export function InquiryForm({
           {error('message')}
         </label>
       </div>
-      <button className="button button--primary" type="submit">
-        {submitLabel} <span aria-hidden="true">→</span>
+      <button className="button button--primary" type="submit" disabled={pending}>
+        {pending ? 'Sending…' : submitLabel} <span aria-hidden="true">→</span>
       </button>
       <p className="form-note" role="status">
-        {sent ? 'A new tab opened with your details. Send the message there to reach us.' : null}
+        {state.status === 'success'
+          ? 'Thank you. Your inquiry has been received and our team will contact you shortly.'
+          : null}
+        {state.status === 'error' ? state.message : null}
       </p>
     </form>
   );
