@@ -152,3 +152,7 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 
 ## Run 36 — Admin shell
 - Admin email corrected. Portal pages moved to src/app/admin/(portal) with sidebar (grouped nav from features/admin/shell/nav.ts) + sticky header (section title, account, sign out); off-canvas drawer under 960px.
+
+## Run 37 — JSON APIs for all forms
+- Replaced Server Actions with Route Handlers: POST /api/inquiries, /api/listings, /api/admin/login, /api/admin/logout; PATCH /api/admin/leads/[id], /api/admin/listings/[id]. Consistent JSON + HTTP status; same-origin + JSON content-type required; session cookie path now "/".
+- Honeypot renamed (Chrome autofilled "company", silently dropping real submissions).

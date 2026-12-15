@@ -5411,3 +5411,19 @@ a.contact-ways-link:hover {
 .field select::-ms-expand {
   display: none;
 }
+.admin-results {
+  transition: opacity 0.15s ease;
+}
+.admin-results[data-pending] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+.admin-status-form,
+.admin-actions {
+  flex-wrap: wrap;
+}
+.admin-status-form .field-error,
+.admin-actions .field-error {
+  flex-basis: 100%;
+  margin: 0;
+}

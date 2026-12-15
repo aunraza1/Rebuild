@@ -3,6 +3,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { and, eq, gt, sql } from 'drizzle-orm';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { cache } from 'react';
 import { db } from '@/lib/server/db';
 import { admins, sessions } from '@/lib/server/db/schema';
 
@@ -21,12 +22,13 @@ export async function createSession(adminId: string): Promise<void> {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
-    path: '/admin',
+    path: '/',
     maxAge: MAX_AGE_SECONDS,
   });
 }
 
-export async function getAdmin(): Promise<AdminUser | null> {
+/** Cached per request, so the layout and page share one lookup. */
+export const getAdmin = cache(async (): Promise<AdminUser | null> => {
   const token = (await cookies()).get(COOKIE)?.value;
   if (!token) return null;
   const [row] = await db
@@ -36,7 +38,7 @@ export async function getAdmin(): Promise<AdminUser | null> {
     .where(and(eq(sessions.id, digest(token)), gt(sessions.expiresAt, sql`now()`)))
     .limit(1);
   return row ?? null;
-}
+});
 
 /** Use in every admin page, action and route handler. */
 export async function requireAdmin(): Promise<AdminUser> {
@@ -49,5 +51,5 @@ export async function destroySession(): Promise<void> {
   const store = await cookies();
   const token = store.get(COOKIE)?.value;
   if (token) await db.delete(sessions).where(eq(sessions.id, digest(token)));
-  store.delete({ name: COOKIE, path: '/admin' });
+  store.delete({ name: COOKIE, path: '/' });
 }

@@ -1,8 +1,9 @@
 'use client';
 
-import { useActionState, useEffect, useId, useRef, startTransition, type FormEvent } from 'react';
-import { submitInquiry } from '@/features/leads/actions';
-import type { InquiryField, InquiryState } from '@/features/leads/schema';
+import { HONEYPOT_FIELD } from '@/features/leads/honeypot';
+import { useId } from 'react';
+import { useJsonForm } from '@/hooks/use-json-form';
+import type { InquiryField } from '@/features/leads/schema';
 
 export type SelectField = { name: string; label: string; options: readonly string[] };
 
@@ -15,8 +16,6 @@ type Props = {
   submitLabel?: string;
 };
 
-const INITIAL: InquiryState = { status: 'idle' };
-
 /** Inquiry form: validated and stored on the server, then shown in the admin portal. */
 export function InquiryForm({
   subject,
@@ -26,25 +25,23 @@ export function InquiryForm({
   submitLabel = 'Submit',
 }: Props) {
   const id = useId();
-  const formRef = useRef<HTMLFormElement>(null);
-  const [state, formAction, pending] = useActionState(submitInquiry, INITIAL);
-  const errors = state.status === 'error' ? (state.fieldErrors ?? {}) : {};
-
-  useEffect(() => {
-    if (state.status === 'success') formRef.current?.reset();
-    if (state.status === 'error') {
-      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  const { formRef, state, pending, errors, onSubmit } = useJsonForm('/api/inquiries', (values) => {
+    const details: Record<string, string> = {};
+    for (const [key, value] of Object.entries(values)) {
+      if (key.startsWith('detail:')) details[key.slice(7)] = value;
     }
-  }, [state]);
-
-  // Submitting manually (instead of `action=`) keeps the typed values if the server rejects them.
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (pending) return;
-    const data = new FormData(event.currentTarget);
-    data.set('sourcePath', window.location.pathname);
-    startTransition(() => formAction(data));
-  }
+    return {
+      [HONEYPOT_FIELD]: values[HONEYPOT_FIELD],
+      subject,
+      name: values.name,
+      phone: values.phone,
+      location: values.location,
+      preferredDate: values.date,
+      message: values.message,
+      sourcePath: window.location.pathname,
+      details,
+    };
+  });
 
   const field = (name: InquiryField) => ({
     id: `${id}-${name}`,
@@ -69,11 +66,10 @@ export function InquiryForm({
       aria-busy={pending || undefined}
     >
       <h3 id={`${id}-title`}>{heading}</h3>
-      <input type="hidden" name="subject" value={subject} />
       <div className="form-honeypot" aria-hidden="true">
         <label>
-          Company
-          <input name="company" tabIndex={-1} autoComplete="off" />
+          Leave this empty
+          <input name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="new-password" defaultValue="" />
         </label>
       </div>
       <div className="form-grid">

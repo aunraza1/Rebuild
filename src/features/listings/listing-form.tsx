@@ -1,33 +1,16 @@
 'use client';
 
-import { startTransition, useActionState, useEffect, useId, useRef, type FormEvent } from 'react';
+import { HONEYPOT_FIELD } from '@/features/leads/honeypot';
+import { useId } from 'react';
 import { LISTING_PURPOSES, LISTING_TYPES, SIZE_UNITS } from '@/lib/server/db/schema';
-import { submitListing } from './actions';
+import { useJsonForm } from '@/hooks/use-json-form';
 import { LISTING_PURPOSE_LABELS, LISTING_TYPE_LABELS, SIZE_UNIT_LABELS } from './labels';
-import type { ListingField, ListingFormState } from './schema';
-
-const INITIAL: ListingFormState = { status: 'idle' };
+import type { ListingField } from './schema';
 
 /** Public "list your property" form. Saved for review; nothing is published automatically. */
 export function ListingForm() {
   const id = useId();
-  const formRef = useRef<HTMLFormElement>(null);
-  const [state, formAction, pending] = useActionState(submitListing, INITIAL);
-  const errors = state.status === 'error' ? (state.fieldErrors ?? {}) : {};
-
-  useEffect(() => {
-    if (state.status === 'success') formRef.current?.reset();
-    if (state.status === 'error') {
-      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
-    }
-  }, [state]);
-
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (pending) return;
-    const data = new FormData(event.currentTarget);
-    startTransition(() => formAction(data));
-  }
+  const { formRef, state, pending, errors, onSubmit } = useJsonForm('/api/listings');
 
   const field = (name: ListingField) => ({
     id: `${id}-${name}`,
@@ -54,8 +37,8 @@ export function ListingForm() {
       <h3 id={`${id}-title`}>Property details</h3>
       <div className="form-honeypot" aria-hidden="true">
         <label>
-          Company
-          <input name="company" tabIndex={-1} autoComplete="off" />
+          Leave this empty
+          <input name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="new-password" defaultValue="" />
         </label>
       </div>
       <div className="form-grid">

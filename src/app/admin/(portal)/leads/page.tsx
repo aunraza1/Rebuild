@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { FilterView } from '@/features/admin/shell/filter-view';
 import { requireAdmin } from '@/lib/server/auth/session';
 import { LEAD_STATUSES } from '@/lib/server/db/schema';
 import {
@@ -61,103 +62,102 @@ async function Leads({
           </a>
         </div>
 
-        <nav className="admin-tabs" aria-label="Filter by status">
-          <Link
-            href={`/admin/leads${query({ q: filters.q })}`}
-            aria-current={!filters.status ? 'page' : undefined}
-          >
-            All <span>{all}</span>
-          </Link>
-          {LEAD_STATUSES.map((status) => (
-            <Link
-              key={status}
-              href={`/admin/leads${query({ status, q: filters.q })}`}
-              aria-current={filters.status === status ? 'page' : undefined}
-            >
-              {STATUS_LABELS[status]} <span>{counts[status]}</span>
-            </Link>
-          ))}
-        </nav>
+        <FilterView
+          tabs={[
+            {
+              href: `/admin/leads${query({ q: filters.q })}`,
+              label: 'All',
+              count: all,
+              active: !filters.status,
+            },
+            ...LEAD_STATUSES.map((status) => ({
+              href: `/admin/leads${query({ status, q: filters.q })}`,
+              label: STATUS_LABELS[status],
+              count: counts[status],
+              active: filters.status === status,
+            })),
+          ]}
+        >
+          <form className="admin-search" role="search">
+            {filters.status ? <input type="hidden" name="status" value={filters.status} /> : null}
+            <label className="sr-only" htmlFor="lead-search">
+              Search leads
+            </label>
+            <input
+              id="lead-search"
+              name="q"
+              type="search"
+              defaultValue={filters.q}
+              placeholder="Search name, phone, service or location"
+            />
+            <button className="button" type="submit">
+              Search
+            </button>
+          </form>
 
-        <form className="admin-search" role="search">
-          {filters.status ? <input type="hidden" name="status" value={filters.status} /> : null}
-          <label className="sr-only" htmlFor="lead-search">
-            Search leads
-          </label>
-          <input
-            id="lead-search"
-            name="q"
-            type="search"
-            defaultValue={filters.q}
-            placeholder="Search name, phone, service or location"
-          />
-          <button className="button" type="submit">
-            Search
-          </button>
-        </form>
-
-        {rows.length === 0 ? (
-          <p className="admin-empty">
-            {all === 0
-              ? 'No leads yet. Inquiries from the website will appear here.'
-              : 'No leads match these filters.'}
-          </p>
-        ) : (
-          <div className="admin-table-wrap">
-            <table className="admin-table">
-              <thead>
-                <tr>
-                  <th scope="col">Received</th>
-                  <th scope="col">Name</th>
-                  <th scope="col">Phone</th>
-                  <th scope="col">Inquiry</th>
-                  <th scope="col">Location</th>
-                  <th scope="col">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((lead) => (
-                  <tr key={lead.id}>
-                    <td>{formatDate(lead.createdAt)}</td>
-                    <td>
-                      <Link href={`/admin/leads/${lead.id}`}>{lead.name}</Link>
-                    </td>
-                    <td>{lead.phone}</td>
-                    <td>{lead.subject}</td>
-                    <td>{lead.location ?? '—'}</td>
-                    <td>
-                      <span className="admin-status" data-status={lead.status}>
-                        {STATUS_LABELS[lead.status]}
-                      </span>
-                    </td>
+          {rows.length === 0 ? (
+            <p className="admin-empty">
+              {all === 0
+                ? 'No leads yet. Inquiries from the website will appear here.'
+                : 'No leads match these filters.'}
+            </p>
+          ) : (
+            <div className="admin-table-wrap">
+              <table className="admin-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Received</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Phone</th>
+                    <th scope="col">Inquiry</th>
+                    <th scope="col">Location</th>
+                    <th scope="col">Status</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+                </thead>
+                <tbody>
+                  {rows.map((lead) => (
+                    <tr key={lead.id}>
+                      <td>{formatDate(lead.createdAt)}</td>
+                      <td>
+                        <Link href={`/admin/leads/${lead.id}`}>{lead.name}</Link>
+                      </td>
+                      <td>{lead.phone}</td>
+                      <td>{lead.subject}</td>
+                      <td>{lead.location ?? '—'}</td>
+                      <td>
+                        <span className="admin-status" data-status={lead.status}>
+                          {STATUS_LABELS[lead.status]}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
 
-        {pages > 1 ? (
-          <nav className="admin-pager" aria-label="Pagination">
-            {filters.page > 1 ? (
-              <Link href={`/admin/leads${query({ ...filters, page: filters.page - 1 })}`}>
-                ← Previous
-              </Link>
-            ) : (
-              <span />
-            )}
-            <span>
-              Page {filters.page} of {pages}
-            </span>
-            {filters.page < pages ? (
-              <Link href={`/admin/leads${query({ ...filters, page: filters.page + 1 })}`}>
-                Next →
-              </Link>
-            ) : (
-              <span />
-            )}
-          </nav>
-        ) : null}
+          {pages > 1 ? (
+            <nav className="admin-pager" aria-label="Pagination">
+              {filters.page > 1 ? (
+                <Link href={`/admin/leads${query({ ...filters, page: filters.page - 1 })}`}>
+                  ← Previous
+                </Link>
+              ) : (
+                <span />
+              )}
+              <span>
+                Page {filters.page} of {pages}
+              </span>
+              {filters.page < pages ? (
+                <Link href={`/admin/leads${query({ ...filters, page: filters.page + 1 })}`}>
+                  Next →
+                </Link>
+              ) : (
+                <span />
+              )}
+            </nav>
+          ) : null}
+        </FilterView>
       </main>
     </>
   );

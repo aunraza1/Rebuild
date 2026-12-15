@@ -14,7 +14,7 @@ import {
   LISTING_TYPE_LABELS,
 } from '@/features/listings/labels';
 import { formatDate } from '@/features/leads/labels';
-import { updateListingStatus } from '@/features/admin/actions';
+import { ListingStatusActions } from '@/features/admin/shell/status-controls';
 
 export const metadata: Metadata = { title: 'Listing' };
 
@@ -66,20 +66,14 @@ async function ListingDetail({ params }: { params: PageProps<'/admin/listings/[i
               {LISTING_STATUS_LABELS[listing.status]}
             </span>
           </div>
-          <div className="admin-actions">
-            {ACTIONS.filter((action) => action.status !== listing.status).map((action) => (
-              <form key={action.status} action={updateListingStatus}>
-                <input type="hidden" name="id" value={listing.id} />
-                <input type="hidden" name="status" value={action.status} />
-                <button
-                  className={action.primary ? 'button button--primary' : 'button'}
-                  type="submit"
-                >
-                  {action.label}
-                </button>
-              </form>
-            ))}
-          </div>
+          <ListingStatusActions
+            id={listing.id}
+            actions={ACTIONS.filter((action) => action.status !== listing.status).map((action) => ({
+              value: action.status,
+              label: action.label,
+              primary: action.primary,
+            }))}
+          />
         </div>
 
         <p className="admin-public-preview">

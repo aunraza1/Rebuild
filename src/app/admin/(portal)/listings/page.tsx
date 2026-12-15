@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { FilterView } from '@/features/admin/shell/filter-view';
 import { requireAdmin } from '@/lib/server/auth/session';
 import { LISTING_STATUSES, type ListingStatus } from '@/lib/server/db/schema';
 import { listingCounts, listListings } from '@/features/listings/service';
@@ -46,68 +47,65 @@ async function Listings({
           </div>
         </div>
 
-        <nav className="admin-tabs" aria-label="Filter by status">
-          <Link href="/admin/listings" aria-current={!status ? 'page' : undefined}>
-            All <span>{all}</span>
-          </Link>
-          {LISTING_STATUSES.map((s) => (
-            <Link
-              key={s}
-              href={`/admin/listings?status=${s}`}
-              aria-current={status === s ? 'page' : undefined}
-            >
-              {LISTING_STATUS_LABELS[s]} <span>{counts[s]}</span>
-            </Link>
-          ))}
-        </nav>
-
-        {rows.length === 0 ? (
-          <p className="admin-empty">
-            {all === 0
-              ? 'No property submissions yet. They will appear here from /list-your-property.'
-              : 'No listings with this status.'}
-          </p>
-        ) : (
-          <div className="admin-table-wrap">
-            <table className="admin-table">
-              <thead>
-                <tr>
-                  <th scope="col">Ref</th>
-                  <th scope="col">Received</th>
-                  <th scope="col">Property</th>
-                  <th scope="col">Size</th>
-                  <th scope="col">Location</th>
-                  <th scope="col">Owner</th>
-                  <th scope="col">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((listing) => (
-                  <tr key={listing.id}>
-                    <td>
-                      <Link href={`/admin/listings/${listing.id}`}>
-                        {formatReference(listing.reference)}
-                      </Link>
-                    </td>
-                    <td>{formatDate(listing.createdAt)}</td>
-                    <td>
-                      {LISTING_TYPE_LABELS[listing.type]} ·{' '}
-                      {LISTING_PURPOSE_LABELS[listing.purpose]}
-                    </td>
-                    <td>{formatSize(listing.size, listing.sizeUnit)}</td>
-                    <td>{listing.location}</td>
-                    <td>{listing.ownerName}</td>
-                    <td>
-                      <span className="admin-status" data-status={listing.status}>
-                        {LISTING_STATUS_LABELS[listing.status]}
-                      </span>
-                    </td>
+        <FilterView
+          tabs={[
+            { href: '/admin/listings', label: 'All', count: all, active: !status },
+            ...LISTING_STATUSES.map((s) => ({
+              href: `/admin/listings?status=${s}`,
+              label: LISTING_STATUS_LABELS[s],
+              count: counts[s],
+              active: status === s,
+            })),
+          ]}
+        >
+          {rows.length === 0 ? (
+            <p className="admin-empty">
+              {all === 0
+                ? 'No property submissions yet. They will appear here from /list-your-property.'
+                : 'No listings with this status.'}
+            </p>
+          ) : (
+            <div className="admin-table-wrap">
+              <table className="admin-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Ref</th>
+                    <th scope="col">Received</th>
+                    <th scope="col">Property</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">Location</th>
+                    <th scope="col">Owner</th>
+                    <th scope="col">Status</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+                </thead>
+                <tbody>
+                  {rows.map((listing) => (
+                    <tr key={listing.id}>
+                      <td>
+                        <Link href={`/admin/listings/${listing.id}`}>
+                          {formatReference(listing.reference)}
+                        </Link>
+                      </td>
+                      <td>{formatDate(listing.createdAt)}</td>
+                      <td>
+                        {LISTING_TYPE_LABELS[listing.type]} ·{' '}
+                        {LISTING_PURPOSE_LABELS[listing.purpose]}
+                      </td>
+                      <td>{formatSize(listing.size, listing.sizeUnit)}</td>
+                      <td>{listing.location}</td>
+                      <td>{listing.ownerName}</td>
+                      <td>
+                        <span className="admin-status" data-status={listing.status}>
+                          {LISTING_STATUS_LABELS[listing.status]}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </FilterView>
       </main>
     </>
   );

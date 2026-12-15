@@ -18,8 +18,15 @@ export const listingSchema = z.object({
     .positive('Enter the size as a number.')
     .max(1_000_000, 'Enter a realistic size.'),
   sizeUnit: z.enum(SIZE_UNITS, { message: 'Choose a unit.' }),
-  ownerName: z.string().trim().min(2, 'Please enter your name.').max(120),
-  phone: z.string().trim().regex(PHONE_PATTERN, 'Please enter a valid phone number.'),
+  ownerName: z
+    .string({ message: 'Please enter your name.' })
+    .trim()
+    .min(2, 'Please enter your name.')
+    .max(120),
+  phone: z
+    .string({ message: 'Please enter a valid phone number.' })
+    .trim()
+    .regex(PHONE_PATTERN, 'Please enter a valid phone number.'),
   email: z
     .string()
     .trim()
@@ -27,14 +34,14 @@ export const listingSchema = z.object({
     .optional()
     .transform((value) => value || undefined)
     .pipe(z.string().email('Please enter a valid email.').optional()),
-  location: z.string().trim().min(2, 'Please enter the location.').max(200),
+  location: z
+    .string({ message: 'Please enter the location.' })
+    .trim()
+    .min(2, 'Please enter the location.')
+    .max(200),
   demand: optional(120),
   description: optional(3000),
 });
 
 export type ListingInput = z.infer<typeof listingSchema>;
 export type ListingField = keyof ListingInput;
-export type ListingFormState =
-  | { status: 'idle' }
-  | { status: 'success' }
-  | { status: 'error'; message: string; fieldErrors?: Partial<Record<ListingField, string>> };

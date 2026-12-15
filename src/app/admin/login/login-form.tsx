@@ -1,14 +1,33 @@
 'use client';
 
-import { useActionState } from 'react';
-import { login, type LoginState } from '@/features/admin/actions';
-
-const INITIAL: LoginState = {};
+import { useRouter } from 'next/navigation';
+import { useState, type FormEvent } from 'react';
+import { formValues, sendJson } from '@/lib/api-client';
 
 export function LoginForm() {
-  const [state, action, pending] = useActionState(login, INITIAL);
+  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending) return;
+    setPending(true);
+    const result = await sendJson<{ redirectTo: string }>(
+      '/api/admin/login',
+      formValues(event.currentTarget),
+    );
+    if (result.ok) {
+      router.replace(result.redirectTo);
+      router.refresh();
+      return;
+    }
+    setPending(false);
+    setError(result.error);
+  }
+
   return (
-    <form className="admin-login-form" action={action}>
+    <form className="admin-login-form" onSubmit={onSubmit} noValidate>
       <label className="field">
         <span>Email</span>
         <input
@@ -29,9 +48,9 @@ export function LoginForm() {
           required
         />
       </label>
-      {state.error ? (
+      {error ? (
         <p className="field-error" role="alert">
-          {state.error}
+          {error}
         </p>
       ) : null}
       <button className="button button--primary" type="submit" disabled={pending}>

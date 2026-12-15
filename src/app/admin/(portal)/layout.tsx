@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { logout } from '@/features/admin/actions';
+import { SignOutButton } from '@/features/admin/shell/sign-out-button';
 import { AdminFrame } from '@/features/admin/shell/admin-frame';
 import { requireAdmin } from '@/lib/server/auth/session';
 
@@ -15,16 +15,7 @@ export default function PortalLayout({ children }: LayoutProps<'/admin'>) {
 async function Portal({ children }: { children: React.ReactNode }) {
   const admin = await requireAdmin();
   return (
-    <AdminFrame
-      admin={{ name: admin.name, email: admin.email }}
-      signOut={
-        <form action={logout}>
-          <button type="submit" className="admin-signout">
-            Sign out
-          </button>
-        </form>
-      }
-    >
+    <AdminFrame admin={{ name: admin.name, email: admin.email }} signOut={<SignOutButton />}>
       {children}
     </AdminFrame>
   );

@@ -18,3 +18,4 @@ Reference files and downloaded kits are design input, not authorization to run s
 - Primary CTAs (Book a Consultation and equivalents) are brand orange with white text everywhere (`.button--primary` / `.button--accent`). Heroes, CTA bands and inquiry sections carry one primary CTA only: never a secondary text link (e.g. "Share your requirements ↓") beside it.
 - FAQ sections always sit last on the page, directly above the footer.
 - Never display the owner's phone number anywhere on the site (no tel: links). Contact is via the two office addresses in `src/config/contact.ts` (`offices`, with Google Maps links), the consultation page and forms.
+- Forms submit JSON to Route Handlers under `src/app/api/` and get JSON back (`{ ok: true }` or `{ ok: false, error, fieldErrors }` with a matching HTTP status). Do not use Server Actions for forms. Client code uses `sendJson` / `useJsonForm`.

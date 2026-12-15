@@ -7,7 +7,7 @@ import { requireAdmin } from '@/lib/server/auth/session';
 import { LEAD_STATUSES } from '@/lib/server/db/schema';
 import { getLead } from '@/features/leads/service';
 import { formatDate, STATUS_LABELS } from '@/features/leads/labels';
-import { updateLeadStatus } from '@/features/admin/actions';
+import { LeadStatusForm } from '@/features/admin/shell/status-controls';
 
 export const metadata: Metadata = { title: 'Lead' };
 
@@ -50,20 +50,15 @@ async function LeadDetail({ params }: { params: PageProps<'/admin/leads/[id]'>['
               {STATUS_LABELS[lead.status]}
             </span>
           </div>
-          <form action={updateLeadStatus} className="admin-status-form">
-            <input type="hidden" name="id" value={lead.id} />
-            <label htmlFor="status">Status</label>
-            <select id="status" name="status" defaultValue={lead.status} key={lead.status}>
-              {LEAD_STATUSES.map((status) => (
-                <option key={status} value={status}>
-                  {STATUS_LABELS[status]}
-                </option>
-              ))}
-            </select>
-            <button className="button button--primary" type="submit">
-              Update
-            </button>
-          </form>
+          <LeadStatusForm
+            key={lead.status}
+            id={lead.id}
+            current={lead.status}
+            options={LEAD_STATUSES.map((status) => ({
+              value: status,
+              label: STATUS_LABELS[status],
+            }))}
+          />
         </div>
 
         <div className="admin-detail-grid">
