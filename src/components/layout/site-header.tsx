@@ -25,10 +25,11 @@ function NavFallback() {
       <div className="nav-bar">
         <Link href="/" className="nav-logo" aria-label="Rebuild Design and Realty — home">
           <Image
-            src="/brand/rebuild-logo-v2.png"
+            src="/brand/rebuild-logo.svg"
             alt="Rebuild Design and Realty"
-            width={900}
-            height={309}
+            width={666}
+            height={227}
+            unoptimized
             sizes="160px"
           />
         </Link>

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import { PageHero } from '@/components/shared/page-hero';
 import { photos } from '@/config/photos';
 import { InquiryForm } from '@/components/shared/inquiry-form';
@@ -50,16 +49,6 @@ export default function ContactPage() {
               </a>
             </li>
           ))}
-          <li>
-            <span className="card-icon" aria-hidden="true">
-              <ServiceIcon text="plan" />
-            </span>
-            <h2>Book a consultation</h2>
-            <p>Agree a call or a site visit at a time that suits you.</p>
-            <Link className="contact-ways-link" href="/book-consultation">
-              Book now <span aria-hidden="true">→</span>
-            </Link>
-          </li>
         </ul>
       </section>
 
