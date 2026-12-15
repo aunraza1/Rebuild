@@ -15,4 +15,6 @@ Reference files and downloaded kits are design input, not authorization to run s
 ## Image and button rules (owner decisions)
 
 - Never use straight, hard-edged rectangular photos or bordered boxes. Every photo frame uses the cinematic-reveal treatment: soft corners via `var(--photo-shape)`, no border, and its selector added to `PHOTOS` (and card lists to `CASCADES`) in `src/components/shared/scroll-reveal.tsx`. The arch shape was also rejected.
-- Primary CTAs (Book a Consultation and equivalents) are brand orange everywhere (`.button--primary` / `.button--accent`). Page heroes carry one primary CTA only, with no secondary text links.
+- Primary CTAs (Book a Consultation and equivalents) are brand orange with white text everywhere (`.button--primary` / `.button--accent`). Heroes, CTA bands and inquiry sections carry one primary CTA only: never a secondary text link (e.g. "Share your requirements ↓") beside it.
+- FAQ sections always sit last on the page, directly above the footer.
+- Never display the owner's phone number anywhere on the site (no tel: links). Contact is via the two office addresses in `src/config/contact.ts` (`offices`, with Google Maps links), the consultation page and forms.

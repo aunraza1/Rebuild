@@ -34,9 +34,6 @@ export default function ProjectsPage() {
               <Link className="button button--primary" href="/services">
                 Explore services →
               </Link>
-              <Link className="text-link" href="/book-consultation">
-                Book a consultation
-              </Link>
             </div>
           </div>
         ) : (

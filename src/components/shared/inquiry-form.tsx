@@ -27,7 +27,7 @@ export function InquiryForm({
   heading = 'Send an inquiry',
   selects = [],
   messageLabel = 'Tell us what you need',
-  submitLabel = 'Continue on WhatsApp',
+  submitLabel = 'Submit',
 }: Props) {
   const id = useId();
   const [errors, setErrors] = useState<Errors>({});
@@ -116,12 +116,10 @@ export function InquiryForm({
         </label>
       </div>
       <button className="button button--primary" type="submit">
-        {submitLabel} <span aria-hidden="true">↗</span>
+        {submitLabel} <span aria-hidden="true">→</span>
       </button>
       <p className="form-note" role="status">
-        {sent
-          ? 'WhatsApp opened in a new tab with your details. Send the message there to reach us.'
-          : 'Your details open in WhatsApp; nothing is stored on this website.'}
+        {sent ? 'A new tab opened with your details. Send the message there to reach us.' : null}
       </p>
     </form>
   );

@@ -2,72 +2,10 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import { photos, type Photo } from '@/config/photos';
+import type { Walkthrough } from '@/features/services/walkthroughs';
 
-type Pin = { x: number; y: number; label: string };
-
-type Step = {
-  id: string;
-  title: string;
-  check: string;
-  sample: string;
-  photo: Photo;
-  /** Focus point on the photo, in percent, where the scan reticle settles. */
-  pin: Pin;
-};
-
-const STEPS: readonly Step[] = [
-  {
-    id: 'walk',
-    title: 'Site walk & brief',
-    check: 'We walk the whole property with you, agree the scope and note visible concerns first.',
-    sample: 'Owner flagged a ceiling stain upstairs; added to the priority list.',
-    photo: photos.inspectTeamPointing,
-    pin: { x: 58, y: 52, label: 'Scope agreed' },
-  },
-  {
-    id: 'walls',
-    title: 'Walls & cracks',
-    check: 'Crack width, direction and location around openings, joints and block walls.',
-    sample: 'Diagonal hairline crack above a window — monitor and re-plaster.',
-    photo: photos.inspectMeasuringWall,
-    pin: { x: 46, y: 44, label: 'Measuring' },
-  },
-  {
-    id: 'structure',
-    title: 'Structure & slab',
-    check: 'Reinforcement, cover, slab levels and workmanship on under-construction homes.',
-    sample: 'Spacer blocks missing in one bay; corrected before the pour.',
-    photo: photos.inspectRebar,
-    pin: { x: 45, y: 56, label: 'Steel check' },
-  },
-  {
-    id: 'seepage',
-    title: 'Seepage & dampness',
-    check: 'Damp patches, efflorescence, peeling paint, roof drains and wet-area walls.',
-    sample: 'Damp patch behind a bathroom wall, consistent with a concealed pipe leak.',
-    photo: photos.wallCrack,
-    pin: { x: 50, y: 48, label: 'Moisture' },
-  },
-  {
-    id: 'services',
-    title: 'Electrical, doors & fittings',
-    check: 'Distribution board, earthing, sockets, door alignment, locks and window seals.',
-    sample: 'Unlabelled breakers and a main door rubbing its frame.',
-    photo: photos.inspectDoorCheck,
-    pin: { x: 64, y: 30, label: 'Fitting check' },
-  },
-  {
-    id: 'report',
-    title: 'Clear written report',
-    check: 'Photos, findings ranked by urgency and recommended next steps, shared with you.',
-    sample: '3 urgent, 6 routine, 4 cosmetic items — with suggested fixes.',
-    photo: photos.inspectEngineersPlans,
-    pin: { x: 80, y: 34, label: 'Report' },
-  },
-];
-
-export function InspectionWalkthrough() {
+export function ServiceWalkthrough({ walkthrough }: { walkthrough: Walkthrough }) {
+  const STEPS = walkthrough.steps;
   const [active, setActive] = useState(0);
   const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
 
@@ -97,11 +35,13 @@ export function InspectionWalkthrough() {
   return (
     <section className="insp-walk" aria-labelledby="insp-walk-title">
       <header className="insp-walk-head">
-        <p className="eyebrow">On site</p>
+        <p className="eyebrow">{walkthrough.eyebrow}</p>
         <h2 id="insp-walk-title">
-          How our team <em>inspects</em> a property.
+          {walkthrough.title[0]}
+          <em>{walkthrough.title[1]}</em>
+          {walkthrough.title[2]}
         </h2>
-        <p>Scroll through a typical visit, from the first walk-through to the written report.</p>
+        <p>{walkthrough.intro}</p>
       </header>
 
       <div className="insp-walk-body">
@@ -127,7 +67,7 @@ export function InspectionWalkthrough() {
             <span className="insp-pin-label">{current.pin.label}</span>
           </div>
           <div className="insp-hud">
-            <span className="insp-rec">Inspection in progress</span>
+            <span className="insp-rec">{walkthrough.hud}</span>
             <span>
               {String(active + 1).padStart(2, '0')} / {String(STEPS.length).padStart(2, '0')}
             </span>
@@ -154,7 +94,7 @@ export function InspectionWalkthrough() {
               <h3>{step.title}</h3>
               <p>{step.check}</p>
               <div className="insp-finding">
-                <span>Sample finding (illustrative)</span>
+                <span>{walkthrough.sampleLabel}</span>
                 <p>{step.sample}</p>
               </div>
             </li>

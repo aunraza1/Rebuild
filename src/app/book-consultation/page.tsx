@@ -41,7 +41,6 @@ export default function BookConsultationPage() {
           <InquiryForm
             subject="booking a consultation"
             heading="Consultation request"
-            submitLabel="Request on WhatsApp"
             selects={[
               {
                 name: 'service',

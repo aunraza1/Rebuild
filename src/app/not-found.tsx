@@ -10,9 +10,6 @@ export default function NotFound() {
         <Link className="button button--primary" href="/services">
           Explore services →
         </Link>
-        <Link className="text-link" href="/">
-          Back to home
-        </Link>
       </div>
     </main>
   );

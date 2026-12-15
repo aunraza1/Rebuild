@@ -5,10 +5,10 @@ import { useEffect } from 'react';
 
 /** Whole sections that fade up as they enter (CSS transition on `data-reveal-pending`). */
 const BLOCKS =
-  '.band > *, .showcase-head, .showcase-row, .page-hero-inner > *, .service-hero-inner > *, .footer-statement, .footer-grid > *';
+  '.band > *, .stack-head, .showcase-head, .showcase-row, .page-hero-inner > *, .service-hero-inner > *, .footer-statement, .footer-grid > *';
 /** Framed photographs: a curtain wipe opens the frame while the image settles from a zoom. */
 const PHOTOS =
-  '.showcase-media, .service-card-media, .listing-media, .industries-media, .photo-figure, .signature-visual--photo, .problem-media';
+  '.showcase-media, .service-card-media, .listing-media, .industries-media, .photo-figure, .signature-visual--photo, .problem-media, .about-story-media, .contact-panel-media';
 /**
  * Headings rise from behind a mask. Done with clip-path + transform rather than splitting into
  * lines: rewriting heading markup can race React hydration of streamed sections.
@@ -16,7 +16,7 @@ const PHOTOS =
 const HEADINGS = 'main h2, .showcase-copy h3';
 /** Items that cascade in one after another. */
 const CASCADES =
-  '.service-cards > li, .listing-cards > li, .showcase-list > li, .industries-list > li, .problem-cards > li, .solution-cards > li, .benefit-row > article, .svc-process > li';
+  '.service-cards > li, .listing-cards > li, .showcase-list > li, .industries-list > li, .problem-cards > li, .solution-cards > li, .benefit-row > article, .svc-process > li, .audience-grid > li, .contact-ways-grid > li, .team-grid > li, .journey-cards > li';
 
 /** Large statements whose lines fill with ink as they scroll through the viewport. */
 const INK_FILL = '.about-statement p, .footer-big';
@@ -44,8 +44,10 @@ export function ScrollReveal() {
     const inked: HTMLElement[] = [];
     const detachMagnets: (() => void)[] = [];
 
-    // Section fade-ups: cheap CSS transitions driven by one IntersectionObserver.
-    const blocks = Array.from(document.querySelectorAll<HTMLElement>(BLOCKS)).filter(belowFold);
+    // Section fade-ups: cheap CSS transitions driven by one IntersectionObserver. They start
+    // after the GSAP chunk loads, which is after hydration, so React never sees the
+    // `data-reveal-pending` attribute while it hydrates streamed sections.
+    let blocks: HTMLElement[] = [];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -56,14 +58,27 @@ export function ScrollReveal() {
       },
       { rootMargin: '0px 0px -8% 0px' },
     );
-    blocks.forEach((element) => {
-      element.setAttribute('data-reveal-pending', '');
-      observer.observe(element);
+
+    // Wait for the page to finish loading and the browser to go idle, so streamed sections have
+    // hydrated before any attribute or inline style is added to them.
+    const ready = new Promise<void>((resolve) => {
+      const whenIdle = () =>
+        typeof window.requestIdleCallback === 'function'
+          ? window.requestIdleCallback(() => resolve(), { timeout: 1500 })
+          : setTimeout(resolve, 200);
+      if (document.readyState === 'complete') whenIdle();
+      else window.addEventListener('load', whenIdle, { once: true });
     });
 
-    void Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(
-      ([{ gsap }, { ScrollTrigger }]) => {
+    void ready
+      .then(() => Promise.all([import('gsap'), import('gsap/ScrollTrigger')]))
+      .then(([{ gsap }, { ScrollTrigger }]) => {
         if (cancelled) return;
+        blocks = Array.from(document.querySelectorAll<HTMLElement>(BLOCKS)).filter(belowFold);
+        blocks.forEach((element) => {
+          element.setAttribute('data-reveal-pending', '');
+          observer.observe(element);
+        });
         gsap.registerPlugin(ScrollTrigger);
         const context = gsap.context(() => {
           gsap.utils.toArray<HTMLElement>(PHOTOS).filter(belowFold).forEach(revealPhoto);
@@ -166,8 +181,7 @@ export function ScrollReveal() {
             },
           );
         }
-      },
-    );
+      });
 
     return () => {
       cancelled = true;

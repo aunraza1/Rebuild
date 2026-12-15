@@ -116,3 +116,22 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 - Run 23: service pages — problem cards with photos (problemPhotos map, icon fallback), icon solution cards, scope dots inline, benefit cards with icons/lining numerals, process steps with icon nodes (class svc-process; home .process-steps untouched), tighter walkthrough spacing. Icons from service-icon.tsx keyword map. Checked 1432×692 and 390 on inspection + renovation.
 - Run 24: hero secondary links removed (home film hero, service hero, project detail); .button--primary is brand orange everywhere; Why-Rebuild cards redesigned; problem/solution/benefit/process cards and walkthrough stage use --photo-shape and scroll-reveal. Rule added to CLAUDE.md.
 - Run 25: WhatsApp links removed site-wide (footer, home process, contact card, service hero/inquiry, copy); walkthrough step spacing tightened. Forms still submit via WhatsApp on purpose: owner will supply a DB/inquiry portal later.
+- Run 26: photo walkthrough + problem photos on all 5 services (data in src/features/services/walkthroughs.ts, component signatures/service-walkthrough.tsx). 28 new Unsplash-License photos public/images/stock/svc-*.jpg (license checked per page; 3 branded candidates rejected). Old SVG signatures (renovation-compare, overseas-report, maintenance-systems) deleted. Facility hero swapped off a branded shirt photo; home industries section still uses that photo.
+- Run 27: orange CTAs white text; home industries 50/50 symmetric with stretched photo, branded photo replaced (fmCleaning).
+- Run 28: About (story+photo, icon principles, audiences, service grid, photo CTA) and Contact (contact cards, navy panel + form) redesigned; ScrollReveal fade-ups now start after hydration (fixed dev hydration mismatch).
+- Run 29: About team section (src/features/team/team.ts data + monogram placeholders) and split CTA panel replacing the full-bleed photo CTA.
+- Run 30: phone number removed site-wide; offices (Bahria Town + DHA) with Google Maps links on contact page and footer; About team section + split CTA.
+
+## Run 31 — Home corporate section system (stsginc.com as inspiration)
+- Home after the film: TrustStrip (factual counts from config) → HomeServices (6-card grid: photo, number, "What we do", 3 scope bullets) → marquee → HomeWhy (numbered 01–04 on navy) → Industries → Process → ClosingStatement → CtaPanel.
+- `// LABEL //` eyebrow (`.slash-eyebrow`). No invented stats, logos or testimonials.
+- Services page from Run 30: stacking cards, journey cards, CtaPanel. Secondary text links removed site-wide.
+- Checks: typecheck 0, lint 0 errors (1 pre-existing footer warning), 1432/390 screenshots, overflow 0.
+
+## Run 32 — Home eye-catch pass
+- HomeServices → expanding full-photo panels (CSS hover/focus, vertical titles, chips, orange Explore); stacked on mobile.
+- ClosingStatement → full-bleed construction photo band with large white statement.
+- Checks: typecheck 0, lint 0 errors, 1432/390 overflow 0.
+
+## Run 33 — Reverted Runs 31–32 on home (owner preferred previous version)
+- Home restored to the committed (HEAD) original: FilmHero, ServiceShowcase rows, HomeMotion, Process. Industries moved from Home to About ("Industries we have served", owner-confirmed). Services page keeps the stacking cards via new ServiceStack component.

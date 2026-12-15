@@ -33,7 +33,7 @@ const KEYWORDS: readonly [RegExp, IconName][] = [
   [/construct|build|structure|mobiliz/i, 'building'],
   [/repair|mainten|upkeep|care|reactive/i, 'wrench'],
   [/peace|protect|safe|trust/i, 'shield'],
-  [/progress|visible|photo|supervis|ground|distance/i, 'camera'],
+  [/progress|visible|photo|supervis|ground|distance|show/i, 'camera'],
   [/unknown|wrong|hidden|gap|scatter|disconnect|too many|small issues/i, 'alert'],
 ];
 

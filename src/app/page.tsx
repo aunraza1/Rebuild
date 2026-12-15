@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { FilmHero } from '@/features/home/components/film-hero';
-import { IndustriesSection } from '@/features/home/components/industries-section';
 import { ProcessSection } from '@/features/home/components/process-section';
 import { HomeMotion } from '@/features/home/components/home-motion';
 import { ServiceShowcase } from '@/features/home/components/service-showcase';
@@ -21,8 +20,6 @@ export default function Home() {
       <FilmHero />
       <ServiceShowcase />
       <HomeMotion />
-
-      <IndustriesSection />
 
       <ProcessSection />
     </main>

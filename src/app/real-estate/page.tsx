@@ -56,9 +56,6 @@ export default function RealEstatePage() {
         <Link className="button button--primary" href="/properties">
           View property listings →
         </Link>
-        <a className="text-link" href="#requirements">
-          Share your requirements ↓
-        </a>
       </PageHero>
       <section className="band" aria-labelledby="paths-title">
         <div className="split-head">
@@ -73,13 +70,6 @@ export default function RealEstatePage() {
             </li>
           ))}
         </ol>
-      </section>
-      <section className="band band--tint" aria-labelledby="re-faq">
-        <div className="split-head">
-          <p className="eyebrow">Questions</p>
-          <h2 id="re-faq">Frequently asked.</h2>
-        </div>
-        <FaqList faqs={FAQS} />
       </section>
       <section className="band band--navy" id="requirements" aria-labelledby="req-title">
         <div className="inquiry-layout">
@@ -102,6 +92,13 @@ export default function RealEstatePage() {
             messageLabel="Budget, size and other requirements"
           />
         </div>
+      </section>
+      <section className="band band--tint" aria-labelledby="re-faq">
+        <div className="split-head">
+          <p className="eyebrow">Questions</p>
+          <h2 id="re-faq">Frequently asked.</h2>
+        </div>
+        <FaqList faqs={FAQS} />
       </section>
     </main>
   );

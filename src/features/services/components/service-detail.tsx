@@ -4,25 +4,23 @@ import type { ReactNode } from 'react';
 import { Breadcrumbs } from '@/components/shared/breadcrumbs';
 import { FaqList } from '@/components/shared/faq-list';
 import { InquiryForm } from '@/components/shared/inquiry-form';
-import { phone, phoneDisplay } from '@/config/contact';
 import { photos, problemPhotos, servicePhotos } from '@/config/photos';
 import { services, type Service, type Signature } from '@/features/services/services';
 import { ServiceIcon } from './service-icon';
-import { InspectionWalkthrough } from './signatures/inspection-walkthrough';
-import { MaintenanceSystems } from './signatures/maintenance-systems';
-import { OverseasReport } from './signatures/overseas-report';
-import { RenovationCompare } from './signatures/renovation-compare';
+import { ServiceWalkthrough } from './signatures/service-walkthrough';
+import { walkthroughs } from '@/features/services/walkthroughs';
 
 const SIGNATURES: Record<Signature, { title: string; node?: ReactNode }> = {
-  renovation: { title: 'Before and after', node: <RenovationCompare /> },
+  renovation: { title: 'Designed first, then built.' },
   inspection: { title: 'Thorough, on site, documented.' },
   construction: { title: 'Planned, supervised, delivered.' },
-  management: { title: 'What an owner update covers', node: <OverseasReport /> },
-  facility: { title: 'Every system in the building', node: <MaintenanceSystems /> },
+  management: { title: 'Looked after while you are away.' },
+  facility: { title: 'Every system in the building.' },
 };
 
 export function ServiceDetail({ service }: { service: Service }) {
   const signature = SIGNATURES[service.signature];
+  const walkthrough = walkthroughs[service.slug];
   const backdrop = servicePhotos[service.slug] ?? photos.heroHouseDusk;
   const breakPhoto =
     backdrop === photos.heroHouseDusk ? photos.modernVillaPool : photos.heroHouseDusk;
@@ -89,8 +87,8 @@ export function ServiceDetail({ service }: { service: Service }) {
         </ol>
       </section>
 
-      {service.signature === 'inspection' ? (
-        <InspectionWalkthrough />
+      {walkthrough ? (
+        <ServiceWalkthrough walkthrough={walkthrough} />
       ) : (
         <figure className="image-break" aria-hidden="true">
           <Image src={breakPhoto.src} alt="" fill sizes="100vw" />
@@ -195,23 +193,12 @@ export function ServiceDetail({ service }: { service: Service }) {
         </ol>
       </section>
 
-      <section className="band faq-band" aria-labelledby="faq-title">
-        <div className="split-head">
-          <p className="eyebrow">Questions</p>
-          <h2 id="faq-title">Frequently asked.</h2>
-        </div>
-        <FaqList faqs={service.faqs} />
-      </section>
-
       <section className="band band--navy" id="inquiry" aria-labelledby="inquiry-title">
         <div className="inquiry-layout">
           <div>
             <p className="eyebrow">Start here</p>
             <h2 id="inquiry-title">{service.cta}.</h2>
             <p>Share a few details and we will get back to you.</p>
-            <a className="text-link text-link--light" href={`tel:${phone}`}>
-              Prefer to talk? Call {phoneDisplay}
-            </a>
           </div>
           <InquiryForm subject={service.inquirySubject} heading={`Inquiry: ${service.navLabel}`} />
         </div>
@@ -233,6 +220,13 @@ export function ServiceDetail({ service }: { service: Service }) {
             </li>
           ))}
         </ul>
+      </section>
+      <section className="band faq-band" aria-labelledby="faq-title">
+        <div className="split-head">
+          <p className="eyebrow">Questions</p>
+          <h2 id="faq-title">Frequently asked.</h2>
+        </div>
+        <FaqList faqs={service.faqs} />
       </section>
     </main>
   );
