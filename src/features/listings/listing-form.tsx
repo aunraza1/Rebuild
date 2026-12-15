@@ -1,16 +1,47 @@
 'use client';
 
 import { HONEYPOT_FIELD } from '@/features/leads/honeypot';
-import { useId } from 'react';
+import { upload } from '@vercel/blob/client';
+import { useId, useState } from 'react';
 import { LISTING_PURPOSES, LISTING_TYPES, SIZE_UNITS } from '@/lib/server/db/schema';
 import { useJsonForm } from '@/hooks/use-json-form';
 import { LISTING_PURPOSE_LABELS, LISTING_TYPE_LABELS, SIZE_UNIT_LABELS } from './labels';
 import type { ListingField } from './schema';
+import { PhotoPicker, type PickedPhoto } from './photo-picker';
+
+/** Uploads picked photos straight to private Blob storage and returns their pathnames. */
+async function uploadPhotos(photos: readonly PickedPhoto[]): Promise<string[]> {
+  if (photos.length === 0) return [];
+  const draft = crypto.randomUUID();
+  try {
+    const results = await Promise.all(
+      photos.map((photo) => {
+        const name = photo.file.name.replace(/[^\w.-]+/g, '-').slice(-80) || 'photo.jpg';
+        return upload(`listings/${draft}/${name}`, photo.file, {
+          access: 'private',
+          handleUploadUrl: '/api/listings/upload',
+          contentType: photo.file.type,
+        });
+      }),
+    );
+    return results.map((result) => result.pathname);
+  } catch {
+    throw new Error('Photos could not be uploaded. Remove them or try again.');
+  }
+}
 
 /** Public "list your property" form. Saved for review; nothing is published automatically. */
 export function ListingForm() {
   const id = useId();
-  const { formRef, state, pending, errors, onSubmit } = useJsonForm('/api/listings');
+  const [photos, setPhotos] = useState<PickedPhoto[]>([]);
+  const { formRef, state, pending, errors, onSubmit } = useJsonForm(
+    '/api/listings',
+    async (values) => ({ ...values, photos: await uploadPhotos(photos) }),
+    () => {
+      photos.forEach((photo) => URL.revokeObjectURL(photo.preview));
+      setPhotos([]);
+    },
+  );
 
   const field = (name: ListingField) => ({
     id: `${id}-${name}`,
@@ -133,9 +164,11 @@ export function ListingForm() {
           />
           {error('description')}
         </label>
+        <PhotoPicker photos={photos} onChange={setPhotos} error={errors.photos} />
       </div>
       <button className="button button--primary" type="submit" disabled={pending}>
-        {pending ? 'Sending…' : 'Submit property'} <span aria-hidden="true">→</span>
+        {pending ? (photos.length ? 'Uploading…' : 'Sending…') : 'Submit property'}{' '}
+        <span aria-hidden="true">→</span>
       </button>
       <p className="form-note" role="status">
         {state.status === 'success'

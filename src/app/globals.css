@@ -5427,3 +5427,334 @@ a.contact-ways-link:hover {
   flex-basis: 100%;
   margin: 0;
 }
+
+/* ---------- Listing form: optional photo picker ---------- */
+.photo-picker-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.photo-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.photo-picker-grid li {
+  position: relative;
+  aspect-ratio: 1;
+}
+.photo-picker-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.photo-picker-grid button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(11 20 48 / 0.75);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.photo-picker-add {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  height: 100%;
+  border: 1.5px dashed var(--line);
+  border-radius: 12px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.photo-picker-add span {
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--orange);
+}
+.photo-picker-add:hover,
+.photo-picker input:focus-visible + .photo-picker-add,
+.photo-picker-grid li:has(input:focus-visible) .photo-picker-add {
+  border-color: var(--orange);
+  background: var(--orange-soft);
+}
+.admin-thumb {
+  display: block;
+  width: 48px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.admin-thumb--empty {
+  background: var(--surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3abc0' stroke-width='1.6'%3E%3Cpath d='M3 11 12 4l9 7M5 10v10h14V10'/%3E%3C/svg%3E")
+    center / 20px no-repeat;
+}
+.admin-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.admin-actions--compact {
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.admin-actions--compact .button {
+  min-height: 32px;
+  padding: 6px 12px;
+  font-size: 11px;
+}
+.admin-table .admin-review {
+  color: var(--orange-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Admin: listing detail screen ---------- */
+.listing-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.listing-detail-kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange-text);
+}
+.listing-detail-head h1 {
+  margin: 0;
+  font-size: clamp(30px, 3.4vw, 44px);
+}
+.listing-detail-head h1 span {
+  margin-left: 10px;
+  color: var(--muted);
+  font-size: 0.6em;
+}
+.listing-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.listing-public {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--orange-soft);
+}
+.listing-public > p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.listing-public-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--navy-deep);
+  color: #fff;
+}
+.listing-public-card span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.listing-public-card em {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-style: normal;
+}
+.listing-public-card small {
+  color: var(--on-navy-muted);
+}
+.listing-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 20px;
+  align-items: start;
+}
+.listing-detail-main,
+.listing-detail-side {
+  display: grid;
+  gap: 20px;
+}
+.admin-card {
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.admin-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+.admin-card h2 span {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+}
+.admin-muted {
+  margin: 0;
+  color: var(--muted);
+}
+.listing-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.listing-gallery a {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface);
+}
+.listing-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.listing-gallery a:hover img {
+  transform: scale(1.04);
+}
+.admin-dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 0;
+}
+.admin-dl dt {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.admin-dl dd {
+  margin: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.admin-notes {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+.listing-owner-name {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: 22px;
+}
+.listing-contact {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.listing-contact li {
+  display: grid;
+  gap: 2px;
+}
+.listing-contact li > span:first-child {
+  color: var(--muted);
+  font-size: 13px;
+}
+.listing-contact a,
+.listing-phone {
+  color: var(--navy);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.listing-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.listing-timeline li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 0 0 18px 26px;
+}
+.listing-timeline li::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: #fff;
+}
+.listing-timeline li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  bottom: 2px;
+  left: 6px;
+  width: 1px;
+  background: var(--line);
+}
+.listing-timeline li[data-done]::before {
+  border-color: var(--orange);
+  background: var(--orange);
+}
+.listing-timeline span {
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 1000px) {
+  .listing-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .admin-dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

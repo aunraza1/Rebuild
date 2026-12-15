@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { LISTING_PURPOSES, LISTING_TYPES, SIZE_UNITS } from '@/lib/server/db/schema';
+import { MAX_PHOTOS, PHOTO_PATH } from './photos';
 
 const PHONE_PATTERN = /^[+\d][\d\s-]{6,18}$/;
 const optional = (max: number) =>
@@ -41,6 +42,10 @@ export const listingSchema = z.object({
     .max(200),
   demand: optional(120),
   description: optional(3000),
+  photos: z
+    .array(z.string().regex(PHOTO_PATH, 'Invalid photo.'))
+    .max(MAX_PHOTOS, `Up to ${MAX_PHOTOS} photos.`)
+    .default([]),
 });
 
 export type ListingInput = z.infer<typeof listingSchema>;

@@ -15,6 +15,13 @@
       "when": 1797343066023,
       "tag": "0001_absurd_marvel_zombies",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797346050949,
+      "tag": "0002_old_leech",
+      "breakpoints": true
     }
   ]
 }

@@ -14,7 +14,8 @@ export type JsonFormState =
  */
 export function useJsonForm(
   url: string,
-  toBody: (values: Record<string, string>) => unknown = (values) => values,
+  toBody: (values: Record<string, string>) => unknown | Promise<unknown> = (values) => values,
+  onSuccess?: () => void,
 ) {
   const formRef = useRef<HTMLFormElement>(null);
   const [state, setState] = useState<JsonFormState>({ status: 'idle' });
@@ -25,10 +26,20 @@ export function useJsonForm(
     if (pending) return;
     const form = event.currentTarget;
     setPending(true);
-    const result = await sendJson(url, toBody(formValues(form)));
+    let body: unknown;
+    try {
+      body = await toBody(formValues(form));
+    } catch (error) {
+      setPending(false);
+      const message = error instanceof Error ? error.message : 'Something went wrong.';
+      setState({ status: 'error', message, fieldErrors: {} });
+      return;
+    }
+    const result = await sendJson(url, body);
     setPending(false);
     if (result.ok) {
       form.reset();
+      onSuccess?.();
       setState({ status: 'success' });
       return;
     }

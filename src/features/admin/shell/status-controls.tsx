@@ -72,13 +72,15 @@ export function LeadStatusForm({
 export function ListingStatusActions({
   id,
   actions,
+  compact = false,
 }: {
   id: string;
   actions: readonly (Option & { primary?: boolean })[];
+  compact?: boolean;
 }) {
   const { update, error, busy } = useStatusUpdate(`/api/admin/listings/${id}`);
   return (
-    <div className="admin-actions">
+    <div className={compact ? 'admin-actions admin-actions--compact' : 'admin-actions'}>
       {actions.map((action) => (
         <button
           key={action.value}

@@ -156,3 +156,7 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 ## Run 37 — JSON APIs for all forms
 - Replaced Server Actions with Route Handlers: POST /api/inquiries, /api/listings, /api/admin/login, /api/admin/logout; PATCH /api/admin/leads/[id], /api/admin/listings/[id]. Consistent JSON + HTTP status; same-origin + JSON content-type required; session cookie path now "/".
 - Honeypot renamed (Chrome autofilled "company", silently dropping real submissions).
+
+## Run 38 — Listing photos + admin review UX
+- Private Vercel Blob store "rebuild-listings" (prod/preview/dev). Optional owner photos (max 6, 5MB, JPG/PNG/WebP) via client upload + /api/listings/upload token route; served to admins only via /api/admin/listing-photo.
+- Migration 0002 adds property_listings.photos. Admin list: thumbnail, inline Approve/Reject, Review link. New listing detail screen (gallery, property/owner cards, timeline, public preview).

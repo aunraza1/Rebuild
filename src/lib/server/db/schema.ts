@@ -101,6 +101,8 @@ export const listings = pgTable(
     location: text('location').notNull(),
     demand: text('demand'),
     description: text('description'),
+    /** Private Vercel Blob pathnames (admin-only). */
+    photos: jsonb('photos').$type<string[]>().notNull().default([]),
   },
   (table) => [index('property_listings_status_idx').on(table.status, table.approvedAt)],
 );

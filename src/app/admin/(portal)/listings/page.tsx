@@ -13,6 +13,8 @@ import {
   LISTING_TYPE_LABELS,
 } from '@/features/listings/labels';
 import { formatDate } from '@/features/leads/labels';
+import { photoUrl } from '@/features/listings/photos';
+import { ListingStatusActions } from '@/features/admin/shell/status-controls';
 
 export const metadata: Metadata = { title: 'Listings' };
 
@@ -70,12 +72,16 @@ async function Listings({
                 <thead>
                   <tr>
                     <th scope="col">Ref</th>
+                    <th scope="col">
+                      <span className="sr-only">Photo</span>
+                    </th>
                     <th scope="col">Received</th>
                     <th scope="col">Property</th>
                     <th scope="col">Size</th>
                     <th scope="col">Location</th>
                     <th scope="col">Owner</th>
                     <th scope="col">Status</th>
+                    <th scope="col">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -85,6 +91,19 @@ async function Listings({
                         <Link href={`/admin/listings/${listing.id}`}>
                           {formatReference(listing.reference)}
                         </Link>
+                      </td>
+                      <td>
+                        {listing.photos[0] ? (
+                          // eslint-disable-next-line @next/next/no-img-element -- private, auth-gated photo
+                          <img
+                            className="admin-thumb"
+                            src={photoUrl(listing.photos[0])}
+                            alt=""
+                            loading="lazy"
+                          />
+                        ) : (
+                          <span className="admin-thumb admin-thumb--empty" aria-hidden="true" />
+                        )}
                       </td>
                       <td>{formatDate(listing.createdAt)}</td>
                       <td>
@@ -98,6 +117,23 @@ async function Listings({
                         <span className="admin-status" data-status={listing.status}>
                           {LISTING_STATUS_LABELS[listing.status]}
                         </span>
+                      </td>
+                      <td>
+                        <div className="admin-row-actions">
+                          {listing.status === 'pending' ? (
+                            <ListingStatusActions
+                              compact
+                              id={listing.id}
+                              actions={[
+                                { value: 'approved', label: 'Approve', primary: true },
+                                { value: 'rejected', label: 'Reject' },
+                              ]}
+                            />
+                          ) : null}
+                          <Link className="admin-review" href={`/admin/listings/${listing.id}`}>
+                            Review →
+                          </Link>
+                        </div>
                       </td>
                     </tr>
                   ))}
