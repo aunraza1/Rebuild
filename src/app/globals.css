@@ -5719,11 +5719,41 @@ body:has(.service-hero) .nav:not([data-scrolled]) .nav-cta {
   outline: 3px solid var(--orange);
   outline-offset: 3px;
 }
+/* Phones keep the collage: full-width tiles alternate with side-by-side pairs. */
 @media (max-width: 800px) {
-  .showcase-row:nth-child(n) {
+  .showcase > .showcase-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .showcase-list .showcase-row:nth-child(n) {
+    grid-column: span 1;
+    height: 68vw;
+    max-height: 420px;
+  }
+  .showcase-list .showcase-row:is(:nth-child(1), :nth-child(4)) {
     grid-column: 1 / -1;
-    height: 122vw;
-    max-height: 620px;
+    height: 92vw;
+    max-height: 520px;
+  }
+  .showcase-list .showcase-copy {
+    inset: auto 14px 14px;
+  }
+  .showcase-list .showcase-copy h3 {
+    margin: 4px 0 0;
+    font-size: clamp(19px, 5.4vw, 30px);
+  }
+  /* Narrow pair tiles show only number and title; the whole tile still links through. */
+  .showcase-list .showcase-row:not(:nth-child(1), :nth-child(4)) .showcase-headline {
+    display: none;
+  }
+  .showcase-list .showcase-row:not(:nth-child(1), :nth-child(4)) .story-link {
+    min-height: 0;
+    border: 0;
+    font-size: 0;
+    gap: 0;
+  }
+  .showcase-list .showcase-row:not(:nth-child(1), :nth-child(4)) .story-link span {
+    display: none;
   }
 }
 

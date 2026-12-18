@@ -211,3 +211,8 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 
 - Owner: cards had lost background and shadow. White surface and soft shadow restored on process steps, problem, solution, benefit, audience, contact and team cards; still no borders.
 - Verified: lint, typecheck, build; headless Chrome 1440 (home, about, contact, renovation) and 390 (home), no overflow.
+
+## Run 48 — Phone collage and film sharpness (2026-12-18)
+
+- Up to 800px the home gallery is a two-column collage (tiles 1 and 4 full width, pairs between). Film canvas density cap raised to 3x.
+- Verified: lint, typecheck, build; headless Chrome 390 at 3x: tile links correct, no overflow. Real phone not checked. Sharper phone film needs a vertical 1080x1920 source.

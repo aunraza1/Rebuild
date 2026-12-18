@@ -36,7 +36,7 @@ const AHEAD = 18;
 const BEHIND = 6;
 /** Bitmaps further than this from the playhead are released. */
 const KEEP = 24;
-const MAX_RATIO = 2;
+const MAX_RATIO = 3;
 const VERTICAL_ANCHOR = 0.2;
 const PREVIEW_SLOTS = Math.ceil(FRAME_COUNT / PREVIEW_STEP);
 
