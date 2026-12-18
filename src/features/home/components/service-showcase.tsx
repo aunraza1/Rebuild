@@ -9,8 +9,6 @@ type Feature = {
   href: string;
   title: string;
   headline: string;
-  summary: string;
-  highlights: readonly string[];
   action: string;
 };
 
@@ -21,8 +19,6 @@ const FEATURES: readonly Feature[] = [
     href: `/services/${service.slug}`,
     title: service.title,
     headline: service.headline,
-    summary: service.intro,
-    highlights: service.inclusions.slice(0, 3).map((item) => item.title),
     action: `Explore ${service.navLabel.toLowerCase()}`,
   })),
   {
@@ -31,14 +27,11 @@ const FEATURES: readonly Feature[] = [
     href: '/real-estate',
     title: 'Real Estate Services',
     headline: 'The right property. The right beginning.',
-    summary:
-      'Buying, selling or investing in Bahria Town Karachi, backed by inspection, valuation and management from the same team.',
-    highlights: ['Property Buying & Selling', 'Property Investment Consultancy'],
     action: 'Explore real estate',
   },
 ];
 
-/** Alternating image-and-copy rows, one per service; motion is added by HomeMotion. */
+/** A dark gallery of large photo tiles, one per service; motion is added by HomeMotion. */
 export function ServiceShowcase() {
   return (
     <section className="showcase" id="services" aria-labelledby="services-title">
@@ -63,7 +56,7 @@ export function ServiceShowcase() {
                     src={photo.src}
                     alt=""
                     fill
-                    sizes="(max-width: 900px) 100vw, 55vw"
+                    sizes="(max-width: 800px) 100vw, 60vw"
                     data-parallax=""
                   />
                 )}
@@ -72,12 +65,6 @@ export function ServiceShowcase() {
                 <span className="showcase-no">{feature.id}</span>
                 <h3>{feature.title}</h3>
                 <p className="showcase-headline">{feature.headline}</p>
-                <p>{feature.summary}</p>
-                <ul>
-                  {feature.highlights.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
                 <Link className="story-link" href={feature.href}>
                   {feature.action} <span aria-hidden="true">→</span>
                 </Link>

@@ -160,3 +160,54 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 ## Run 38 — Listing photos + admin review UX
 - Private Vercel Blob store "rebuild-listings" (prod/preview/dev). Optional owner photos (max 6, 5MB, JPG/PNG/WebP) via client upload + /api/listings/upload token route; served to admins only via /api/admin/listing-photo.
 - Migration 0002 adds property_listings.photos. Admin list: thumbnail, inline Approve/Reject, Review link. New listing detail screen (gallery, property/owner cards, timeline, public preview).
+
+## Run 39 — First load and home hero (2026-12-18)
+
+- Loading pill removed. The sharp still stays up until the first scroll, so preview frames no longer show at load.
+- Hero: larger headline, one line of copy, one button; assurances list removed; header CTA hidden until scrolled on home; lighter desktop scrim.
+- Verified: prettier, lint (1 existing footer warning), typecheck, build (dummy DATABASE_URL); headless Chrome 1440 and 500 wide, scroll check at 1440 (video shows, no errors, no overflow).
+- Not run: scroll check on a portrait stage (frame player), real devices.
+
+## Run 40 — Warm neutrals and two fonts (2026-12-18)
+
+- Public palette warmed (paper, sand, taupe lines); navy and orange unchanged; orange text darkened to #ad4a08 for contrast. Admin keeps its cool surfaces.
+- Fonts reduced to Cormorant Garamond and Geist. Public small print at least 12px, tracking capped at 0.16em.
+- Verified: lint (1 existing footer warning), typecheck, build (dummy DATABASE_URL); headless Chrome 1440 and 390 on home, services, about, contact, admin login: no overflow. Admin screens behind login not checked.
+
+## Run 41 — Home service tiles and steps (2026-12-18)
+
+- Service rows replaced by 4:5 portrait tiles (3/2/1 columns); intro paragraphs and bullet lists dropped from home (still on service pages).
+- "How it works" is now four open numbered columns without cards.
+- Verified: lint (1 existing footer warning), typecheck, build (dummy DATABASE_URL); headless Chrome 1440 and 390, no overflow; phone hero poster checked with and without reduced motion. Real devices not checked.
+
+## Run 42 — Bold home pass (2026-12-18)
+
+- Owner: site still not eye-catching. Full-screen hero under a see-through header (white logo via CSS filter), larger headline; services are a dark mosaic gallery with titles on the photos.
+- Verified: lint, typecheck, build; headless Chrome 1440/390 no overflow; all six tiles link correctly. Awaiting owner's verdict; real devices not checked.
+
+## Run 43 — Light logo and inner pages (2026-12-18)
+
+- New public/brand/rebuild-logo-light.svg (white wordmark, orange dots), used by the header over photo heroes.
+- Photo heroes on inner pages run under a see-through header with larger headlines; cards on About, Contact and service pages lose borders and shadows.
+- Verified: lint, typecheck, build; headless Chrome on home, about, contact, renovation, real estate, projects. /properties returns 500 locally: DATABASE_URL is not set (no .env.local).
+
+## Run 44 — Edge-to-edge gallery trial (2026-12-18)
+
+- Owner asked to see the home gallery full width with square corners. Overrides the soft-corner photo rule for this section only; awaiting verdict. CLAUDE.md rule unchanged.
+- Verified: prettier check; headless Chrome 1440 and 390, no overflow. Lint/build not rerun (CSS only).
+
+## Run 45 — Film load and scroll lag (2026-12-18)
+
+- Desktop now uses the frame player: public/film/d (192 WebP, 1920x1080, 21 MB, progressive) with the pl preview. Video scrubbing code removed; public/film/villa-desktop.mp4 is unused and kept for now.
+- Verified: lint, typecheck, build; headless Chrome 1440 and 390 scroll test: shown frame follows scroll, no errors, mp4 not requested. Smoothness on a real machine and slow network not measured.
+
+## Run 46 — New hero film (2026-12-18)
+
+- Source: owner Google Flow clip, ../Rebuild-Assets/Camera_entering_luxury_villa_6ff9b000_1080p.mp4 (1920x1080, 8s; Flow 1080p download). Frames in public/film/v2/.
+- Old film files (public/film/d, pl, m, p, start.webp, mp4) are unused and kept for rollback.
+- Verified: lint, typecheck, build; scroll test 1440 and 390, no errors. Real devices not checked.
+
+## Run 47 — Card surfaces restored (2026-12-18)
+
+- Owner: cards had lost background and shadow. White surface and soft shadow restored on process steps, problem, solution, benefit, audience, contact and team cards; still no borders.
+- Verified: lint, typecheck, build; headless Chrome 1440 (home, about, contact, renovation) and 390 (home), no overflow.

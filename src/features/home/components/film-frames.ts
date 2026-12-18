@@ -1,33 +1,34 @@
 import type { FilmSequence } from './film-sequence';
 
 /**
- * Frame film player. Phones use it throughout (192 JPEG frames, an 800×1440 centre crop of the
- * 1440p source); desktop uses only its light preview set while the sharp video downloads.
- *
- * Phone video decoders seek slowly, so scrubbing a <video> stutters on Android. Instead every
- * compressed frame is kept as a Blob and only a window around the playhead is decoded into
- * ImageBitmaps (off the main thread), ahead of the scroll direction. Drawing is a plain blit of
- * the exact frame: no easing, no cross-fade.
+ * Frame film player, used on every screen. Scrubbing a <video> stutters because each scroll step
+ * is a seek; instead every compressed frame is kept as a Blob and only a window around the
+ * playhead is decoded into ImageBitmaps (off the main thread), ahead of the scroll direction.
+ * Drawing is a plain blit of the exact frame: no easing, no cross-fade.
  *
  * Loading is progressive so the film responds to scroll almost immediately: a light preview set
- * (96 frames at 320×576, ~1.3 MB) arrives first, then full frames (~11 MB) stream in nearest the
- * playhead first, and each preview frame on screen is swapped for its sharp version on arrival.
+ * arrives first, then full frames stream in nearest the playhead first, and each preview frame
+ * on screen is swapped for its sharp version on arrival. Phones get 800x1440 centre crops,
+ * landscape screens 1920x1080.
  */
 
 const FRAME_COUNT = 192;
 const PREVIEW_STEP = 2;
 const numbered = (folder: string) => (index: number) =>
-  `/film/${folder}/${String(index).padStart(3, '0')}.jpg`;
+  `/film/v2/${folder}/${String(index).padStart(3, '0')}.webp`;
 
-/** Frame sets: `full` is optional; desktop uses only the preview until its video is ready. */
+/** A light preview set, then the sharp frames. */
 export type FrameSet = {
   preview: (slot: number) => string;
-  full?: (index: number) => string;
+  full: (index: number) => string;
 };
 /** Phones: 320×576 preview, then 800×1440 sharp frames. */
 export const PORTRAIT_FRAMES: FrameSet = { preview: numbered('p'), full: numbered('m') };
-/** Desktop: 640×360 preview that scrubs while the sharp video downloads. */
-export const LANDSCAPE_PREVIEW: FrameSet = { preview: numbered('pl') };
+/** Landscape: 640×360 preview, then 1920×1080 sharp frames. */
+export const LANDSCAPE_FRAMES: FrameSet = {
+  preview: numbered('pl'),
+  full: numbered('d'),
+};
 const FETCH_CONCURRENCY = 6;
 const DECODE_CONCURRENCY = 3;
 /** Frames decoded ahead of / behind the playhead (ahead follows scroll direction). */
@@ -56,14 +57,7 @@ const PREVIEW_ORDER: readonly number[] = (() => {
 
 type Decoded = { bitmap: ImageBitmap; sharp: boolean };
 
-/** Called with 0–1 as the preview set arrives, so the page can show loading feedback. */
-export type FilmProgress = (fraction: number) => void;
-
-export function createFrameFilm(
-  canvas: HTMLCanvasElement,
-  frames: FrameSet,
-  onProgress?: FilmProgress,
-): FilmSequence {
+export function createFrameFilm(canvas: HTMLCanvasElement, frames: FrameSet): FilmSequence {
   const { preview: previewPath, full: fullPath } = frames;
   const maybeContext = canvas.getContext('2d', { alpha: false });
   if (!maybeContext) throw new Error('Canvas 2D context unavailable');
@@ -77,7 +71,6 @@ export function createFrameFilm(
   const decoding = new Set<number>();
   const requestedFull = new Set<number>();
   let previewCursor = 0;
-  let previewLoaded = 0;
   let disposed = false;
   let target = 0;
   let drawn = -1;
@@ -223,8 +216,6 @@ export function createFrameFilm(
       download(previewPath(slot))
         .then((blob) => {
           preview[slot] = blob;
-          previewLoaded += 1;
-          onProgress?.(previewLoaded / PREVIEW_SLOTS);
           pump();
         })
         .catch((error: unknown) => {
@@ -235,7 +226,6 @@ export function createFrameFilm(
         .finally(fetchNext);
       return;
     }
-    if (!fullPath) return;
     const index = nextFullFrame();
     if (index === undefined) return;
     requestedFull.add(index);

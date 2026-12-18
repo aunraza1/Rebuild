@@ -143,6 +143,17 @@ export function SiteNav({ services }: { services: readonly NavService[] }) {
             priority
             sizes="160px"
           />
+          {/* White wordmark with the orange dots, shown while the header sits over a photo. */}
+          <Image
+            className="nav-logo-light"
+            src="/brand/rebuild-logo-light.svg"
+            alt=""
+            width={666}
+            height={227}
+            unoptimized
+            priority
+            sizes="160px"
+          />
         </Link>
 
         <nav className="nav-desktop" aria-label="Main navigation">
