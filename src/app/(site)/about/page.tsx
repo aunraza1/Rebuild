@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PageHero } from '@/components/shared/page-hero';
-import { photos } from '@/config/photos';
+import { photos, servicePhotos } from '@/config/photos';
 import { serviceArea } from '@/config/contact';
-import { ServiceGrid } from '@/features/services/components/service-grid';
+import { JourneyRail } from '@/components/shared/journey-rail';
+import { ServiceRows } from '@/components/shared/service-rows';
+import { StatementList } from '@/components/shared/statement-list';
+import { services } from '@/features/services/services';
 import { CtaPanel } from '@/components/shared/cta-panel';
 import { TeamGrid } from '@/features/team/team-grid';
-import { ServiceIcon } from '@/features/services/components/service-icon';
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -36,19 +38,32 @@ const INDUSTRIES = [
 
 /** Audiences named in the company description above; no invented client segments. */
 const AUDIENCES = [
-  ['Homeowners', 'Inspect, renovate, build or maintain the home you live in.', 'building'],
-  ['Tenants', 'Help settling into and looking after a rented property.', 'key'],
-  ['Overseas owners', 'Your property supervised and maintained while you are away.', 'distance'],
-  ['Organizations', 'Facility management, manpower and upkeep for your buildings.', 'team'],
+  ['Homeowners', 'Inspect, renovate, build or maintain the home you live in.'],
+  ['Tenants', 'Help settling into and looking after a rented property.'],
+  ['Overseas owners', 'Your property supervised and maintained while you are away.'],
+  ['Organizations', 'Facility management, manpower and upkeep for your buildings.'],
 ] as const;
+
+const SERVICE_ROWS = [
+  ...services.map((service) => ({
+    href: `/services/${service.slug}`,
+    name: service.navLabel,
+    summary: service.summary,
+    photo: servicePhotos[service.slug] ?? photos.heroHouseDusk,
+  })),
+  {
+    href: '/real-estate',
+    name: 'Real Estate',
+    summary: 'Property buying and selling and property investment consultancy.',
+    photo: servicePhotos['real-estate'],
+  },
+];
 
 export default function AboutPage() {
   return (
     <main id="main" className="about-page">
       <PageHero
         image={photos.modernVillaPool}
-        crumbs={[{ label: 'About Us' }]}
-        eyebrow="About Rebuild"
         title={
           <>
             Beyond property.
@@ -92,7 +107,7 @@ export default function AboutPage() {
           <p className="eyebrow">What we do</p>
           <h2 id="what-title">Six services, one team.</h2>
         </div>
-        <ServiceGrid />
+        <ServiceRows rows={SERVICE_ROWS} />
       </section>
 
       <section className="band" aria-labelledby="principles-title">
@@ -100,20 +115,7 @@ export default function AboutPage() {
           <p className="eyebrow">How we work</p>
           <h2 id="principles-title">Four principles.</h2>
         </div>
-        <div className="benefit-row benefit-row--four">
-          {PRINCIPLES.map(([title, description], index) => (
-            <article key={title}>
-              <div className="benefit-top" aria-hidden="true">
-                <span className="benefit-icon">
-                  <ServiceIcon text={title} />
-                </span>
-                <span className="benefit-num">{String(index + 1).padStart(2, '0')}</span>
-              </div>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </article>
-          ))}
-        </div>
+        <JourneyRail steps={PRINCIPLES.map(([title, description]) => ({ title, description }))} />
       </section>
 
       <section className="band band--tint" aria-labelledby="audience-title">
@@ -121,17 +123,7 @@ export default function AboutPage() {
           <p className="eyebrow">Who we work with</p>
           <h2 id="audience-title">Built around your situation.</h2>
         </div>
-        <ul className="audience-grid">
-          {AUDIENCES.map(([title, description, icon]) => (
-            <li key={title}>
-              <span className="card-icon" aria-hidden="true">
-                <ServiceIcon text={icon} />
-              </span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </li>
-          ))}
-        </ul>
+        <StatementList items={AUDIENCES} />
         <div className="about-industries">
           <p className="about-industries-label">
             Organizations we have served <span className="accent">and continue to serve</span>

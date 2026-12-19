@@ -25,8 +25,6 @@ export default function ContactPage() {
     <main id="main">
       <PageHero
         image={photos.renovationLivingKitchen}
-        crumbs={[{ label: 'Contact Us' }]}
-        eyebrow="Contact"
         title="Let’s talk about your property."
         lead="Visit one of our offices or send the details below. We discuss the scope first and arrange a visit where needed."
       />

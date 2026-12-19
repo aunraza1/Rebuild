@@ -1,0 +1,49 @@
+.statements {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.statements li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 40px;
+  padding-block: 18px;
+  border-top: 1px solid var(--line);
+}
+.statements h3 {
+  margin: 0;
+  font-size: clamp(22px, 2.3vw, 32px);
+  font-weight: 500;
+  line-height: 1.08;
+  color: var(--navy);
+}
+.statements p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .statements h3 {
+      background: linear-gradient(90deg, var(--navy) 50%, #1e2c5a26 50%) 100% 0 / 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: statement-ink linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 45%;
+    }
+  }
+}
+@keyframes statement-ink {
+  to {
+    background-position: 0 0;
+  }
+}
+@media (max-width: 800px) {
+  .statements li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

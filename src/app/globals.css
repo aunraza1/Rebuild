@@ -2660,6 +2660,7 @@ body:has(.film-hero) .nav:not([data-scrolled]) .nav-cta {
   pointer-events: none;
 }
 .film-caption-title {
+  color: var(--white);
   font: 400 clamp(28px, 2.9vw, 46px) / 1.08 var(--font-heading);
   letter-spacing: -0.015em;
 }

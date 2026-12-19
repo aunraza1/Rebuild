@@ -3,8 +3,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
-import { serviceArea } from '@/config/contact';
 import { consultationLink } from '@/config/navigation';
+import './film-headline.css';
 
 /** Short captions placed on the film's chapters (scroll fractions from the frame build). */
 const CAPTIONS = [
@@ -25,7 +25,7 @@ const CAPTIONS = [
   {
     from: 0.78,
     to: 1.01,
-    kicker: 'Real estate · Bahria Town Karachi',
+    kicker: 'Real estate',
     title: 'The right property.',
     accent: 'The right beginning.',
   },
@@ -37,6 +37,14 @@ function captionOpacity(progress: number, from: number, to: number): number {
   if (progress <= from || progress >= to) return 0;
   return Math.min(1, (progress - from) / FADE, (to - progress) / FADE);
 }
+
+const HERO_SERVICES = [
+  { href: '/services/property-inspection', label: 'Inspection' },
+  { href: '/services/renovation', label: 'Renovation' },
+  { href: '/services/construction', label: 'Construction' },
+  { href: '/services/property-management', label: 'Management' },
+  { href: '/real-estate', label: 'Real Estate' },
+] as const;
 
 export function FilmHero() {
   const rootRef = useRef<HTMLElement>(null);
@@ -131,9 +139,9 @@ export function FilmHero() {
         <div className="film-scrim" aria-hidden="true" />
 
         <div className="film-intro">
-          <p className="eyebrow">{serviceArea}</p>
           <h1 id="home-title">
-            Your property, <em className="accent">in one capable team.</em>
+            <span className="hero-line">Your property,</span>{' '}
+            <em className="accent hero-line">in one capable team.</em>
           </h1>
           <p className="lead">
             Inspection, renovation, construction, management and real estate, from one team.
@@ -143,6 +151,13 @@ export function FilmHero() {
               {consultationLink.label} <span aria-hidden="true">→</span>
             </Link>
           </div>
+          <ul className="hero-rail">
+            {HERO_SERVICES.map((service) => (
+              <li key={service.href}>
+                <Link href={service.href}>{service.label}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {CAPTIONS.map((caption) => (

@@ -216,3 +216,70 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 
 - Up to 800px the home gallery is a two-column collage (tiles 1 and 4 full width, pairs between). Film canvas density cap raised to 3x.
 - Verified: lint, typecheck, build; headless Chrome 390 at 3x: tile links correct, no overflow. Real phone not checked. Sharper phone film needs a vertical 1080x1920 source.
+
+## Run 49 — Property Inspection page: "Fresh paint" lens (2026-12-19)
+
+- Owner: home approved, inner pages still flat. First inner page: /services/property-inspection (`InspectionPage`); other services unchanged.
+- Hero is a draggable lens over a finished room that reveals drawn, illustrative defects (`components/inspection/`), with 5 numbered points, keyboard arrows and a "See behind it all" toggle. Then challenge rows, existing walkthrough, sample report tabs (no prices or values), process route, inquiry, related, FAQ.
+- Shared page end extracted to `service-closing.tsx`.
+- Verified: prettier, lint (1 existing footer warning), typecheck, build; browser at 1440 and 390, no overflow or console errors; renovation page still renders.
+- Not checked: real touch drag, reduced motion, keyboard walkthrough. Awaiting owner's verdict before extending to other pages.
+
+## Run 50 — Banner back, lens as its own section (2026-12-19)
+
+- Owner feedback: keep the same photo banner as other pages (`service-hero.tsx`, now shared). Lens moved below it: new photo (kitchen, 16:9), whole section fits one screen, finding name shows at the point, note in the list beside it (under the photo on phones).
+- Verified: prettier, lint (1 existing footer warning), typecheck, build; browser at 1440x720 and 390, no overflow or console errors.
+- Not checked: real touch drag, reduced motion, keyboard. The kitchen photo is also used on the renovation walkthrough.
+
+## Run 51 — Lens section light and left-aligned (2026-12-19)
+
+- Owner: banner and lens section blended (both navy); centred heading disliked. Section now sand (`--surface-2`), heading and layout left-aligned to the page container.
+- Verified: prettier; browser at 1440x720 and 390, no overflow or console errors. CSS only; lint and build not rerun.
+
+## Run 52 — Gap around lens section (2026-12-19)
+
+- Lens section is now an inset rounded panel with paper background around it. Checked 1440x720 and 390, no overflow. CSS only; lint and build not rerun.
+
+## Run 53 — Lens photo is now a villa interior (2026-12-19)
+
+- Owner: wants a Bahria-style home, and interior (inspection happens inside). Uses `filmStills.interiorDay` (AI concept, labelled as not a real project). Defects repositioned.
+- Verified: prettier, lint (1 existing warning), typecheck, build; browser 1440x720 and 390. Real Bahria interior photo would replace it if supplied.
+
+## Run 54 — Cutaway house in the lens section (2026-12-19)
+
+- Owner-supplied AI cutaway (bedroom, bathroom, lounge, kitchen) saved cropped as `public/images/inspection-cutaway.jpg`. Defects drawn at the matching fixtures. Heading and findings sit left, image right; stacked on phones.
+- Verified: prettier, lint (1 existing warning), typecheck, build; browser 1440x780 and 390. Real devices and touch drag not checked.
+
+## Run 55 — Compact sections on inspection page (2026-12-19)
+
+- Smaller headings and padding on challenge and walkthrough (scoped to `.inspection-page`). CSS only; lint and build not rerun. Open: owner to decide whether to remove the challenge rows, which repeat the lens section.
+
+## Run 56: section layout and related services
+- Owner keeps the "What usually goes wrong" section. Booking form stays unchanged.
+- Light sections are inset rounded panels with a gap (owner preferred this over all full width); the navy walkthrough and booking sections run edge to edge.
+- Related services (all service pages): plain list with small photos (owner's choice after trying cards, hover stage and magazine layout).
+
+## Run 57: home hero and all inner pages
+- Home hero: original typography; bottom placement, line reveal, animated five-service rail on desktop. Area eyebrow removed. Scroll captions are white.
+- All inner pages: banner without breadcrumbs or eyebrow, orange italic closing words, content at the bottom (`src/styles/inner-pages.css`). Light sections are inset panels; navy ones are full width. Property detail facts now include purpose and type.
+- `components/shared/breadcrumbs.tsx` is no longer imported (kept).
+- Passed: typecheck, ESLint (1 existing warning), build. Browser at 1440×720 on services pages, about, contact, real estate, properties, one property, projects, booking; 390 px on inspection and about. No horizontal overflow or console errors.
+- Not visually checked: list-your-property, project detail, construction/management/facility pages, device touch, reduced motion, keyboard. Nothing committed.
+
+## Run 58: card grids replaced
+- Owner does not want card grids on any inner page.
+- Service pages (inspection included): problems and solutions are one draggable comparison (`problem-solver.tsx`); benefits are ink-filling lines (`statement-list.tsx`); process is a drawn rail (`journey-rail.tsx`).
+- About: services list (`service-rows.tsx`), principles rail, audience lines. Services: journey rail. Contact: offices without boxes. Renovation and construction solutions reordered to match their problems.
+- Kept: team photo grid and property/project listing cards (real items); home unchanged.
+- Passed: typecheck, ESLint (1 existing warning), build; browser on management, inspection, about, services, contact. Not viewed: renovation, construction, facility sections; touch drag; reduced motion; keyboard.
+
+- Run 59: compact spacing and light list sections on all inner pages; owner removed the problem comparison from the inspection page only (the lens already covers it).
+
+## Run 60: 3D scenes on service pages
+- Owner-supplied renders in `public/images/scenes/`. Construction: scroll builds the house; renovation: torch over before/after room; facility: floors light up on scroll (`services/components/scenes/`).
+- Management still uses the old comparison: `care-night` render is a different house from `care-day` and `care-issues` was not supplied. Both need regenerating from `care-day`.
+- Passed: typecheck, ESLint (1 existing warning), build; browser desktop all three, phone construction and renovation. Not viewed: facility on phone, reduced motion, keyboard.
+
+- Run 61: one steps design (JourneyRail, vertical beside forms) on home, service, inspection, project, real estate, booking and listing pages. Scroll walkthroughs and 3D scene steps left as they are.
+
+- Run 62: "Our work" folder gallery on /projects from client photos (public/images/work, src/features/projects). Missing photos: study, dining, bathroom, elevation; bedroom thin. Client permission for the Street name not yet confirmed. Two videos unused.

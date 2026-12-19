@@ -159,8 +159,6 @@ export default function PropertiesPage({ searchParams }: PageProps<'/properties'
     <main id="main">
       <PageHero
         image={photos.managementFamilyHouse}
-        crumbs={[{ href: '/real-estate', label: 'Real Estate' }, { label: 'Property Listings' }]}
-        eyebrow="Property listings"
         title="Properties in Bahria Town Karachi."
         lead="Filter by purpose and property type. Entries marked “Sample listing” are examples with illustrative imagery, not available properties — share your requirements for current options."
       />

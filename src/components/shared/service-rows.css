@@ -1,0 +1,87 @@
+/* Related services as a plain list with small photos. */
+.related-rows {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.related-rows li {
+  border-top: 1px solid var(--line);
+}
+.related-rows li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.related-rows a {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) minmax(0, 1.2fr) 48px;
+  align-items: center;
+  gap: 28px;
+  padding-block: 16px;
+}
+.related-thumb {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--photo-shape);
+}
+.related-thumb img {
+  object-fit: cover;
+  transition: scale 0.6s var(--ease);
+}
+.related-rows strong {
+  color: var(--navy);
+  font: 500 clamp(22px, 2vw, 28px) / 1.15 var(--font-heading);
+}
+.related-rows small {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.related-go {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--navy);
+  transition:
+    background 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+.related-rows a:focus-visible .related-go {
+  background: var(--orange);
+  color: var(--white);
+}
+@media (hover: hover) {
+  .related-rows a:hover .related-go {
+    background: var(--orange);
+    color: var(--white);
+  }
+  .related-rows a:hover img {
+    scale: 1.08;
+  }
+}
+@media (max-width: 800px) {
+  .related-rows a {
+    grid-template-columns: 84px minmax(0, 1fr) 36px;
+    column-gap: 14px;
+    row-gap: 6px;
+  }
+  .related-thumb {
+    aspect-ratio: 1;
+  }
+  .related-rows small {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .related-go {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .related-thumb img {
+    transition: none;
+  }
+}

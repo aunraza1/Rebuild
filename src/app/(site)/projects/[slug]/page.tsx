@@ -1,3 +1,4 @@
+import { JourneyRail } from '@/components/shared/journey-rail';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -31,13 +32,7 @@ async function ProjectContent({ params }: { params: PageProps<'/projects/[slug]'
 
   return (
     <>
-      <PageHero
-        image={project.cover}
-        crumbs={[{ href: '/projects', label: 'Projects' }, { label: project.title }]}
-        eyebrow={`${project.service} · ${project.location}`}
-        title={project.title}
-        lead={project.summary}
-      >
+      <PageHero image={project.cover} title={project.title} lead={project.summary}>
         <Link className="button button--primary" href={project.serviceHref}>
           About {project.service} →
         </Link>
@@ -97,14 +92,7 @@ async function ProjectContent({ params }: { params: PageProps<'/projects/[slug]'
           <p className="eyebrow">Approach</p>
           <h2 id="approach-title">How it comes together.</h2>
         </div>
-        <ol className="process-line">
-          {project.approach.map((step) => (
-            <li key={step.title}>
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-            </li>
-          ))}
-        </ol>
+        <JourneyRail steps={project.approach} />
       </section>
 
       <section className="band band--tint" aria-labelledby="gallery-title">

@@ -1,3 +1,4 @@
+import { JourneyRail } from '@/components/shared/journey-rail';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHero } from '@/components/shared/page-hero';
@@ -42,8 +43,6 @@ export default function RealEstatePage() {
     <main id="main">
       <PageHero
         image={photos.realEstateAerialCommunity}
-        crumbs={[{ label: 'Real Estate' }]}
-        eyebrow="Real estate"
         title={
           <>
             The right property.
@@ -62,14 +61,7 @@ export default function RealEstatePage() {
           <p className="eyebrow">How we help</p>
           <h2 id="paths-title">Three ways we help.</h2>
         </div>
-        <ol className="problem-list">
-          {PATHS.map(([title, description]) => (
-            <li key={title}>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </li>
-          ))}
-        </ol>
+        <JourneyRail steps={PATHS.map(([title, description]) => ({ title, description }))} />
       </section>
       <section className="band band--navy" id="requirements" aria-labelledby="req-title">
         <div className="inquiry-layout">

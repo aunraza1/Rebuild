@@ -1,3 +1,4 @@
+import { JourneyRail } from '@/components/shared/journey-rail';
 import Link from 'next/link';
 import { consultationLink } from '@/config/navigation';
 
@@ -8,35 +9,23 @@ const STEPS = [
   ['Stay informed', 'Photographs and updates until the job is done.'],
 ] as const;
 
-/** How an enquiry runs: intro and contact links beside four numbered step cards. */
+/** How an enquiry runs: intro and contact links beside the four steps. */
 export function ProcessSection() {
   return (
-    <section className="band process" aria-labelledby="process-title">
-      <div className="process-layout">
-        <div className="process-intro">
-          <p className="eyebrow">How it works</p>
-          <h2 id="process-title">
-            Simple from <span className="accent">the first message.</span>
-          </h2>
-          <p>Every enquiry follows the same four steps, so you always know what happens next.</p>
-          <div className="process-links">
-            <Link className="button button--primary" href={consultationLink.href}>
-              {consultationLink.label} <span aria-hidden="true">→</span>
-            </Link>
-          </div>
+    <section className="band band--tint" aria-labelledby="process-title">
+      <div className="split-head">
+        <p className="eyebrow">How it works</p>
+        <h2 id="process-title">
+          Simple from <span className="accent">the first message.</span>
+        </h2>
+        <p>Every enquiry follows the same four steps, so you always know what happens next.</p>
+        <div>
+          <Link className="button button--primary" href={consultationLink.href}>
+            {consultationLink.label} <span aria-hidden="true">→</span>
+          </Link>
         </div>
-        <ol className="process-steps">
-          {STEPS.map(([title, description], index) => (
-            <li key={title}>
-              <span className="process-no" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </li>
-          ))}
-        </ol>
       </div>
+      <JourneyRail steps={STEPS.map(([title, description]) => ({ title, description }))} />
     </section>
   );
 }

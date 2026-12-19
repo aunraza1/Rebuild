@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PageHero } from '@/components/shared/page-hero';
 import { photos } from '@/config/photos';
+import { WorkGallery } from '@/features/projects/components/work-gallery';
 import { projects } from '@/features/projects/projects';
 
 export const metadata: Metadata = {
@@ -17,11 +18,16 @@ export default function ProjectsPage() {
     <main id="main">
       <PageHero
         image={photos.constructionSiteWorkers}
-        crumbs={[{ label: 'Projects' }]}
-        eyebrow="Projects & portfolio"
         title="Projects & portfolio."
         lead="The kind of work we take on across every service. Entries marked “Sample project” show a typical scope and use illustrative imagery; client projects are published with their approval."
       />
+      <section className="band" aria-labelledby="work-title">
+        <div className="split-head">
+          <p className="eyebrow">Our work</p>
+          <h2 id="work-title">Spaces we have worked on.</h2>
+        </div>
+        <WorkGallery />
+      </section>
       <section className="band" aria-label="Projects">
         {projects.length === 0 ? (
           <div className="empty-state">

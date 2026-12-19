@@ -40,8 +40,6 @@ async function PropertyContent({ params }: { params: PageProps<'/properties/[slu
     <>
       <PageHero
         image={cover ? { src: cover.src, alt: cover.alt } : undefined}
-        crumbs={[{ href: '/properties', label: 'Property Listings' }, { label: property.title }]}
-        eyebrow={`${purposeLabels[property.purpose]} · ${typeLabels[property.type]}`}
         title={property.title}
         lead={property.summary}
       >
@@ -71,6 +69,14 @@ async function PropertyContent({ params }: { params: PageProps<'/properties/[slu
             </ul>
           </div>
           <dl className="detail-facts">
+            <div>
+              <dt>For</dt>
+              <dd>{purposeLabels[property.purpose]}</dd>
+            </div>
+            <div>
+              <dt>Type</dt>
+              <dd>{typeLabels[property.type]}</dd>
+            </div>
             <div>
               <dt>Price</dt>
               <dd>{property.priceLabel}</dd>

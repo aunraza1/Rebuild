@@ -1,0 +1,83 @@
+/** Photographs of completed and in-progress work, supplied by Rebuild. */
+export const workFolders = [
+  {
+    id: 'living',
+    name: 'Living Rooms & TV Walls',
+    alt: 'Living room',
+    photos: [
+      { src: '/images/work/living/01.jpg', width: 1001, height: 626 },
+      { src: '/images/work/living/02.jpg', width: 1001, height: 626 },
+      { src: '/images/work/living/03.jpg', width: 900, height: 1200 },
+      { src: '/images/work/living/04.jpg', width: 1440, height: 900 },
+      { src: '/images/work/living/05.jpg', width: 1100, height: 960 },
+      { src: '/images/work/living/06.jpg', width: 576, height: 768 },
+      { src: '/images/work/living/07.jpg', width: 720, height: 960 },
+      { src: '/images/work/living/08.jpg', width: 1001, height: 626 },
+    ],
+  },
+  {
+    id: 'kitchen',
+    name: 'Kitchens',
+    alt: 'Kitchen',
+    photos: [
+      { src: '/images/work/kitchen/01.jpg', width: 1440, height: 900 },
+      { src: '/images/work/kitchen/02.jpg', width: 1440, height: 900 },
+      { src: '/images/work/kitchen/03.jpg', width: 900, height: 1200 },
+      { src: '/images/work/kitchen/04.jpg', width: 900, height: 1200 },
+      { src: '/images/work/kitchen/05.jpg', width: 900, height: 1200 },
+      { src: '/images/work/kitchen/06.jpg', width: 1001, height: 626 },
+      { src: '/images/work/kitchen/07.jpg', width: 1001, height: 626 },
+    ],
+  },
+  {
+    id: 'restaurant',
+    name: 'Restaurant & Café',
+    alt: 'Restaurant',
+    photos: [
+      { src: '/images/work/restaurant/01.jpg', width: 720, height: 960 },
+      { src: '/images/work/restaurant/02.jpg', width: 720, height: 960 },
+      { src: '/images/work/restaurant/03.jpg', width: 576, height: 768 },
+      { src: '/images/work/restaurant/04.jpg', width: 801, height: 501 },
+      { src: '/images/work/restaurant/05.jpg', width: 720, height: 960 },
+      { src: '/images/work/restaurant/06.jpg', width: 720, height: 960 },
+      { src: '/images/work/restaurant/07.jpg', width: 720, height: 960 },
+      { src: '/images/work/restaurant/08.jpg', width: 720, height: 960 },
+      { src: '/images/work/restaurant/09.jpg', width: 720, height: 960 },
+      { src: '/images/work/restaurant/10.jpg', width: 576, height: 768 },
+      { src: '/images/work/restaurant/11.jpg', width: 720, height: 960 },
+    ],
+  },
+  {
+    id: 'office',
+    name: 'Office & Reception',
+    alt: 'Office interior',
+    photos: [
+      { src: '/images/work/office/01.jpg', width: 576, height: 768 },
+      { src: '/images/work/office/02.jpg', width: 720, height: 960 },
+      { src: '/images/work/office/03.jpg', width: 1001, height: 626 },
+      { src: '/images/work/office/04.jpg', width: 720, height: 960 },
+      { src: '/images/work/office/05.jpg', width: 576, height: 768 },
+    ],
+  },
+  {
+    id: 'walls',
+    name: 'Feature Walls & Entrance',
+    alt: 'Feature wall',
+    photos: [
+      { src: '/images/work/walls/01.jpg', width: 900, height: 1200 },
+      { src: '/images/work/walls/02.jpg', width: 900, height: 1200 },
+      { src: '/images/work/walls/03.jpg', width: 720, height: 960 },
+      { src: '/images/work/walls/04.jpg', width: 1001, height: 626 },
+      { src: '/images/work/walls/05.jpg', width: 1001, height: 626 },
+    ],
+  },
+  {
+    id: 'bedroom',
+    name: 'Bedrooms',
+    alt: 'Bedroom',
+    photos: [
+      { src: '/images/work/bedroom/01.jpg', width: 900, height: 1200 },
+      { src: '/images/work/bedroom/02.jpg', width: 720, height: 960 },
+    ],
+  },
+] as const;

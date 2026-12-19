@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { JourneyRail } from '@/components/shared/journey-rail';
 import { PageHero } from '@/components/shared/page-hero';
 import { photos } from '@/config/photos';
 import { CtaPanel } from '@/components/shared/cta-panel';
 import { ServiceStack } from '@/features/services/components/service-stack';
-import { ServiceIcon } from '@/features/services/components/service-icon';
 
 export const metadata: Metadata = {
   title: 'Services',
@@ -28,8 +28,6 @@ export default function ServicesPage() {
     <main id="main">
       <PageHero
         image={photos.heroHouseDusk}
-        crumbs={[{ label: 'Services' }]}
-        eyebrow="Services"
         title={
           <>
             Every stage of your property,
@@ -44,30 +42,14 @@ export default function ServicesPage() {
         </Link>
       </PageHero>
       <ServiceStack />
-      <section className="band band--navy" aria-labelledby="journey-title">
+      <section className="band band--tint" aria-labelledby="journey-title">
         <div className="split-head">
           <p className="eyebrow">The property journey</p>
           <h2 id="journey-title">Where we help.</h2>
         </div>
-        <ol className="journey-cards">
-          {JOURNEY.map(([moment, label, href, icon], index) => (
-            <li key={href}>
-              <Link href={href}>
-                <span className="journey-top" aria-hidden="true">
-                  <span className="journey-icon">
-                    <ServiceIcon text={icon} />
-                  </span>
-                  <span className="journey-step">{String(index + 1).padStart(2, '0')}</span>
-                </span>
-                <span className="journey-moment">{moment}</span>
-                <strong>{label}</strong>
-                <span className="journey-arrow" aria-hidden="true">
-                  →
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
+        <JourneyRail
+          steps={JOURNEY.map(([moment, label, href]) => ({ kicker: moment, title: label, href }))}
+        />
       </section>
       <CtaPanel id="services-cta" />
     </main>

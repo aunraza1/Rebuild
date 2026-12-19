@@ -170,12 +170,12 @@ export const services: readonly Service[] = [
     ],
     solutions: [
       {
-        title: 'Design before demolition',
-        description: 'Space planning, materials and finishes are agreed before work starts.',
-      },
-      {
         title: 'One coordinated team',
         description: 'Civil, technical and finishing trades are scheduled and supervised together.',
+      },
+      {
+        title: 'Design before demolition',
+        description: 'Space planning, materials and finishes are agreed before work starts.',
       },
       {
         title: 'A written scope and quote',
@@ -266,12 +266,12 @@ export const services: readonly Service[] = [
     ],
     solutions: [
       {
-        title: 'Planned phases',
-        description: 'Structure, services and finishing scheduled as one programme.',
-      },
-      {
         title: 'Site supervision',
         description: 'Work is supervised on site, with progress shared with you.',
+      },
+      {
+        title: 'Planned phases',
+        description: 'Structure, services and finishing scheduled as one programme.',
       },
       {
         title: 'Agreed specifications',

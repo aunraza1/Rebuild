@@ -1,3 +1,4 @@
+import { JourneyRail } from '@/components/shared/journey-rail';
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/shared/page-hero';
 import { photos } from '@/config/photos';
@@ -23,21 +24,15 @@ export default function BookConsultationPage() {
     <main id="main">
       <PageHero
         image={photos.renovationLivingKitchen}
-        crumbs={[{ label: 'Book a Consultation' }]}
-        eyebrow="Consultation"
         title="Book a consultation."
         lead="Tell us about your property and what you are planning. We confirm every request personally — there is no online calendar booking."
       />
       <section className="band" aria-label="Consultation request">
         <div className="inquiry-layout inquiry-layout--light">
-          <ol className="process-line process-line--vertical">
-            {STEPS.map(([title, description]) => (
-              <li key={title}>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </li>
-            ))}
-          </ol>
+          <JourneyRail
+            vertical
+            steps={STEPS.map(([title, description]) => ({ title, description }))}
+          />
           <InquiryForm
             subject="booking a consultation"
             heading="Consultation request"

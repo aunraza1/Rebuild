@@ -1,0 +1,140 @@
+.journey-rail {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 24px;
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.journey-rail::before,
+.journey-rail::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+.journey-rail::after {
+  background: var(--orange);
+  transform-origin: left;
+}
+.journey-rail li {
+  position: relative;
+  padding-top: 28px;
+}
+.journey-rail li::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -6px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.journey-rail a {
+  display: block;
+  color: inherit;
+}
+.journey-rail-num {
+  display: block;
+  font: 400 clamp(32px, 3vw, 44px) / 1 var(--font-heading);
+  color: var(--orange);
+  transition: translate 0.35s var(--ease);
+}
+.journey-rail small {
+  display: block;
+  margin-top: 14px;
+  font: 600 12px var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+.journey-rail h3 {
+  margin: 12px 0 8px;
+  font-size: clamp(20px, 1.8vw, 26px);
+  color: inherit;
+}
+.journey-rail p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  opacity: 0.75;
+}
+.journey-rail a:hover .journey-rail-num,
+.journey-rail a:focus-visible .journey-rail-num {
+  translate: 0 -8px;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .journey-rail::after {
+      animation: rail-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 55%;
+    }
+  }
+}
+@keyframes rail-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 800px) {
+  .journey-rail {
+    grid-auto-flow: row;
+    gap: 28px;
+  }
+  .journey-rail::before,
+  .journey-rail::after {
+    top: 0;
+    bottom: 0;
+    left: 6px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+  .journey-rail::after {
+    animation: none;
+  }
+  .journey-rail li {
+    padding: 0 0 0 36px;
+  }
+  .journey-rail li::before {
+    top: 12px;
+  }
+}
+
+/* Same stops stacked, for a column beside a form. */
+.journey-rail--vertical {
+  grid-auto-flow: row;
+  gap: 28px;
+}
+.journey-rail--vertical::before,
+.journey-rail--vertical::after {
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  right: auto;
+  width: 2px;
+  height: auto;
+}
+.journey-rail--vertical::after {
+  animation: none;
+}
+.journey-rail--vertical li {
+  padding: 0 0 0 36px;
+}
+.journey-rail--vertical li::before {
+  top: 12px;
+}
+
+/* Breathing room for a button in the heading above the rail. */
+.split-head:has(+ .journey-rail) > div {
+  margin-top: 16px;
+}

@@ -1,12 +1,10 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
-import { Breadcrumbs, type Crumb } from '@/components/shared/breadcrumbs';
+import { HeroTitle } from '@/components/shared/hero-title';
 
 type Props = {
-  eyebrow: string;
   title: ReactNode;
   lead: string;
-  crumbs: readonly Crumb[];
   variant?: 'light' | 'navy';
   /** Full-bleed cinematic backdrop; switches the hero to light-on-dark type. */
   image?: { src: string; alt: string; credit?: string };
@@ -14,16 +12,7 @@ type Props = {
   aside?: ReactNode;
 };
 
-export function PageHero({
-  eyebrow,
-  title,
-  lead,
-  crumbs,
-  variant = 'light',
-  image,
-  children,
-  aside,
-}: Props) {
+export function PageHero({ title, lead, variant = 'light', image, children, aside }: Props) {
   return (
     <section className="page-hero" data-variant={image ? 'cinema' : variant}>
       {image && (
@@ -33,11 +22,17 @@ export function PageHero({
       )}
       <div className="page-hero-inner">
         <div>
-          <Breadcrumbs items={crumbs} />
-          <p className="eyebrow">{eyebrow}</p>
-          <h1>{title}</h1>
-          <p className="lead">{lead}</p>
-          {children && <div className="actions">{children}</div>}
+          <h1>
+            {typeof title === 'string' ? (
+              <HeroTitle text={title} />
+            ) : (
+              <span className="hero-line">{title}</span>
+            )}
+          </h1>
+          <div className="hero-foot">
+            <p className="lead">{lead}</p>
+            {children && <div className="actions">{children}</div>}
+          </div>
         </div>
         {aside && <div className="page-hero-aside">{aside}</div>}
       </div>
