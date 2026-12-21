@@ -1,0 +1,386 @@
+/* The section keeps whichever panel colour the page gives it; the pinned part inherits it. */
+.story-track {
+  height: 320svh;
+  background: inherit;
+}
+#main#main > section.story {
+  padding-block: 16px;
+}
+.story-pin {
+  position: sticky;
+  top: 80px;
+  display: grid;
+  grid-template-columns: minmax(300px, 5fr) minmax(0, 8fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(18px, 2.4vw, 36px);
+  height: calc(100svh - 80px);
+  padding-block: 8px;
+  background: inherit;
+}
+.story-side,
+.story-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+#main#main section.story h2 {
+  margin: 4px 0 0;
+  font-size: clamp(32px, min(3.4vw, 6.6svh), 54px);
+}
+.story-chat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 14px;
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: 0 24px 50px #0b14301f;
+}
+.story-chat-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.3;
+  color: var(--navy);
+}
+.story-chat-head span {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--white);
+  font: 600 20px var(--font-heading);
+}
+.story-chat-head small {
+  font-size: 11px;
+  color: var(--muted);
+}
+/* Newest at the bottom; earlier messages slide up and fade out of the top. */
+.story-thread {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  min-height: 0;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  mask-image: linear-gradient(transparent, #000 56px);
+}
+.story-thread li {
+  display: grid;
+  flex: none;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.6s var(--ease),
+    visibility 0.6s;
+}
+.story-thread li[data-shown] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.story-thread li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  min-height: 0;
+}
+.story-day {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--muted);
+}
+.story-day strong {
+  display: block;
+  color: var(--orange);
+}
+.story-bubble {
+  position: relative;
+  max-width: 86%;
+  margin: 0;
+  padding: 10px 15px;
+  border-radius: 18px;
+  font: 500 clamp(16px, 1.3vw, 19px) / 1.3 var(--font-heading);
+  opacity: 0;
+  translate: 0 14px;
+  transition:
+    opacity 0.45s var(--ease),
+    translate 0.45s var(--ease);
+}
+.story-bubble small {
+  display: block;
+  font: 600 10px var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+#main#main .story-bubble--ask {
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  background: var(--surface-2);
+  color: var(--navy);
+}
+#main#main .story-bubble--reply {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: var(--navy);
+  color: var(--white);
+}
+/* The question lands first, then the answer. */
+.story-thread li[data-shown] .story-bubble {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0.3s;
+}
+.story-thread li[data-shown] .story-bubble--reply {
+  transition-delay: 0.9s;
+}
+.story-stage {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  border-radius: var(--photo-shape);
+}
+/* Each scene spreads over the last one in a growing circle, like fresh paint. */
+.story-scene {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0% at 62% 48%);
+  transition: clip-path 0.9s var(--ease);
+}
+.story-scene:first-child,
+.story-scene[data-shown] {
+  clip-path: circle(110% at 62% 48%);
+}
+.story-scene img {
+  object-fit: cover;
+}
+.story-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.story-steps button {
+  display: block;
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.story-steps button::before {
+  display: block;
+  height: 4px;
+  margin-bottom: -4px;
+  background: var(--line);
+  content: '';
+}
+.story-steps i {
+  position: relative;
+  display: block;
+  height: 4px;
+  background: var(--orange);
+  transform-origin: left;
+  scale: 0 1;
+}
+/* A live read of how the client is doing: it fills as the story moves on. */
+.story-mood {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ffffffe6;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--navy);
+  translate: -50% 0;
+  backdrop-filter: blur(8px);
+}
+.story-mood strong {
+  display: inline-block;
+  animation: mood-in 0.5s var(--ease);
+}
+.story-mood-meter {
+  display: flex;
+  gap: 4px;
+}
+.story-mood-meter i {
+  width: 18px;
+  height: 6px;
+  border-radius: 999px;
+  background: #273b6d26;
+  transition: background 0.4s;
+}
+.story-mood-meter i[data-on] {
+  background: var(--orange);
+}
+.story-mood[data-step='3'] .story-mood-meter i {
+  background: #2f9e63;
+}
+@keyframes mood-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+/* The reply "types" for a moment before it appears. */
+.story-bubble--reply {
+  --typed: 1.8s;
+}
+.story-typing {
+  position: absolute;
+  bottom: 18px;
+  left: 20px;
+  display: flex;
+  gap: 5px;
+  transition: opacity 0.2s;
+}
+.story-typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentcolor;
+  animation: typing 0.9s ease-in-out infinite;
+}
+.story-typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.story-typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.story-reply-text {
+  display: block;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.story-chat[data-active] .story-reply-text {
+  opacity: 1;
+  transition-delay: var(--typed);
+}
+.story-chat[data-active] .story-typing {
+  opacity: 0;
+  transition-delay: var(--typed);
+}
+@keyframes typing {
+  50% {
+    opacity: 0.25;
+    translate: 0 -4px;
+  }
+}
+/* The reply "types" for a moment before it appears. */
+.story-bubble--reply {
+  --typed: 1.8s;
+}
+.story-typing {
+  position: absolute;
+  bottom: 14px;
+  left: 15px;
+  display: flex;
+  gap: 5px;
+  transition: opacity 0.2s;
+}
+.story-typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentcolor;
+  animation: typing 0.9s ease-in-out infinite;
+}
+.story-typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.story-typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.story-reply-text {
+  display: block;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.story-thread li[data-shown] .story-reply-text {
+  opacity: 1;
+  transition-delay: var(--typed);
+}
+.story-thread li[data-shown] .story-typing {
+  opacity: 0;
+  transition-delay: var(--typed);
+}
+@keyframes typing {
+  50% {
+    opacity: 0.25;
+    translate: 0 -4px;
+  }
+}
+/* Phones: the picture first, the conversation filling what is left under it. */
+@media (max-width: 900px) {
+  .story-pin {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .story-side {
+    display: contents;
+  }
+  .story-pin header {
+    order: -2;
+    text-align: center;
+  }
+  .story-view {
+    order: -1;
+    gap: 2px;
+  }
+  .story-stage {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+  }
+  .story-mood {
+    white-space: nowrap;
+  }
+  .story-day {
+    margin-top: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-scene,
+  .story-thread li,
+  .story-bubble,
+  .story-reply-text,
+  .story-typing {
+    transition: none;
+  }
+  .story-mood strong,
+  .story-typing i {
+    animation: none;
+  }
+  .story-bubble--reply {
+    --typed: 0s;
+  }
+}
+/* On the home page this section is always sand: the owner rejected white here. */
+#main#main:has(> .film-hero) > section.story {
+  background: var(--surface-2);
+}

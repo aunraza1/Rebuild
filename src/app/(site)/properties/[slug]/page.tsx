@@ -60,7 +60,9 @@ async function PropertyContent({ params }: { params: PageProps<'/properties/[slu
         <div className="detail-grid">
           <div>
             <p className="eyebrow">Details</p>
-            <h2 id="details-title">About the property.</h2>
+            <h2 id="details-title">
+              About the <span className="accent">property.</span>
+            </h2>
             <p className="lead">{property.description}</p>
             <ul className="sign-list">
               {property.features.map((feature) => (
@@ -109,7 +111,9 @@ async function PropertyContent({ params }: { params: PageProps<'/properties/[slu
         <section className="band band--tint" aria-labelledby="gallery-title">
           <div className="split-head">
             <p className="eyebrow">Gallery</p>
-            <h2 id="gallery-title">Inside and out.</h2>
+            <h2 id="gallery-title">
+              Inside <span className="accent">and out.</span>
+            </h2>
           </div>
           <div className="detail-gallery">
             {rest.map((image) => (
@@ -129,7 +133,9 @@ async function PropertyContent({ params }: { params: PageProps<'/properties/[slu
       <section className="band" aria-labelledby="support-title">
         <div className="split-head">
           <p className="eyebrow">Before you decide</p>
-          <h2 id="support-title">Support from one team.</h2>
+          <h2 id="support-title">
+            Support from <span className="accent">one team.</span>
+          </h2>
         </div>
         <ul className="related">
           <li>
@@ -160,7 +166,9 @@ async function PropertyContent({ params }: { params: PageProps<'/properties/[slu
         <div className="inquiry-layout">
           <div>
             <p className="eyebrow">Enquire</p>
-            <h2 id="enquire-title">Ask about this property.</h2>
+            <h2 id="enquire-title">
+              Ask about <span className="accent">this property.</span>
+            </h2>
             <p>Share a few details and we will get back to you.</p>
           </div>
           <InquiryForm subject={`the property "${property.title}"`} heading="Property enquiry" />
@@ -171,7 +179,9 @@ async function PropertyContent({ params }: { params: PageProps<'/properties/[slu
         <section className="band" aria-labelledby="more-title">
           <div className="split-head">
             <p className="eyebrow">More listings</p>
-            <h2 id="more-title">Other properties.</h2>
+            <h2 id="more-title">
+              Other <span className="accent">properties.</span>
+            </h2>
           </div>
           <ul className="related">
             {others.map((item) => (

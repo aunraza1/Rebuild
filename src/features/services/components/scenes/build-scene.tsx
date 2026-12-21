@@ -58,7 +58,9 @@ export function BuildScene() {
         <div className="scene-pin">
           <div className="scene-copy">
             <p className="eyebrow">Scroll to build</p>
-            <h2 id="problems-title">Planned, supervised, delivered.</h2>
+            <h2 id="problems-title">
+              Planned, supervised, <span className="accent">delivered.</span>
+            </h2>
             <ol className="scene-steps">
               {STAGES.map((stage, index) => (
                 <li key={stage.name} data-active={index === step || undefined}>

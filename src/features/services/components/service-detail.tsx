@@ -1,3 +1,5 @@
+import { StoryScenes } from '@/components/shared/story-scenes';
+import { AccentTitle } from '@/components/shared/accent-title';
 import Image from 'next/image';
 import { photos, servicePhotos } from '@/config/photos';
 import { type Service, type Signature } from '@/features/services/services';
@@ -44,7 +46,9 @@ export function ServiceDetail({ service }: { service: Service }) {
             heading={
               <header className="split-head">
                 <p className="eyebrow">The challenge, and our approach</p>
-                <h2 id="problems-title">{signature}</h2>
+                <h2 id="problems-title">
+                  <AccentTitle text={signature} />
+                </h2>
               </header>
             }
             items={solverItems(service)}
@@ -65,7 +69,9 @@ export function ServiceDetail({ service }: { service: Service }) {
         <div className="inclusions">
           <div>
             <p className="eyebrow">What is included</p>
-            <h2 id="inclusions-title">Scope we can cover.</h2>
+            <h2 id="inclusions-title">
+              Scope <span className="accent">we can cover.</span>
+            </h2>
             <p>
               Choose what you need. Final scope, materials, timing and pricing are confirmed in your
               quote.
@@ -86,7 +92,9 @@ export function ServiceDetail({ service }: { service: Service }) {
         <section className="band" aria-labelledby="industries-title">
           <div className="split-head">
             <p className="eyebrow">Industries we serve</p>
-            <h2 id="industries-title">Built for organizations.</h2>
+            <h2 id="industries-title">
+              Built <span className="accent">for organizations.</span>
+            </h2>
           </div>
           <ul className="industry-list">
             {service.industries.map((industry) => (
@@ -99,20 +107,37 @@ export function ServiceDetail({ service }: { service: Service }) {
       <section className="band" aria-labelledby="benefits-title">
         <div className="split-head">
           <p className="eyebrow">Why Rebuild</p>
-          <h2 id="benefits-title">What working with us changes.</h2>
+          <h2 id="benefits-title">
+            What working <span className="accent">with us changes.</span>
+          </h2>
         </div>
         <StatementList
           items={service.benefits.map((benefit) => [benefit.title, benefit.description])}
         />
       </section>
 
-      <section className="band band--tint" aria-labelledby="process-title">
-        <div className="split-head">
-          <p className="eyebrow">How it works</p>
-          <h2 id="process-title">From first message to done.</h2>
-        </div>
-        <JourneyRail steps={service.process} />
-      </section>
+      {/* The scenes are set in a home, so facility management keeps the plain rail. */}
+      {service.signature === 'facility' ? (
+        <section className="band band--tint" aria-labelledby="process-title">
+          <div className="split-head">
+            <p className="eyebrow">How it works</p>
+            <h2 id="process-title">
+              From first <span className="accent">message to done.</span>
+            </h2>
+          </div>
+          <JourneyRail steps={service.process} />
+        </section>
+      ) : (
+        <StoryScenes
+          titleId="process-title"
+          title={
+            <>
+              From first <span className="accent">message to done.</span>
+            </>
+          }
+          steps={service.process}
+        />
+      )}
 
       <ServiceClosing service={service} />
     </main>

@@ -105,7 +105,9 @@ export default function AboutPage() {
       <section className="band band--tint" aria-labelledby="what-title">
         <div className="split-head">
           <p className="eyebrow">What we do</p>
-          <h2 id="what-title">Six services, one team.</h2>
+          <h2 id="what-title">
+            Six services, <span className="accent">one team.</span>
+          </h2>
         </div>
         <ServiceRows rows={SERVICE_ROWS} />
       </section>
@@ -113,7 +115,9 @@ export default function AboutPage() {
       <section className="band" aria-labelledby="principles-title">
         <div className="split-head">
           <p className="eyebrow">How we work</p>
-          <h2 id="principles-title">Four principles.</h2>
+          <h2 id="principles-title">
+            Four <span className="accent">principles.</span>
+          </h2>
         </div>
         <JourneyRail steps={PRINCIPLES.map(([title, description]) => ({ title, description }))} />
       </section>
@@ -121,7 +125,9 @@ export default function AboutPage() {
       <section className="band band--tint" aria-labelledby="audience-title">
         <div className="split-head">
           <p className="eyebrow">Who we work with</p>
-          <h2 id="audience-title">Built around your situation.</h2>
+          <h2 id="audience-title">
+            Built around <span className="accent">your situation.</span>
+          </h2>
         </div>
         <StatementList items={AUDIENCES} />
         <div className="about-industries">
@@ -139,7 +145,9 @@ export default function AboutPage() {
       <section className="band" aria-labelledby="team-title">
         <div className="split-head">
           <p className="eyebrow">Our team</p>
-          <h2 id="team-title">The people behind Rebuild.</h2>
+          <h2 id="team-title">
+            The people <span className="accent">behind Rebuild.</span>
+          </h2>
         </div>
         <TeamGrid />
       </section>

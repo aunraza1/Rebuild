@@ -59,7 +59,9 @@ export default function RealEstatePage() {
       <section className="band" aria-labelledby="paths-title">
         <div className="split-head">
           <p className="eyebrow">How we help</p>
-          <h2 id="paths-title">Three ways we help.</h2>
+          <h2 id="paths-title">
+            Three ways <span className="accent">we help.</span>
+          </h2>
         </div>
         <JourneyRail steps={PATHS.map(([title, description]) => ({ title, description }))} />
       </section>
@@ -67,7 +69,9 @@ export default function RealEstatePage() {
         <div className="inquiry-layout">
           <div>
             <p className="eyebrow">Property search</p>
-            <h2 id="req-title">Tell us what you are looking for.</h2>
+            <h2 id="req-title">
+              Tell us what <span className="accent">you are looking for.</span>
+            </h2>
             <p>Property type, purpose, budget and preferred precinct help us shortlist options.</p>
           </div>
           <InquiryForm
@@ -106,7 +110,9 @@ export default function RealEstatePage() {
       <section className="band band--tint" aria-labelledby="re-faq">
         <div className="split-head">
           <p className="eyebrow">Questions</p>
-          <h2 id="re-faq">Frequently asked.</h2>
+          <h2 id="re-faq">
+            Frequently <span className="accent">asked.</span>
+          </h2>
         </div>
         <FaqList faqs={FAQS} />
       </section>

@@ -283,3 +283,52 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 - Run 61: one steps design (JourneyRail, vertical beside forms) on home, service, inspection, project, real estate, booking and listing pages. Scroll walkthroughs and 3D scene steps left as they are.
 
 - Run 62: "Our work" folder gallery on /projects from client photos (public/images/work, src/features/projects). Missing photos: study, dining, bathroom, elevation; bedroom thin. Client permission for the Street name not yet confirmed. Two videos unused.
+
+- Run 63: renovation before/after section uses the inspection "Look closer" sand (`--surface-2`); owner rejected the circular torch, replaced with a soft horizontal wipe (Before / Compare / After). Typecheck and ESLint passed; not viewed in a browser.
+- Run 64: inspection house cut to its outline with feathered edges (owner: no boxed images). Renovation section rebuilt as points left, labelled before/after drag slider right. Typecheck and ESLint passed; headless screenshots at 1440 (both) and 390 (renovation). Drag, touch and keyboard not tested.
+
+- Run 65: owner picked one warm tone: the "Look closer" sand (#efe8dd). `--surface` now matches it, cream gradients removed, construction render multiplied onto it. Prettier passed; headless 1440 check of home steps and construction scene only.
+
+- Run 66: home sections are inset rounded panels with a gap (same as inner pages). Headless 1440 check.
+
+- Run 67: one section-heading style everywhere, copied from the inspection "Look closer" title (36-64px, weight 500 incl. orange italic). Owner rejected the larger "What we do" scale.
+
+- Run 68: every inner-page section heading now ends in the orange italic accent (shared AccentTitle for data-driven ones). Typecheck passed; headless accent check on 12 routes.
+
+- Run 69: owner disliked sand "How it works" on home: now a compact navy panel (heading left, copy + button right). Headless check at 1440 and 390.
+
+- Run 70: desktop 3D scenes: pin capped at 660px and section padding 32px to remove the empty band above the title.
+
+- Run 71: owner rejected the navy "How it works"; now a centred sand panel (heading, steps, button below). 3D scenes top-aligned on desktop. Disk filled up mid-session; owner freed it.
+
+- Run 72: owner approved the white "From first message to report" panel: all light sections are white panels site-wide (replaces the sand tone); home "How it works" uses the same left-aligned layout.
+
+- Run 73: facility 3D scene moved from navy to the white panel; building clipped to its outline.
+
+- Run 74: owner approved: home service tiles rounded again with spacing (square trial removed), renovation paint roller removed, step text darker.
+
+- Run 75: owner reverted the rounded home service tiles: the square collage is intentional on the home page; keep it.
+
+- Run 76: owner found all-white flat: light sections now alternate sand (--surface-2) and white.
+
+- Run 77: home "How it works" revamped as four stepped photo cards on sand (owner rejected the flat rail in navy, sand and white). Stock photos, illustrative.
+
+- Run 78: stepped photo cards were cut off on the owner screen; now compact: steps list left, one photo right that follows the chosen step (hover, click, focus).
+
+- Run 79: owner chose large typographic steps for home "How it works" (no photo); lines brighten on scroll (CSS only).
+
+- Run 80: home "How it works" is now a scroll-built house (owner renders build-1..4) with four steps beneath; owner rejected the plain typographic list.
+
+- Run 81: owner-generated story renders (public/images/model, one client and consultant; captioned "Illustration") drive "How it works" on home and renovation, construction and management pages. Facility and inspection keep the rail.
+
+- Run 82: owner keeps the story renders but wanted a more creative presentation: illustrative client/Rebuild chat bubbles over each scene and a circular paint-style transition.
+
+- Run 83: owner replaced the square home collage with small rounded service cards in a horizontal scroller with arrows. HomeMotion (parallax) no longer mounted; old .showcase CSS is now unused.
+
+- Run 84: story section extras: client mood meter, typing dots before the reply, pointer tilt on desktop.
+
+- Run 85: home service cards are now tall, square-cornered, 3px apart with text on the photo (owner request; exception to the rounded-photo rule).
+
+- Run 86 (2026-12-19): home service cards are tall, square-cornered, 3px gap. Card-only photo (construction) and crop focus (inspection, construction) in service-showcase.tsx; prettier, tsc, eslint src/features/home pass. Checked 1440 and 390 screenshots of the first cards; cards 5-6, arrows and swipe not checked.
+
+- Run 87 (2026-12-19): StoryScenes (home and renovation/construction/management pages) is now a growing chat panel beside a large scene, step bars under the picture; pointer tilt removed. prettier, tsc, eslint pass; home (1440, 390) and renovation (1440) screenshots, no horizontal overflow. Step-bar clicks, live animation and short viewports not checked.

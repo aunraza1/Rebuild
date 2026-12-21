@@ -45,7 +45,9 @@ export default function ServicesPage() {
       <section className="band band--tint" aria-labelledby="journey-title">
         <div className="split-head">
           <p className="eyebrow">The property journey</p>
-          <h2 id="journey-title">Where we help.</h2>
+          <h2 id="journey-title">
+            Where <span className="accent">we help.</span>
+          </h2>
         </div>
         <JourneyRail
           steps={JOURNEY.map(([moment, label, href]) => ({ kicker: moment, title: label, href }))}

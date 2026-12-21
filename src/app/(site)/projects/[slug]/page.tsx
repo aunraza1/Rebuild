@@ -50,7 +50,9 @@ async function ProjectContent({ params }: { params: PageProps<'/projects/[slug]'
         <div className="detail-grid">
           <div>
             <p className="eyebrow">Overview</p>
-            <h2 id="overview-title">The project.</h2>
+            <h2 id="overview-title">
+              The <span className="accent">project.</span>
+            </h2>
             <p className="lead">{project.overview}</p>
           </div>
           <dl className="detail-facts">
@@ -75,7 +77,9 @@ async function ProjectContent({ params }: { params: PageProps<'/projects/[slug]'
       <section className="band band--tint" aria-labelledby="scope-title">
         <div className="split-head">
           <p className="eyebrow">Scope</p>
-          <h2 id="scope-title">What the work covers.</h2>
+          <h2 id="scope-title">
+            What the <span className="accent">work covers.</span>
+          </h2>
         </div>
         <ul className="scope-grid">
           {project.scope.map((item, index) => (
@@ -90,7 +94,9 @@ async function ProjectContent({ params }: { params: PageProps<'/projects/[slug]'
       <section className="band" aria-labelledby="approach-title">
         <div className="split-head">
           <p className="eyebrow">Approach</p>
-          <h2 id="approach-title">How it comes together.</h2>
+          <h2 id="approach-title">
+            How it <span className="accent">comes together.</span>
+          </h2>
         </div>
         <JourneyRail steps={project.approach} />
       </section>
@@ -113,7 +119,9 @@ async function ProjectContent({ params }: { params: PageProps<'/projects/[slug]'
         <section className="band" aria-labelledby="more-title">
           <div className="split-head">
             <p className="eyebrow">More work</p>
-            <h2 id="more-title">Other projects.</h2>
+            <h2 id="more-title">
+              Other <span className="accent">projects.</span>
+            </h2>
           </div>
           <ul className="related">
             {others.map((item) => (

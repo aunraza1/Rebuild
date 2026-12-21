@@ -1,3 +1,4 @@
+import { AccentTitle } from '@/components/shared/accent-title';
 import { FaqList } from '@/components/shared/faq-list';
 import { ServiceRows } from '@/components/shared/service-rows';
 import { InquiryForm } from '@/components/shared/inquiry-form';
@@ -14,7 +15,9 @@ export function ServiceClosing({ service }: { service: Service }) {
         <div className="inquiry-layout">
           <div>
             <p className="eyebrow">Start here</p>
-            <h2 id="inquiry-title">{service.cta}.</h2>
+            <h2 id="inquiry-title">
+              <AccentTitle text={`${service.cta}.`} />
+            </h2>
             <p>Share a few details and we will get back to you.</p>
           </div>
           <InquiryForm subject={service.inquirySubject} heading={`Inquiry: ${service.navLabel}`} />
@@ -24,7 +27,9 @@ export function ServiceClosing({ service }: { service: Service }) {
       <section className="band" aria-labelledby="related-title">
         <div className="split-head">
           <p className="eyebrow">Also from Rebuild</p>
-          <h2 id="related-title">Related services.</h2>
+          <h2 id="related-title">
+            Related <span className="accent">services.</span>
+          </h2>
         </div>
         <ServiceRows
           rows={related.map((item) => ({
@@ -38,7 +43,9 @@ export function ServiceClosing({ service }: { service: Service }) {
       <section className="band faq-band" aria-labelledby="faq-title">
         <div className="split-head">
           <p className="eyebrow">Questions</p>
-          <h2 id="faq-title">Frequently asked.</h2>
+          <h2 id="faq-title">
+            Frequently <span className="accent">asked.</span>
+          </h2>
         </div>
         <FaqList faqs={service.faqs} />
       </section>

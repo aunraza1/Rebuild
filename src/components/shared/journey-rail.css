@@ -65,7 +65,6 @@
   margin: 0;
   font-size: 14px;
   line-height: 1.65;
-  opacity: 0.75;
 }
 .journey-rail a:hover .journey-rail-num,
 .journey-rail a:focus-visible .journey-rail-num {

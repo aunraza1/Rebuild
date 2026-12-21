@@ -63,7 +63,9 @@ export default function ContactPage() {
             </div>
             <div className="contact-panel-body">
               <p className="eyebrow">What to share</p>
-              <h2 id="inquiry-title">A few details help us respond properly.</h2>
+              <h2 id="inquiry-title">
+                A few details <span className="accent">help us respond properly.</span>
+              </h2>
               <ul className="contact-checklist">
                 {CHECKLIST.map(([icon, label]) => (
                   <li key={label}>

@@ -14,7 +14,7 @@
   --orange-soft: #fff1e6;
   --white: #ffffff;
   --paper: #fcfaf7;
-  --surface: #f7f3ed;
+  --surface: #efe8dd;
   --surface-2: #efe8dd;
   --line: #e5ddd0;
   --ink: #1b2a4f;
@@ -1904,7 +1904,7 @@ h3 {
   text-transform: uppercase;
 }
 .band--tint {
-  background: linear-gradient(180deg, #f8f5ef, #f1ebe1);
+  background: var(--surface-2);
 }
 .band--navy {
   background: radial-gradient(80% 120% at 100% 0%, #273b6d 0%, transparent 60%), var(--navy-deep);
@@ -5818,25 +5818,4 @@ body:has(.service-hero) .nav:not([data-scrolled]) .nav-cta {
 
 :is(.page-hero, .service-hero)[data-variant='cinema'] h1 {
   max-width: 17ch;
-}
-
-/* Home gallery: edge to edge with square corners (owner trial, 2026-12-18). */
-.showcase {
-  padding-inline: 0;
-  padding-bottom: 0;
-}
-.showcase-head {
-  padding-inline: var(--gutter);
-}
-.showcase > .showcase-list {
-  max-width: none;
-  gap: 4px;
-}
-.showcase-list .showcase-row,
-.showcase-list .showcase-media {
-  border-radius: 0;
-}
-/* Keep the keyboard focus ring visible when tiles touch the screen edge. */
-.showcase-list .showcase-row:focus-within {
-  outline-offset: -3px;
 }

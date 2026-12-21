@@ -41,12 +41,14 @@ export function FacilityScene() {
   const { track, step, jumpTo } = useScrollScene(paint);
 
   return (
-    <section className="band band--navy scene scene--navy" aria-labelledby="problems-title">
+    <section className="band band--tint scene scene--facility" aria-labelledby="problems-title">
       <div className="scene-track" ref={track}>
         <div className="scene-pin">
           <div className="scene-copy">
             <p className="eyebrow">Scroll to switch on each floor</p>
-            <h2 id="problems-title">Every system in the building.</h2>
+            <h2 id="problems-title">
+              Every system <span className="accent">in the building.</span>
+            </h2>
             <ol className="scene-steps">
               {FLOORS.map((floor, index) => (
                 <li key={floor.name} data-active={index === step || undefined}>

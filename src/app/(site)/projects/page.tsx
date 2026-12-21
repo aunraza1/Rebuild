@@ -24,14 +24,18 @@ export default function ProjectsPage() {
       <section className="band" aria-labelledby="work-title">
         <div className="split-head">
           <p className="eyebrow">Our work</p>
-          <h2 id="work-title">Spaces we have worked on.</h2>
+          <h2 id="work-title">
+            Spaces we have <span className="accent">worked on.</span>
+          </h2>
         </div>
         <WorkGallery />
       </section>
       <section className="band" aria-label="Projects">
         {projects.length === 0 ? (
           <div className="empty-state">
-            <h2>Project case studies are being prepared.</h2>
+            <h2>
+              Project case studies are <span className="accent">being prepared.</span>
+            </h2>
             <p>
               We only publish real, approved client work. Meanwhile, see how each service works, or
               ask us about relevant examples during a consultation.

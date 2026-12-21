@@ -172,3 +172,53 @@
 #main .inclusion-list span {
   color: var(--muted);
 }
+
+/* Home: the same inset panels as the inner pages, so each section reads on its own. */
+#main:has(> .film-hero) {
+  --inset: clamp(12px, 2.5vw, 36px);
+  --gap: clamp(16px, 2.2vw, 32px);
+  display: flow-root;
+  padding-bottom: var(--gap);
+}
+#main:has(> .film-hero) > section:not(.film-hero) {
+  margin: var(--gap) var(--inset) 0;
+  padding-inline: calc(var(--gutter) - var(--inset));
+  border-radius: calc(var(--photo-shape) + 8px);
+}
+@media (max-width: 700px) {
+  #main:has(> .film-hero) > section:not(.film-hero) {
+    padding-inline: 16px;
+  }
+}
+
+/* One section heading everywhere: the inspection page's "Look closer" title. */
+#main#main section h2:not(:where(.contact-ways-grid h2)) {
+  font-size: clamp(36px, 4.2vw, 64px);
+  font-weight: 500;
+  line-height: 0.98;
+}
+#main#main section h2 :is(.accent, em) {
+  font-weight: 500;
+  color: var(--orange);
+}
+#main :is(.page-hero, .service-hero) h1 .accent {
+  font-weight: 500;
+}
+
+/* Every light section is the same white panel; navy sections are unchanged. */
+#main#main > section:not(.page-hero, .service-hero, .film-hero, .band--navy, .insp-walk) {
+  background: var(--white);
+}
+/* Every second light section takes the warm sand. The construction scene stays white, because its
+   renders have a white-matched backdrop. */
+#main#main
+  > section:nth-of-type(even):not(
+    .page-hero,
+    .service-hero,
+    .film-hero,
+    .band--navy,
+    .insp-walk,
+    .scene--light
+  ) {
+  background: var(--surface-2);
+}

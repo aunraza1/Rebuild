@@ -47,7 +47,22 @@
   grid-area: stage;
   aspect-ratio: 1486 / 1290;
   overflow: hidden;
-  border-radius: var(--photo-shape);
+  /* Cut to the house outline so the render's own backdrop never reads as a box. */
+  clip-path: polygon(
+    2.7% 3.1%,
+    5.2% 3.1%,
+    14.3% 12.4%,
+    85.8% 12.4%,
+    94.9% 3.1%,
+    97.3% 3.1%,
+    97.3% 97%,
+    2.7% 97%
+  );
+  /* Feather the concrete edges so the house dissolves into the panel. */
+  mask-image:
+    linear-gradient(90deg, transparent 2.7%, #000 11% 89%, transparent 97.3%),
+    linear-gradient(transparent 3%, #000 14% 92%, transparent 97%);
+  mask-composite: intersect;
   cursor: crosshair;
   touch-action: pan-y;
   user-select: none;

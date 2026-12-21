@@ -1,9 +1,11 @@
 /* 3D scenes on the service pages. Backgrounds match the renders' own backgrounds. */
-#main section.scene--light {
-  background: #f7f4eb;
+#main section.scene--light,
+#main section.scene--room {
+  background: var(--white);
 }
-#main section.scene--navy {
-  background: #0b152e;
+/* The construction renders have a cream backdrop: lift it to white. */
+.scene--light .scene-layer img {
+  filter: brightness(1.065);
 }
 .scene-track {
   height: 340svh;
@@ -25,9 +27,6 @@
 .scene-steps li {
   border-top: 1px solid var(--line);
 }
-.scene--navy .scene-steps li {
-  border-color: var(--line-navy);
-}
 .scene-steps button {
   display: flex;
   gap: 14px;
@@ -39,7 +38,7 @@
   color: inherit;
   font: 400 clamp(19px, 1.7vw, 25px) / 1.2 var(--font-heading);
   text-align: left;
-  opacity: 0.55;
+  opacity: 0.75;
   cursor: pointer;
 }
 .scene-steps button span {
@@ -68,6 +67,26 @@
     linear-gradient(transparent, #000 8% 92%, transparent);
   mask-composite: intersect;
 }
+/* The building is cut out of the render's navy backdrop along its own outline (4:3 render in a
+   4:3 stage, so the percentages map exactly). */
+.scene--facility .scene-stage {
+  mask-image: none;
+  /* Just inside the outer brick edge, so no navy shows between the brick strips. */
+  clip-path: polygon(
+    18.15% 9.8%,
+    19.2% 9.8%,
+    21% 12.5%,
+    79% 12.5%,
+    80.8% 9.8%,
+    81.85% 9.8%,
+    81.85% 88.1%,
+    18.15% 88.1%
+  );
+}
+/* Unlit floors are lifted so they do not read as a dark block on white. */
+.scene--facility .scene-layer:not(.scene-light) img {
+  filter: brightness(1.5) saturate(0.7);
+}
 .scene-layer {
   position: absolute;
   inset: 0;
@@ -94,97 +113,8 @@
 .scene-light[data-on] {
   opacity: 1;
 }
-.lens {
-  position: relative;
-  container-type: inline-size;
-  width: min(100%, calc(78svh * 4 / 3));
-  margin-inline: auto;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--photo-shape);
-  touch-action: pan-y;
-  cursor: crosshair;
-  --x: 62%;
-  --y: 48%;
-  --r: 19cqw;
-}
-.lens img {
-  object-fit: cover;
-}
-.lens-old {
-  position: absolute;
-  inset: 0;
-  mask-image: radial-gradient(
-    circle at var(--x) var(--y),
-    transparent calc(var(--r) - 24px),
-    #000 var(--r)
-  );
-}
-.lens-ring {
-  position: absolute;
-  top: var(--y);
-  left: var(--x);
-  width: calc(var(--r) * 2 - 24px);
-  aspect-ratio: 1;
-  border: 2px solid var(--orange);
-  border-radius: 50%;
-  translate: -50% -50%;
-  pointer-events: none;
-}
-.lens[data-view='before'] .lens-old {
-  mask-image: none;
-}
-.lens[data-view='after'] .lens-old {
-  opacity: 0;
-}
-.lens:not([data-view='torch']) .lens-ring {
-  display: none;
-}
-.lens-switch {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 16px;
-}
-.lens-switch button {
-  min-height: 44px;
-  padding: 0 22px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: none;
-  color: var(--navy);
-  cursor: pointer;
-}
-.lens-switch button[aria-pressed='true'] {
-  border-color: var(--navy);
-  background: var(--navy);
-  color: var(--white);
-}
-.scene-answers {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 0 32px;
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.scene-answers li {
-  display: grid;
-  gap: 6px;
-  align-content: start;
-  padding-top: 16px;
-  border-top: 2px solid var(--orange);
-}
-.scene-answers strong {
-  color: var(--navy);
-  font: 400 22px var(--font-heading);
-}
-.scene-answers span {
-  color: var(--muted);
-  font-size: 14px;
-}
-.scene-head {
-  margin-bottom: 20px;
+.scene--room .scene-stage {
+  margin: 0;
 }
 @media (max-width: 900px) {
   .scene-pin {
@@ -197,18 +127,32 @@
     width: 100%;
     scale: 1.12;
   }
+  .scene--room .scene-stage {
+    scale: 1;
+  }
   .scene-steps {
     display: grid;
   }
   .scene-steps li:not([data-active]) {
     display: none;
   }
-  .lens {
-    --r: 26cqw;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .scene-light {
     transition: none;
+  }
+}
+/* Desktop: title and render start right under the header, with no empty band above them. */
+@media (min-width: 901px) {
+  #main#main section.scene {
+    padding-block: 32px;
+  }
+  .scene-pin {
+    top: 104px;
+    align-items: start;
+    height: auto;
+  }
+  .scene-stage {
+    width: min(100%, calc(min(100svh - 136px, 640px) * 4 / 3));
   }
 }

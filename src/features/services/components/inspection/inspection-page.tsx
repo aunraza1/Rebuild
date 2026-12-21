@@ -35,7 +35,9 @@ export function InspectionPage({ service }: { service: Service }) {
         <div className="report-layout">
           <div>
             <p className="eyebrow">What you receive</p>
-            <h2 id="report-title">A report you can act on.</h2>
+            <h2 id="report-title">
+              A report <span className="accent">you can act on.</span>
+            </h2>
             <ul className="report-scope">
               {service.inclusions.map((item) => (
                 <li key={item.title}>
@@ -60,7 +62,9 @@ export function InspectionPage({ service }: { service: Service }) {
       <section className="band" aria-labelledby="process-title">
         <div className="split-head">
           <p className="eyebrow">How it works</p>
-          <h2 id="process-title">From first message to report.</h2>
+          <h2 id="process-title">
+            From first <span className="accent">message to report.</span>
+          </h2>
         </div>
         <JourneyRail steps={service.process} />
       </section>

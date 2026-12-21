@@ -1,7 +1,6 @@
-import Image from 'next/image';
-import Link from 'next/link';
 import { servicePhotos } from '@/config/photos';
 import { services } from '@/features/services/services';
+import { OfferCarousel } from './offer-carousel';
 
 type Feature = {
   slug: string;
@@ -31,11 +30,29 @@ const FEATURES: readonly Feature[] = [
   },
 ];
 
-/** A dark gallery of large photo tiles, one per service; motion is added by HomeMotion. */
+/** The cards are tall, so a few need their own photo or crop. */
+const CARD_PHOTOS: Record<string, { src: string; alt: string }> = {
+  construction: {
+    src: '/images/stock/svc-c-brick2.jpg',
+    alt: 'A mason laying concrete blocks with a trowel',
+  },
+};
+const CARD_FOCUS: Record<string, string> = {
+  'property-inspection': '72% 50%',
+  construction: '68% 50%',
+};
+
+/** One tall card per service in a sideways-scrolling row. */
 export function ServiceShowcase() {
+  const offers = FEATURES.map((feature) => ({
+    ...feature,
+    photo: CARD_PHOTOS[feature.slug] ?? servicePhotos[feature.slug],
+    focus: CARD_FOCUS[feature.slug],
+  }));
+
   return (
-    <section className="showcase" id="services" aria-labelledby="services-title">
-      <div className="showcase-head">
+    <section className="band offers" id="services" aria-labelledby="services-title">
+      <OfferCarousel offers={offers}>
         <p className="eyebrow">What we do</p>
         <h2 id="services-title">
           Six services. <span className="accent">One accountable team.</span>
@@ -44,36 +61,7 @@ export function ServiceShowcase() {
           Take one service or combine several into one coordinated plan for your home, building or
           investment.
         </p>
-      </div>
-      <ol className="showcase-list">
-        {FEATURES.map((feature) => {
-          const photo = servicePhotos[feature.slug];
-          return (
-            <li key={feature.slug} className="showcase-row">
-              <Link className="showcase-media" href={feature.href} tabIndex={-1} aria-hidden="true">
-                {photo && (
-                  <Image
-                    src={photo.src}
-                    alt=""
-                    fill
-                    sizes="(max-width: 800px) 100vw, 60vw"
-                    data-parallax=""
-                  />
-                )}
-              </Link>
-              <div className="showcase-copy">
-                <span className="showcase-no">{feature.id}</span>
-                <h3>{feature.title}</h3>
-                <p className="showcase-headline">{feature.headline}</p>
-                <Link className="story-link" href={feature.href}>
-                  {feature.action} <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-              {photo && <p className="sr-only">Image: {photo.alt}</p>}
-            </li>
-          );
-        })}
-      </ol>
+      </OfferCarousel>
     </section>
   );
 }

@@ -117,7 +117,6 @@ export function XrayStage({ heading }: { heading: ReactNode }) {
           alt={cutaway.alt}
           fill
           sizes="(max-width: 1000px) 100vw, 60vw"
-          data-parallax=""
         />
         <div className="xray-behind" aria-hidden="true">
           <Image
@@ -126,7 +125,6 @@ export function XrayStage({ heading }: { heading: ReactNode }) {
             alt=""
             fill
             sizes="(max-width: 1000px) 100vw, 60vw"
-            data-parallax=""
           />
           <div className="xray-grid" />
           <XrayLayer />
