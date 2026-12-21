@@ -123,8 +123,8 @@
 @media (max-width: 900px) {
   /* Short track: one thumb swipe moves to the next step. */
   .scene-track {
-    /* The pinned screen plus roughly one swipe (about a third of a screen) per step. */
-    height: calc(100svh - 80px + 105svh);
+    /* Same pace as the home "How it works" scene: the pinned screen plus 60svh of scroll. */
+    height: calc(100svh - 80px + 60svh);
   }
   .scene-dots {
     order: -1;

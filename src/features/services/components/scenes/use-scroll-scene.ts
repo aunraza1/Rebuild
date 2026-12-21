@@ -8,10 +8,6 @@ const HEADER = 80;
 /** Share of the viewport before the pin where the steps already start advancing. */
 const LEAD = 0.35;
 
-/** On phones the steps start closer to the pin, so a single swipe moves one step. */
-const PHONE_LEAD = 0.12;
-const leadShare = () => (window.matchMedia('(max-width: 900px)').matches ? PHONE_LEAD : LEAD);
-
 /** Scroll progress (0–1) through a tall track whose content stays pinned. */
 export function useScrollScene(onProgress: (progress: number) => number) {
   const track = useRef<HTMLDivElement>(null);
@@ -25,7 +21,7 @@ export function useScrollScene(onProgress: (progress: number) => number) {
       frame = 0;
       const pin = node.firstElementChild as HTMLElement;
       const range = node.offsetHeight - pin.offsetHeight;
-      const lead = window.innerHeight * leadShare();
+      const lead = window.innerHeight * LEAD;
       const passed = HEADER - node.getBoundingClientRect().top + lead;
       setStep(onProgress(Math.min(1, Math.max(0, range > 0 ? passed / (range + lead) : 1))));
     };
@@ -47,7 +43,7 @@ export function useScrollScene(onProgress: (progress: number) => number) {
     if (!node) return;
     const pin = node.firstElementChild as HTMLElement;
     const top = node.getBoundingClientRect().top + window.scrollY - HEADER;
-    const lead = window.innerHeight * leadShare();
+    const lead = window.innerHeight * LEAD;
     window.scrollTo({ top: top - lead + (node.offsetHeight - pin.offsetHeight + lead) * progress });
   }, []);
 
