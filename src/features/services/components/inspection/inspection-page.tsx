@@ -59,7 +59,7 @@ export function InspectionPage({ service }: { service: Service }) {
         </ul>
       </section>
 
-      <section className="band" aria-labelledby="process-title">
+      <section className="band process-band" aria-labelledby="process-title">
         <div className="split-head">
           <p className="eyebrow">How it works</p>
           <h2 id="process-title">

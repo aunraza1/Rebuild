@@ -1,4 +1,4 @@
-import { offices } from '@/config/contact';
+import { offices, parentCompany } from '@/config/contact';
 import { ServiceIcon } from '@/features/services/components/service-icon';
 
 /** The two offices with map links. Contact is by office, never by phone number. */
@@ -10,6 +10,7 @@ export function HomeOffices() {
         <h2 id="home-offices-title">
           Two offices, <span className="accent">both in Karachi.</span>
         </h2>
+        <p>Rebuild Design &amp; Realty is a subsidiary of {parentCompany}.</p>
       </div>
       <ul className="contact-ways-grid">
         {offices.map((office) => (

@@ -76,6 +76,7 @@
   inset: 0;
   background: #0b1430;
   clip-path: circle(var(--r) at var(--x) var(--y));
+  will-change: clip-path;
   pointer-events: none;
 }
 .xray-stage[data-all] .xray-behind {
@@ -391,4 +392,30 @@
 .report-benefits h3 {
   margin: 0 0 8px;
   font-size: 28px;
+}
+
+/* Phones and tablets: one column. Heading, the house, then the findings and the credit. */
+@media (max-width: 900px) {
+  .xray {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'stage'
+      'rail'
+      'credit';
+    grid-template-rows: auto;
+  }
+  .xray-stage {
+    width: 100%;
+  }
+  .report-layout,
+  .report-benefits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .report-benefits {
+    gap: 28px;
+  }
+  .sample-report {
+    position: static;
+  }
 }

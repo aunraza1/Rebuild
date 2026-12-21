@@ -6,6 +6,7 @@ import { photos } from '@/config/photos';
 import { InquiryForm } from '@/components/shared/inquiry-form';
 import { FaqList } from '@/components/shared/faq-list';
 import { serviceArea } from '@/config/contact';
+import { DealScene } from '@/features/real-estate/deal-scene';
 
 export const metadata: Metadata = {
   title: 'Real Estate',
@@ -32,9 +33,9 @@ const FAQS = [
     answer: 'Yes. Our property inspection service can be arranged before you make a decision.',
   },
   {
-    question: 'Where can I see available properties?',
+    question: 'How do I find a suitable property?',
     answer:
-      'Published listings appear on the property listings page. You can also share your requirements and we will contact you with suitable options.',
+      'Share your requirements: property type, purpose, budget and preferred precinct. We will contact you with suitable options.',
   },
 ];
 
@@ -52,10 +53,12 @@ export default function RealEstatePage() {
         }
         lead="Property buying and selling and investment consultancy — with inspection, valuation and management available from the same team."
       >
-        <Link className="button button--primary" href="/properties">
-          View property listings →
+        <Link className="button button--primary" href="#requirements">
+          Share your requirements →
         </Link>
       </PageHero>
+      <DealScene />
+
       <section className="band" aria-labelledby="paths-title">
         <div className="split-head">
           <p className="eyebrow">How we help</p>
@@ -94,15 +97,15 @@ export default function RealEstatePage() {
           <div>
             <p className="eyebrow">Property owners</p>
             <h2 id="list-cta-title">
-              Selling or renting out? <span className="accent">List it with us.</span>
+              Selling or renting out? <span className="accent">Leave it with us.</span>
             </h2>
             <p>
-              Share your plot, villa or apartment. We review every submission, and only its type and
-              size are shown publicly.
+              Share your plot, villa or apartment. We keep the details with our team and connect you
+              directly with suitable buyers and tenants.
             </p>
           </div>
           <Link className="button button--primary" href="/list-your-property">
-            List your property <span aria-hidden="true">→</span>
+            Share your property <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>

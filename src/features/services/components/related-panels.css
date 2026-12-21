@@ -1,0 +1,150 @@
+.rel-panels {
+  display: flex;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rel-panels li {
+  flex: 1;
+  min-width: 0;
+  transition: flex-grow 0.7s var(--ease);
+}
+.rel-panels a {
+  position: relative;
+  display: block;
+  height: clamp(420px, 62svh, 600px);
+  overflow: hidden;
+  background: var(--navy);
+  color: var(--white);
+}
+.rel-photo {
+  object-fit: cover;
+  filter: saturate(0.85);
+  transition:
+    scale 1s var(--ease),
+    filter 0.6s var(--ease);
+}
+.rel-panels a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0b143033 20%, #0b1430e6);
+  transition: opacity 0.5s var(--ease);
+}
+.rel-no {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  z-index: 2;
+  color: var(--orange);
+  font: 600 13px var(--font-body);
+  letter-spacing: 0.16em;
+}
+/* Folded: the name stands upright along the strip. */
+.rel-folded {
+  position: absolute;
+  bottom: 26px;
+  left: 24px;
+  z-index: 2;
+  font: 400 clamp(22px, 2vw, 30px) var(--font-heading);
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  transition: opacity 0.35s var(--ease);
+}
+/* Open: title, summary and link rise in. */
+.rel-open {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  display: grid;
+  gap: 10px;
+  padding: clamp(22px, 2.4vw, 40px);
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 0.45s var(--ease),
+    translate 0.6s var(--ease);
+}
+.rel-open strong {
+  font: 400 clamp(28px, 3vw, 46px) / 1.05 var(--font-heading);
+}
+.rel-open > span {
+  max-width: 44ch;
+  color: #ffffffd9;
+  line-height: 1.55;
+}
+.rel-open em {
+  justify-self: start;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--orange);
+  font: 600 13px var(--font-body);
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* The first panel is open until the pointer picks another. */
+@media (hover: hover) and (min-width: 901px) {
+  .rel-panels:not(:has(a:hover, a:focus-visible)) li:first-child,
+  .rel-panels li:has(a:hover, a:focus-visible) {
+    flex-grow: 3.4;
+  }
+  .rel-panels:not(:has(a:hover, a:focus-visible)) li:first-child .rel-open,
+  .rel-panels li:has(a:hover, a:focus-visible) .rel-open {
+    opacity: 1;
+    translate: 0;
+    transition-delay: 0.2s;
+  }
+  .rel-panels:not(:has(a:hover, a:focus-visible)) li:first-child .rel-folded,
+  .rel-panels li:has(a:hover, a:focus-visible) .rel-folded {
+    opacity: 0;
+  }
+  .rel-panels:not(:has(a:hover, a:focus-visible)) li:first-child .rel-photo,
+  .rel-panels li:has(a:hover, a:focus-visible) .rel-photo {
+    filter: none;
+    scale: 1.04;
+  }
+}
+/* Touch and small screens: a plain stack, every panel open. */
+@media (hover: none), (max-width: 900px) {
+  .rel-panels {
+    flex-direction: column;
+  }
+  .rel-panels a {
+    height: clamp(260px, 52vw, 340px);
+  }
+  .rel-folded {
+    display: none;
+  }
+  .rel-open {
+    opacity: 1;
+    translate: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rel-panels li,
+  .rel-photo,
+  .rel-open {
+    transition: none;
+  }
+}
+
+/* The panels run edge to edge; only the heading keeps the page gutter. */
+#main#main > section.related-band {
+  margin-inline: 0;
+  padding-inline: 0;
+  border-radius: 0;
+}
+.related-band .related-head {
+  padding-inline: var(--gutter);
+}
+.related-band > .rel-panels {
+  max-width: none;
+}
+/* Heading starts at the page gutter, not inside the centred content box. */
+.related-band > .related-head {
+  max-width: none;
+  margin-inline: 0;
+}

@@ -1,0 +1,24 @@
+/* Real estate buying story: photographs and renders in a soft-cornered 3:2 frame. */
+#main#main section.scene--deal {
+  background: var(--white);
+}
+.scene--deal .scene-stage {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--photo-shape);
+  mask-image: none;
+  background: #f4efe6;
+}
+.deal-cta {
+  margin-top: 28px;
+}
+@media (min-width: 901px) {
+  .scene--deal .scene-stage {
+    width: min(100%, calc(min(100svh - 136px, 640px) * 3 / 2));
+  }
+}
+@media (max-width: 900px) {
+  .scene--deal .scene-stage {
+    scale: 1;
+  }
+}

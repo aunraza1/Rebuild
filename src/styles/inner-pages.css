@@ -222,3 +222,25 @@
   ) {
   background: var(--surface-2);
 }
+
+/* FAQ: always the last block. It runs edge to edge on every page, with the usual gap above and
+   below so it reads as its own section. Only the text keeps the page gutter. */
+#main#main > section.faq-band {
+  margin-inline: 0;
+  padding-inline: var(--gutter);
+  border-radius: 0;
+}
+@media (max-width: 700px) {
+  #main#main > section.faq-band {
+    padding-inline: 16px;
+  }
+}
+/* One FAQ colour on every page: the sand it has on the home page. */
+#main#main > section.faq-band {
+  background: var(--surface-2);
+}
+
+/* "How it works" process bands: always white, whatever the section parity */
+#main#main > section.process-band:nth-of-type(n) {
+  background: var(--white);
+}

@@ -1,6 +1,6 @@
 import { AccentTitle } from '@/components/shared/accent-title';
 import { FaqList } from '@/components/shared/faq-list';
-import { ServiceRows } from '@/components/shared/service-rows';
+import { RelatedPanels } from './related-panels';
 import { InquiryForm } from '@/components/shared/inquiry-form';
 import { photos, servicePhotos } from '@/config/photos';
 import { services, type Service } from '@/features/services/services';
@@ -24,15 +24,15 @@ export function ServiceClosing({ service }: { service: Service }) {
         </div>
       </section>
 
-      <section className="band" aria-labelledby="related-title">
-        <div className="split-head">
+      <section className="band related-band" aria-labelledby="related-title">
+        <div className="split-head related-head">
           <p className="eyebrow">Also from Rebuild</p>
           <h2 id="related-title">
             Related <span className="accent">services.</span>
           </h2>
         </div>
-        <ServiceRows
-          rows={related.map((item) => ({
+        <RelatedPanels
+          panels={related.map((item) => ({
             href: `/services/${item.slug}`,
             name: item.navLabel,
             summary: item.summary,

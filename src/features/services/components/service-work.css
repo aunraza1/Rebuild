@@ -1,0 +1,104 @@
+.swork-head {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-bottom: 36px;
+}
+.swork-all {
+  margin-top: 4px;
+  border-bottom: 1px solid currentColor;
+  color: var(--navy);
+  font: 500 14px var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.swork-all:hover {
+  color: var(--orange);
+}
+.swork-grid {
+  display: flex;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.swork-grid li {
+  flex: 1;
+  min-width: 0;
+  transition: flex-grow 0.7s var(--ease);
+}
+.swork-grid:has(a:hover) li,
+.swork-grid:has(a:focus-visible) li {
+  flex-grow: 0.8;
+}
+.swork-grid li:has(a:hover),
+.swork-grid li:has(a:focus-visible) {
+  flex-grow: 1.7;
+}
+.swork-tile {
+  position: relative;
+  display: block;
+  height: clamp(340px, 52svh, 520px);
+  overflow: hidden;
+  background: var(--navy);
+  color: var(--white);
+}
+.swork-photo {
+  object-fit: cover;
+  transition: scale 1s var(--ease);
+}
+.swork-tile:hover .swork-photo {
+  scale: 1.06;
+}
+.swork-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgb(15 27 51 / 0.82));
+}
+.swork-label {
+  position: absolute;
+  inset: auto 20px 20px;
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+}
+.swork-label strong {
+  font: 600 clamp(18px, 1.6vw, 24px) var(--font-display);
+}
+.swork-label span {
+  font: 500 13px var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+@media (max-width: 900px), (hover: none) {
+  .swork-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .swork-grid li,
+  .swork-grid:has(a:hover) li,
+  .swork-grid li:has(a:hover) {
+    flex: none;
+  }
+  .swork-tile {
+    height: clamp(200px, 38svh, 300px);
+  }
+}
+
+/* Edge to edge on every service page; only the heading keeps the page gutter. */
+#main#main > section.swork-band {
+  margin-inline: 0;
+  padding-inline: 0;
+  border-radius: 0;
+}
+.swork-band > .swork-head {
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: var(--gutter);
+}
+.swork-band > .swork-grid {
+  max-width: none;
+}

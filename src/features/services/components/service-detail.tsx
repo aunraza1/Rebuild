@@ -1,33 +1,23 @@
-import { StoryScenes } from '@/components/shared/story-scenes';
-import { AccentTitle } from '@/components/shared/accent-title';
 import Image from 'next/image';
 import { photos, servicePhotos } from '@/config/photos';
-import { type Service, type Signature } from '@/features/services/services';
+import { type Service } from '@/features/services/services';
 import { JourneyRail } from '@/components/shared/journey-rail';
 import { StatementList } from '@/components/shared/statement-list';
 import { InspectionPage } from './inspection/inspection-page';
 import { BuildScene } from './scenes/build-scene';
 import { FacilityScene } from './scenes/facility-scene';
+import { ManagementScene } from './scenes/management-scene';
 import { RenovationScene } from './scenes/renovation-scene';
-import { ProblemSolver } from './problem-solver';
 import { solverItems } from './solver-items';
 import { ServiceClosing } from './service-closing';
+import { ServiceWork } from './service-work';
 import { ServiceHero } from './service-hero';
 import { ServiceWalkthrough } from './signatures/service-walkthrough';
 import { walkthroughs } from '@/features/services/walkthroughs';
 
-const SIGNATURES: Record<Signature, string> = {
-  renovation: 'Designed first, then built.',
-  inspection: 'Thorough, on site, documented.',
-  construction: 'Planned, supervised, delivered.',
-  management: 'Looked after while you are away.',
-  facility: 'Every system in the building.',
-};
-
 export function ServiceDetail({ service }: { service: Service }) {
   if (service.signature === 'inspection') return <InspectionPage service={service} />;
 
-  const signature = SIGNATURES[service.signature];
   const walkthrough = walkthroughs[service.slug];
   const breakPhoto =
     servicePhotos[service.slug] === photos.modernVillaPool
@@ -40,21 +30,7 @@ export function ServiceDetail({ service }: { service: Service }) {
       {service.signature === 'construction' && <BuildScene />}
       {service.signature === 'renovation' && <RenovationScene items={solverItems(service)} />}
       {service.signature === 'facility' && <FacilityScene />}
-      {service.signature === 'management' && (
-        <section className="band" aria-labelledby="problems-title">
-          <ProblemSolver
-            heading={
-              <header className="split-head">
-                <p className="eyebrow">The challenge, and our approach</p>
-                <h2 id="problems-title">
-                  <AccentTitle text={signature} />
-                </h2>
-              </header>
-            }
-            items={solverItems(service)}
-          />
-        </section>
-      )}
+      {service.signature === 'management' && <ManagementScene />}
 
       {walkthrough ? (
         <ServiceWalkthrough walkthrough={walkthrough} />
@@ -104,6 +80,8 @@ export function ServiceDetail({ service }: { service: Service }) {
         </section>
       )}
 
+      {service.slug === 'renovation' && <ServiceWork />}
+
       <section className="band" aria-labelledby="benefits-title">
         <div className="split-head">
           <p className="eyebrow">Why Rebuild</p>
@@ -116,28 +94,15 @@ export function ServiceDetail({ service }: { service: Service }) {
         />
       </section>
 
-      {/* The scenes are set in a home, so facility management keeps the plain rail. */}
-      {service.signature === 'facility' ? (
-        <section className="band band--tint" aria-labelledby="process-title">
-          <div className="split-head">
-            <p className="eyebrow">How it works</p>
-            <h2 id="process-title">
-              From first <span className="accent">message to done.</span>
-            </h2>
-          </div>
-          <JourneyRail steps={service.process} />
-        </section>
-      ) : (
-        <StoryScenes
-          titleId="process-title"
-          title={
-            <>
-              From first <span className="accent">message to done.</span>
-            </>
-          }
-          steps={service.process}
-        />
-      )}
+      <section className="band process-band" aria-labelledby="process-title">
+        <div className="split-head">
+          <p className="eyebrow">How it works</p>
+          <h2 id="process-title">
+            From first <span className="accent">message to done.</span>
+          </h2>
+        </div>
+        <JourneyRail steps={service.process} />
+      </section>
 
       <ServiceClosing service={service} />
     </main>

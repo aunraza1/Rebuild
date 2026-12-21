@@ -179,9 +179,6 @@ export function SiteNav({ services }: { services: readonly NavService[] }) {
               <div className="mega-intro">
                 <span className="eyebrow">Services</span>
                 <p>One partner across the whole property journey.</p>
-                <Link href="/services" className="text-link">
-                  View all services →
-                </Link>
               </div>
               <ul>
                 {services.map((service) => (
@@ -257,9 +254,6 @@ export function SiteNav({ services }: { services: readonly NavService[] }) {
               Services <span aria-hidden="true">{drawerServicesOpen ? '−' : '+'}</span>
             </button>
             <ul id="drawer-services" hidden={!drawerServicesOpen}>
-              <li>
-                <Link href="/services">All services</Link>
-              </li>
               {services.map((service) => (
                 <li key={service.href}>
                   <Link href={service.href}>{service.label}</Link>

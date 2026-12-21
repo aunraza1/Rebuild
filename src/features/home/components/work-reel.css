@@ -113,15 +113,6 @@
   height: var(--reel-h);
   overflow: hidden;
   background: var(--surface);
-  /* Feathered edges: each photograph melts into the page instead of ending in a hard line. */
-  -webkit-mask-image:
-    linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
-    linear-gradient(180deg, transparent, #000 7%, #000 93%, transparent);
-  mask-image:
-    linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
-    linear-gradient(180deg, transparent, #000 7%, #000 93%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
 }
 .reel-frame img {
   object-fit: cover;

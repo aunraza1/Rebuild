@@ -14,8 +14,14 @@ type Tile = { key: string; src: string; label: string; onSelect: () => void };
  * Habitt-style slider. Without filters each tile is a kind of space that opens its viewer. With
  * filters, "All" shows one tile per space and choosing a space turns the slider into its photos.
  */
-export function WorkReel({ withFilters = false }: { withFilters?: boolean }) {
-  const [filter, setFilter] = useState(ALL);
+export function WorkReel({
+  withFilters = false,
+  initialFilter = ALL,
+}: {
+  withFilters?: boolean;
+  initialFilter?: string;
+}) {
+  const [filter, setFilter] = useState(initialFilter);
   const [viewing, setViewing] = useState<{ folder: number; photo: number } | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const track = useRef<HTMLUListElement>(null);

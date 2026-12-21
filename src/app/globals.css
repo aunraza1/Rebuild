@@ -1034,7 +1034,7 @@ body:has(
   .service-hero
   .button--primary {
   background: var(--orange);
-  color: var(--navy-deep);
+  color: var(--white);
 }
 .service-page:is([data-signature='management'], [data-signature='construction'])
   .service-hero-index {
@@ -2801,8 +2801,8 @@ body:has(.film-hero) .nav:not([data-scrolled]) .nav-cta {
 
 /* backdrop-filter makes the header a containing block for fixed children: drop it while the
    drawer is open so the drawer covers the whole viewport. */
-body .nav:has(.drawer) {
-  backdrop-filter: none;
+html body .nav.nav:has(.drawer) {
+  backdrop-filter: none !important;
 }
 
 /* =====================================================================
@@ -5818,4 +5818,75 @@ body:has(.service-hero) .nav:not([data-scrolled]) .nav-cta {
 
 :is(.page-hero, .service-hero)[data-variant='cinema'] h1 {
   max-width: 17ch;
+}
+
+/* About: the story is text-led, with the services as a text index beside it. */
+.about-story-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+}
+.about-story-copy {
+  align-items: flex-start;
+}
+.about-story-note {
+  max-width: 56ch;
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.65;
+}
+.about-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(24px, 4vw, 56px);
+  margin: 0 0 32px;
+}
+.about-facts div {
+  display: grid;
+  gap: 2px;
+}
+.about-facts dt {
+  color: var(--orange);
+  font: 500 clamp(44px, 4.4vw, 64px) / 1 var(--font-display);
+}
+.about-facts dd {
+  margin: 0;
+  color: var(--navy);
+  font: 500 13px var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.about-story-index .eyebrow {
+  margin-bottom: 18px;
+}
+
+.contact-panel {
+  justify-content: space-between;
+}
+.contact-panel-note {
+  margin: 32px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-navy, #ffffff26);
+  color: var(--on-navy-muted, #ffffffb3);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* Parent company: "a subsidiary of NK Enterprises". */
+.footer-parent {
+  margin-top: 14px !important;
+  color: var(--on-navy);
+}
+.footer-parent strong {
+  color: var(--white);
+  font-weight: 600;
+}
+.about-parent {
+  margin: 0 0 28px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--orange);
+  background: color-mix(in srgb, var(--navy) 6%, transparent);
+  color: var(--navy);
+  font-size: 16px;
+  line-height: 1.5;
 }

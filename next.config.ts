@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
   // Preserve links to the previous service routes.
   async redirects() {
     return [
+      // The services overview page was removed; each service keeps its own page.
+      { source: '/services', destination: '/', permanent: false },
       {
         source: '/services/complete-shifting',
         destination: '/services/property-management',

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { offices, serviceArea } from '@/config/contact';
+import { offices, parentCompany, serviceArea } from '@/config/contact';
 import { primaryNavigation } from '@/config/navigation';
 import { photos } from '@/config/photos';
 import { services } from '@/features/services/services';
@@ -20,6 +20,9 @@ export function SiteFooter() {
             Inspection, renovation, construction, property and facility management and real estate
             in {serviceArea}.
           </p>
+          <p className="footer-parent">
+            A subsidiary of <strong>{parentCompany}</strong>
+          </p>
         </div>
         <nav aria-label="Footer services" className="footer-col">
           <span className="eyebrow">Services</span>
@@ -36,7 +39,6 @@ export function SiteFooter() {
               {item.label}
             </Link>
           ))}
-          <Link href="/properties">Property listings</Link>
         </nav>
         <div className="footer-col">
           <span className="eyebrow">Contact</span>
@@ -49,8 +51,8 @@ export function SiteFooter() {
         </div>
       </div>
       <small className="footer-note">
-        © Rebuild Design &amp; Realty. Photography and 3D visuals on this site are illustrative and
-        are not property listings or completed client projects.
+        © Rebuild Design &amp; Realty, a subsidiary of {parentCompany}. Photography and 3D visuals
+        on this site are illustrative and are not property listings or completed client projects.
       </small>
     </footer>
   );

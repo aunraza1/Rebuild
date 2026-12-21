@@ -1,5 +1,7 @@
 export const whatsapp = 'https://wa.me/923232970705';
 export const serviceArea = 'Bahria Town Karachi';
+/** Rebuild Design & Realty is a subsidiary of this company (owner decision, 2026-12-21). */
+export const parentCompany = 'NK Enterprises';
 
 export type Office = { name: string; address: string; mapUrl: string };
 

@@ -5,9 +5,11 @@ import { WorkReel } from './work-reel';
 export function HomeWork({
   showAllLink = true,
   withFilters = false,
+  initialFilter,
 }: {
   showAllLink?: boolean;
   withFilters?: boolean;
+  initialFilter?: string;
 }) {
   return (
     <section className="band reel-band" aria-labelledby="home-work-title">
@@ -28,7 +30,7 @@ export function HomeWork({
             </Link>
           )}
         </header>
-        <WorkReel withFilters={withFilters} />
+        <WorkReel withFilters={withFilters} initialFilter={initialFilter} />
       </div>
     </section>
   );

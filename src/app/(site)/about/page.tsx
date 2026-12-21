@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { PageHero } from '@/components/shared/page-hero';
 import { photos, servicePhotos } from '@/config/photos';
-import { serviceArea } from '@/config/contact';
+import { parentCompany, serviceArea } from '@/config/contact';
 import { JourneyRail } from '@/components/shared/journey-rail';
-import { ServiceRows } from '@/components/shared/service-rows';
+import { ServiceIndex } from '@/components/shared/service-index';
+import { HomeOffices } from '@/features/home/components/home-offices';
 import { StatementList } from '@/components/shared/statement-list';
 import { services } from '@/features/services/services';
 import { CtaPanel } from '@/components/shared/cta-panel';
@@ -71,18 +71,10 @@ export default function AboutPage() {
             <span className="accent">Built around your life.</span>
           </>
         }
-        lead={`Rebuild Design & Realty brings inspection, renovation, construction, property management, facility management and real estate together for homeowners, tenants and overseas owners in ${serviceArea}.`}
+        lead={`Rebuild Design & Realty brings inspection, renovation, construction, property management, facility management and real estate together for homeowners, tenants and overseas owners in ${serviceArea}. A subsidiary of ${parentCompany}.`}
       />
       <section className="band about-story" aria-labelledby="story-title">
         <div className="about-story-layout">
-          <figure className="about-story-media">
-            <Image
-              src={photos.pmHouseVisit.src}
-              alt={photos.pmHouseVisit.alt}
-              fill
-              sizes="(max-width: 900px) 100vw, 50vw"
-            />
-          </figure>
           <div className="about-story-copy">
             <p className="eyebrow">Our role</p>
             <h2 id="story-title">
@@ -95,24 +87,40 @@ export default function AboutPage() {
                 will be done, when, and at what cost.
               </p>
             </div>
-            <Link className="button button--primary" href="/services">
-              Explore our services <span aria-hidden="true">→</span>
+            <p className="about-story-note">
+              Every service is run by the same team, so an inspection finding can become a
+              renovation scope, and a finished build can move straight into management, without you
+              starting again with someone new.
+            </p>
+            <p className="about-parent">
+              Rebuild Design &amp; Realty is a subsidiary of <strong>{parentCompany}</strong>.
+            </p>
+            <dl className="about-facts">
+              <div>
+                <dt>6</dt>
+                <dd>Services under one roof</dd>
+              </div>
+              <div>
+                <dt>2</dt>
+                <dd>Offices in Karachi</dd>
+              </div>
+              <div>
+                <dt>1</dt>
+                <dd>Point of contact</dd>
+              </div>
+            </dl>
+            <Link className="button button--primary" href="/book-consultation">
+              Book a consultation <span aria-hidden="true">→</span>
             </Link>
+          </div>
+          <div className="about-story-index">
+            <p className="eyebrow">What we do</p>
+            <ServiceIndex rows={SERVICE_ROWS} />
           </div>
         </div>
       </section>
 
-      <section className="band band--tint" aria-labelledby="what-title">
-        <div className="split-head">
-          <p className="eyebrow">What we do</p>
-          <h2 id="what-title">
-            Six services, <span className="accent">one team.</span>
-          </h2>
-        </div>
-        <ServiceRows rows={SERVICE_ROWS} />
-      </section>
-
-      <section className="band" aria-labelledby="principles-title">
+      <section className="band process-band" aria-labelledby="principles-title">
         <div className="split-head">
           <p className="eyebrow">How we work</p>
           <h2 id="principles-title">
@@ -151,6 +159,8 @@ export default function AboutPage() {
         </div>
         <TeamGrid />
       </section>
+
+      <HomeOffices />
 
       <CtaPanel id="about-cta" />
     </main>

@@ -156,3 +156,8 @@
     width: min(100%, calc(min(100svh - 136px, 640px) * 4 / 3));
   }
 }
+
+/* Property management: keep the heading to two lines so the steps stay in view. */
+#main#main section.scene--care h2 {
+  font-size: clamp(32px, 3.4vw, 50px);
+}

@@ -172,15 +172,15 @@ export default function PropertiesPage({ searchParams }: PageProps<'/properties'
           <div>
             <p className="eyebrow">Property owners</p>
             <h2 id="list-cta-title">
-              Selling or renting out? <span className="accent">List it with us.</span>
+              Selling or renting out? <span className="accent">Leave it with us.</span>
             </h2>
             <p>
-              Share your plot, villa or apartment. We review every submission, and only its type and
-              size are shown publicly.
+              Share your plot, villa or apartment. We keep the details with our team and connect you
+              directly with suitable buyers and tenants.
             </p>
           </div>
           <Link className="button button--primary" href="/list-your-property">
-            List your property <span aria-hidden="true">→</span>
+            Share your property <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
