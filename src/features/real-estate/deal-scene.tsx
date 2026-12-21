@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useRef } from 'react';
+import { SceneDots } from '@/features/services/components/scenes/scene-dots';
 import { useScrollScene } from '@/features/services/components/scenes/use-scroll-scene';
 import '@/features/services/components/scenes/scenes.css';
 import './deal-scene.css';
@@ -101,6 +102,11 @@ export function DealScene() {
               </div>
             ))}
           </div>
+          <SceneDots
+            count={STAGES.length}
+            step={step}
+            onJump={(index) => jumpTo(index / (STAGES.length - 1))}
+          />
         </div>
       </div>
     </section>

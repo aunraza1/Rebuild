@@ -116,7 +116,34 @@
 .scene--room .scene-stage {
   margin: 0;
 }
+/* Step dots: only on phones, where the inactive steps are hidden. */
+.scene-dots {
+  display: none;
+}
 @media (max-width: 900px) {
+  /* Short track: one thumb swipe moves to the next step. */
+  .scene-track {
+    /* The pinned screen plus roughly one swipe (about a third of a screen) per step. */
+    height: calc(100svh - 80px + 105svh);
+  }
+  .scene-dots {
+    order: -1;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  .scene-dots button {
+    width: 28px;
+    height: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--line);
+    transition: background 0.3s var(--ease);
+  }
+  .scene-dots button[data-active] {
+    background: var(--orange);
+  }
   .scene-pin {
     grid-template-columns: minmax(0, 1fr);
     align-content: center;

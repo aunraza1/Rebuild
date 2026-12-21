@@ -8,22 +8,24 @@ import type { FilmSequence } from './film-sequence';
  *
  * Loading is progressive so the film responds to scroll almost immediately: a light preview set
  * arrives first, then full frames stream in nearest the playhead first, and each preview frame
- * on screen is swapped for its sharp version on arrival. Phones get 800x1440 centre crops,
+ * on screen is swapped for its sharp version on arrival. Phones get 900x1620 centre crops,
  * landscape screens 1920x1080.
  */
 
 const FRAME_COUNT = 192;
 const PREVIEW_STEP = 2;
-const numbered = (folder: string) => (index: number) =>
-  `/film/v2/${folder}/${String(index).padStart(3, '0')}.webp`;
+const numbered =
+  (folder: string, version = 'v2') =>
+  (index: number) =>
+    `/film/${version}/${folder}/${String(index).padStart(3, '0')}.webp`;
 
 /** A light preview set, then the sharp frames. */
 export type FrameSet = {
   preview: (slot: number) => string;
   full: (index: number) => string;
 };
-/** Phones: 320×576 preview, then 800×1440 sharp frames. */
-export const PORTRAIT_FRAMES: FrameSet = { preview: numbered('p'), full: numbered('m') };
+/** Phones: 320×576 preview, then 900×1620 sharp frames cut from the 1080p frames (v3). */
+export const PORTRAIT_FRAMES: FrameSet = { preview: numbered('p'), full: numbered('m', 'v3') };
 /** Landscape: 640×360 preview, then 1920×1080 sharp frames. */
 export const LANDSCAPE_FRAMES: FrameSet = {
   preview: numbered('pl'),

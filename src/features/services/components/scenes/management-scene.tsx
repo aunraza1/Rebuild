@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useCallback, useRef } from 'react';
+import { SceneDots } from './scene-dots';
 import { useScrollScene } from './use-scroll-scene';
 import './scenes.css';
 
@@ -88,6 +89,11 @@ export function ManagementScene() {
               </div>
             ))}
           </div>
+          <SceneDots
+            count={STAGES.length}
+            step={step}
+            onJump={(index) => jumpTo(index / (STAGES.length - 1))}
+          />
         </div>
       </div>
     </section>

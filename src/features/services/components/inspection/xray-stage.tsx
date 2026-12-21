@@ -8,10 +8,11 @@ import { XrayLayer } from './xray-layer';
 /** How close (in % of the stage width) the lens centre must be for a defect to count as found. */
 const FOUND_DISTANCE = 9;
 const TOUR_STEP_MS = 2600;
-/** Glide for the auto tour and pin jumps; the lens snaps straight to a live pointer. */
+/** Glide on a laptop; a finger or pen takes the lens straight to where it points. */
 const EASING = 0.12;
-const POINTER_EASING = 1;
 const KEY_STEP = 4;
+/** Share of the house that must be on screen before the lens appears. */
+const NEAR_FROM = 0.4;
 
 const clamp = (value: number) => Math.min(100, Math.max(0, value));
 
@@ -34,9 +35,8 @@ export function XrayStage({ heading }: { heading: ReactNode }) {
     setFound((previous) => (previous.has(id) ? previous : new Set(previous).add(id)));
   }
 
-  function aim(x: number, y: number, easing = EASING) {
+  function aim(x: number, y: number) {
     touched.current = true;
-    ease.current = easing;
     target.current = { x: clamp(x), y: clamp(y) };
     const hit = hiddenFindings.find(
       // The stage is about 1.15:1, so vertical distance is scaled to match horizontal percentages.
@@ -47,10 +47,10 @@ export function XrayStage({ heading }: { heading: ReactNode }) {
 
   function onPointer(event: PointerEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
+    ease.current = event.pointerType === 'mouse' ? EASING : 1;
     aim(
       ((event.clientX - rect.left) / rect.width) * 100,
       ((event.clientY - rect.top) / rect.height) * 100,
-      POINTER_EASING,
     );
   }
 
@@ -69,26 +69,25 @@ export function XrayStage({ heading }: { heading: ReactNode }) {
       if (!touched.current && !reduced.matches && now - lastStep > TOUR_STEP_MS) {
         stop = (stop + 1) % hiddenFindings.length;
         target.current = { x: hiddenFindings[stop].x, y: hiddenFindings[stop].y };
-        ease.current = EASING;
         lastStep = now;
       }
       const step = reduced.matches ? 1 : ease.current;
-      const dx = target.current.x - position.x;
-      const dy = target.current.y - position.y;
-      // Settled: skip the style write so an idle lens costs no repaint.
-      if (Math.abs(dx) > 0.02 || Math.abs(dy) > 0.02) {
-        position.x += dx * step;
-        position.y += dy * step;
-        stage.style.setProperty('--x', `${position.x.toFixed(2)}%`);
-        stage.style.setProperty('--y', `${position.y.toFixed(2)}%`);
-      }
+      position.x += (target.current.x - position.x) * step;
+      position.y += (target.current.y - position.y) * step;
+      stage.style.setProperty('--x', `${position.x.toFixed(2)}%`);
+      stage.style.setProperty('--y', `${position.y.toFixed(2)}%`);
       frame = visible ? requestAnimationFrame(tick) : 0;
     };
 
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible && !frame) frame = requestAnimationFrame(tick);
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        // The lens only shows while the house is in view: hidden on arrival until the visitor reaches it.
+        stage.toggleAttribute('data-near', entry.intersectionRatio >= NEAR_FROM);
+        if (visible && !frame) frame = requestAnimationFrame(tick);
+      },
+      { threshold: [0, 0.2, 0.4, 0.6] },
+    );
     observer.observe(stage);
     frame = requestAnimationFrame(tick);
     return () => {

@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useCallback, useRef } from 'react';
 import { type SolverItem } from '../problem-solver';
+import { SceneDots } from './scene-dots';
 import { useScrollScene } from './use-scroll-scene';
 import './scenes.css';
 
@@ -94,6 +95,11 @@ export function RenovationScene({ items }: { items: SolverItem[] }) {
               </div>
             ))}
           </figure>
+          <SceneDots
+            count={count}
+            step={step}
+            onJump={(index) => jumpTo(LEAD + (SPAN * (index + 1)) / count)}
+          />
         </div>
       </div>
     </section>

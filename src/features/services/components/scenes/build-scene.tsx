@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useCallback, useRef } from 'react';
+import { SceneDots } from './scene-dots';
 import { useScrollScene } from './use-scroll-scene';
 import './scenes.css';
 
@@ -96,6 +97,7 @@ export function BuildScene() {
             ))}
             <span className="scene-scan" ref={line} aria-hidden="true" />
           </div>
+          <SceneDots count={STAGES.length} step={step} onJump={(index) => jumpTo(index / 3)} />
         </div>
       </div>
     </section>
