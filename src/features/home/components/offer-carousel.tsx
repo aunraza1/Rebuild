@@ -20,15 +20,24 @@ type Offer = {
 export function OfferCarousel({ offers, children }: { offers: Offer[]; children: ReactNode }) {
   const list = useRef<HTMLOListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
+  const [position, setPosition] = useState({ index: 0, progress: 0 });
 
   useEffect(() => {
     const node = list.current;
     if (!node) return;
-    const update = () =>
+    const update = () => {
+      const range = node.scrollWidth - node.clientWidth;
+      const card = node.firstElementChild as HTMLElement | null;
+      const pitch = card ? card.offsetWidth + 16 : 1;
       setEdges({
         start: node.scrollLeft < 4,
         end: node.scrollLeft + node.clientWidth > node.scrollWidth - 4,
       });
+      setPosition({
+        index: Math.round(node.scrollLeft / pitch),
+        progress: range > 0 ? node.scrollLeft / range : 0,
+      });
+    };
     update();
     node.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
@@ -41,22 +50,33 @@ export function OfferCarousel({ offers, children }: { offers: Offer[]; children:
   const move = (direction: 1 | -1) => {
     const node = list.current;
     const card = node?.firstElementChild as HTMLElement | null;
-    if (node && card) node.scrollBy({ left: direction * (card.offsetWidth + 3) });
+    if (node && card) node.scrollBy({ left: direction * (card.offsetWidth + 16) });
   };
 
+  const total = String(offers.length).padStart(2, '0');
+
   return (
-    <div>
-      <div className="offers-head">
-        <div>{children}</div>
-        <div className="offers-arrows">
-          <button type="button" onClick={() => move(-1)} disabled={edges.start}>
-            <span aria-hidden="true">←</span>
-            <span className="sr-only">Previous services</span>
-          </button>
-          <button type="button" onClick={() => move(1)} disabled={edges.end}>
-            <span aria-hidden="true">→</span>
-            <span className="sr-only">Next services</span>
-          </button>
+    <div className="offers-layout">
+      <div className="offers-side">
+        <div className="offers-copy-block">{children}</div>
+        <div className="offers-controls">
+          <p className="offers-count" aria-live="polite">
+            <strong>{String(Math.min(position.index + 1, offers.length)).padStart(2, '0')}</strong>
+            <span> / {total}</span>
+          </p>
+          <div className="offers-arrows">
+            <button type="button" onClick={() => move(-1)} disabled={edges.start}>
+              <span aria-hidden="true">←</span>
+              <span className="sr-only">Previous services</span>
+            </button>
+            <button type="button" onClick={() => move(1)} disabled={edges.end}>
+              <span aria-hidden="true">→</span>
+              <span className="sr-only">Next services</span>
+            </button>
+          </div>
+          <div className="offers-progress" aria-hidden="true">
+            <i style={{ scale: `${Math.max(0.12, position.progress)} 1` }} />
+          </div>
         </div>
       </div>
       <ol className="offers-list" ref={list}>

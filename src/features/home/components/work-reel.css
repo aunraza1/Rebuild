@@ -1,0 +1,241 @@
+/* Full-bleed layout: the slider runs off the right edge of the screen. */
+.reel-band {
+  padding-inline: 0;
+  overflow: hidden;
+}
+.reel-band > .reel-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 28%) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: center;
+  max-width: none;
+  margin: 0;
+}
+.reel-intro {
+  padding-left: var(--gutter);
+}
+.reel-intro > p:not(.eyebrow) {
+  max-width: 380px;
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.reel-all {
+  display: inline-block;
+  margin-top: 12px;
+  border-bottom: 1px solid currentColor;
+  color: var(--navy);
+  font: 500 14px var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.reel-all:hover {
+  color: var(--orange);
+}
+
+.reel {
+  --reel-h: clamp(380px, 68svh, 720px);
+  min-width: 0;
+}
+.reel[data-filters] {
+  --reel-h: clamp(380px, 62svh, 680px);
+}
+.reel-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding-right: var(--gutter);
+}
+.reel-filters button {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--navy);
+  font: 500 14px var(--font-body);
+  cursor: pointer;
+  transition:
+    background 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+.reel-filters button span {
+  color: var(--orange);
+  font-size: 11px;
+}
+.reel-filters button:hover {
+  border-color: var(--orange);
+}
+.reel-filters button[aria-pressed='true'] {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
+}
+.reel-filters button[aria-pressed='true'] span {
+  color: #ffffffb3;
+}
+.reel-tiles {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.reel-tiles::-webkit-scrollbar {
+  display: none;
+}
+.reel-tiles li {
+  flex: 0 0 calc(100% / 3);
+  padding-right: 2px;
+  scroll-snap-align: start;
+}
+.reel-tiles :is(button, a) {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  cursor: pointer;
+}
+.reel-frame {
+  position: relative;
+  display: block;
+  height: var(--reel-h);
+  overflow: hidden;
+  background: var(--surface);
+  /* Feathered edges: each photograph melts into the page instead of ending in a hard line. */
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
+    linear-gradient(180deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image:
+    linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
+    linear-gradient(180deg, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.reel-frame img {
+  object-fit: cover;
+  transition: scale 0.9s var(--ease);
+}
+.reel-tiles :is(button, a):hover .reel-frame img,
+.reel-tiles :is(button, a):focus-visible .reel-frame img {
+  scale: 1.05;
+}
+.reel-tiles :is(button, a):focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: -4px;
+}
+.reel-stage {
+  position: relative;
+}
+.reel-arrow {
+  position: absolute;
+  top: calc(var(--reel-h) / 2);
+  z-index: 2;
+  width: 54px;
+  height: 54px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffffeb;
+  box-shadow: 0 10px 30px -10px #0b143066;
+  color: var(--navy);
+  font-size: 20px;
+  cursor: pointer;
+  translate: 0 -50%;
+  transition:
+    background 0.25s var(--ease),
+    color 0.25s var(--ease),
+    opacity 0.25s var(--ease);
+}
+.reel-arrow:hover:not(:disabled) {
+  background: var(--orange);
+  color: var(--white);
+}
+.reel-arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+.reel-arrow--prev {
+  left: 18px;
+}
+.reel-arrow--next {
+  right: 18px;
+}
+.reel-label {
+  display: block;
+  padding: 18px 8px 0;
+  font: 400 clamp(13px, 1.1vw, 16px) var(--font-body);
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.reel-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 22px;
+}
+.reel-dots button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--line);
+  cursor: pointer;
+  transition:
+    width 0.35s var(--ease),
+    background 0.35s var(--ease);
+}
+.reel-dots button[aria-current] {
+  width: 38px;
+  background: var(--navy);
+}
+@media (max-width: 900px) {
+  .reel-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .reel-band > .reel-layout {
+    grid-template-columns: 1fr;
+  }
+  .reel-intro {
+    padding-right: var(--gutter);
+  }
+  .reel-tiles li {
+    flex-basis: 72%;
+  }
+  .reel-arrow {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-frame img,
+  .reel-dots button {
+    transition: none;
+  }
+}
+
+/* Beat the home page's inset-panel rules (margin, side padding, radius) and the global h2 size:
+   this one section runs edge to edge with no container padding. */
+#main#main:has(> .film-hero) > section.reel-band,
+#main#main:has(> .page-hero) > section.reel-band {
+  margin-inline: 0;
+  padding-inline: 0;
+  border-radius: 0;
+}
+#main#main section.reel-band .reel-intro h2 {
+  font-size: clamp(36px, 3.6vw, 58px);
+  line-height: 1.02;
+}

@@ -1,0 +1,37 @@
+#main#main > section.home-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(480px, 78svh, 760px);
+  margin-inline: 0;
+  padding: clamp(56px, 8vw, 120px) var(--gutter);
+  overflow: hidden;
+  border-radius: 0;
+  background: #0b1430;
+  color: var(--white);
+}
+.home-cta-photo {
+  object-fit: cover;
+}
+.home-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, #0b1430f2 0%, #0b1430b3 45%, #0b143026 100%);
+}
+.home-cta-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+}
+.home-cta-copy p:not(.eyebrow) {
+  margin: 0 0 32px;
+  color: #ffffffd9;
+}
+#main#main section.home-cta h2 {
+  color: var(--white);
+}
+.home-cta .eyebrow {
+  color: var(--white);
+}

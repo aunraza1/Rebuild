@@ -74,7 +74,11 @@ export function StoryScenes({ titleId, title, steps }: StoryScenesProps) {
               </p>
               <ol className="story-thread">
                 {SCENES.map((scene, index) => (
-                  <li key={scene.name} data-shown={index <= step || undefined}>
+                  <li
+                    key={scene.name}
+                    data-shown={index <= step || undefined}
+                    data-current={index === step || undefined}
+                  >
                     <div>
                       <p className="story-day">
                         <strong>
@@ -121,17 +125,17 @@ export function StoryScenes({ titleId, title, steps }: StoryScenesProps) {
                   />
                 </div>
               ))}
-              <p className="story-mood" data-step={step}>
-                <span>
-                  Client: <strong key={step}>{SCENES[step].mood}</strong>
-                </span>
-                <span className="story-mood-meter" aria-hidden="true">
-                  {SCENES.map((scene, index) => (
-                    <i key={scene.name} data-on={index <= step || undefined} />
-                  ))}
-                </span>
-              </p>
             </figure>
+            <p className="story-mood" data-step={step}>
+              <span>
+                Client: <strong key={step}>{SCENES[step].mood}</strong>
+              </span>
+              <span className="story-mood-meter" aria-hidden="true">
+                {SCENES.map((scene, index) => (
+                  <i key={scene.name} data-on={index <= step || undefined} />
+                ))}
+              </span>
+            </p>
 
             <ol className="story-steps">
               {steps.map((item, index) => (

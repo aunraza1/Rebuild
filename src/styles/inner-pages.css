@@ -173,7 +173,7 @@
   color: var(--muted);
 }
 
-/* Home: the same inset panels as the inner pages, so each section reads on its own. */
+/* Home: sections run edge to edge as separate bands with a small gap between; text keeps the page gutter. */
 #main:has(> .film-hero) {
   --inset: clamp(12px, 2.5vw, 36px);
   --gap: clamp(16px, 2.2vw, 32px);
@@ -181,9 +181,9 @@
   padding-bottom: var(--gap);
 }
 #main:has(> .film-hero) > section:not(.film-hero) {
-  margin: var(--gap) var(--inset) 0;
-  padding-inline: calc(var(--gutter) - var(--inset));
-  border-radius: calc(var(--photo-shape) + 8px);
+  margin: var(--gap) 0 0;
+  padding-inline: var(--gutter);
+  border-radius: 0;
 }
 @media (max-width: 700px) {
   #main:has(> .film-hero) > section:not(.film-hero) {

@@ -1,18 +1,52 @@
 #main#main > section.offers {
-  padding-block: clamp(36px, 4vw, 60px);
+  padding-block: clamp(48px, 6vw, 96px);
 }
-.offers-head {
+/* Home: copy and controls on the left, the cards run off the right edge of the screen. */
+#main#main:has(> .film-hero) > section.offers {
+  padding-inline: 0;
+  overflow: hidden;
+}
+.offers-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 26%) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+  max-width: none;
+  margin: 0;
+}
+.offers-side {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 56px);
   justify-content: space-between;
-  gap: 20px 40px;
-  margin-bottom: 28px;
+  align-self: stretch;
+  padding-left: var(--gutter);
 }
-#main#main section.offers h2 {
-  margin: 6px 0 10px;
+.offers-controls {
+  display: grid;
+  gap: 18px;
 }
-.offers-head p:last-child {
+.offers-count {
+  margin: 0;
+  color: var(--navy);
+  font: 400 clamp(40px, 4vw, 64px) / 1 var(--font-heading);
+}
+.offers-count span {
+  color: var(--muted);
+  font-size: 0.5em;
+}
+.offers-progress {
+  height: 2px;
+  background: var(--line);
+}
+.offers-progress i {
+  display: block;
+  height: 100%;
+  background: var(--orange);
+  transform-origin: left;
+  transition: scale 0.2s linear;
+}
+.offers-copy-block p:last-child {
   margin: 0;
 }
 .offers-arrows {
@@ -38,11 +72,12 @@
 .offers-list {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 9px) / 4);
-  gap: 3px;
+  grid-auto-columns: clamp(260px, 24vw, 370px);
+  gap: 16px;
+  padding-right: var(--gutter);
+  padding-bottom: 36px;
   overflow-x: auto;
   margin-block: 0;
-  padding: 0;
   list-style: none;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
@@ -58,8 +93,13 @@
   position: relative;
   display: block;
   overflow: hidden;
-  height: clamp(440px, 72svh, 600px);
+  height: clamp(420px, 66svh, 620px);
   color: var(--white);
+  transition: translate 0.6s var(--ease);
+}
+/* Alternate cards sit lower, so the row reads as a loose editorial strip, not a flush grid. */
+.offers-list li:nth-child(even) a {
+  translate: 0 36px;
 }
 .offers-list a:focus-visible {
   outline-offset: -3px;
@@ -110,14 +150,26 @@
   font-size: 13px;
   font-weight: 600;
 }
-@media (max-width: 1100px) {
-  .offers-list {
-    grid-auto-columns: calc((100% - 3px) / 2);
+@media (max-width: 900px) {
+  .offers-layout {
+    grid-template-columns: 1fr;
   }
-}
-@media (max-width: 600px) {
+  .offers-side {
+    padding-inline: var(--gutter);
+  }
+  .offers-controls {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
   .offers-list {
-    grid-auto-columns: 82%;
+    grid-auto-columns: 74%;
+    padding-left: var(--gutter);
+  }
+  .offers-list li:nth-child(even) a {
+    translate: 0;
+  }
+  .offers-list {
+    padding-bottom: 8px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -127,4 +179,9 @@
   .offers-media img {
     transition: none;
   }
+}
+#main#main section.offers h2 {
+  margin: 6px 0 14px;
+  font-size: clamp(30px, 3.2vw, 48px);
+  line-height: 1.04;
 }
