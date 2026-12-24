@@ -1,22 +1,18 @@
 import { FaqList } from '@/components/shared/faq-list';
-import type { Faq } from '@/features/services/services';
+import { quoteFaq, type Faq } from '@/features/services/services';
 
 const FAQS: readonly Faq[] = [
   {
     question: 'Which services do you offer?',
     answer:
-      'Property inspection, renovation and interiors, construction, property management, facility management and real estate in Bahria Town Karachi.',
+      'Property inspection, renovation and interiors, construction, property management, facility management and real estate in Karachi, with offices in Bahria Town and DHA.',
   },
   {
     question: 'How do I get started?',
     answer:
       'Book a consultation and share the location, the help you need and your timeline. We discuss the scope first and arrange a visit where needed.',
   },
-  {
-    question: 'How is pricing decided?',
-    answer:
-      'Every property and scope is different. We visit or review the details first and confirm a written quote before any work begins.',
-  },
+  quoteFaq,
   {
     question: 'Who will I deal with during the work?',
     answer:

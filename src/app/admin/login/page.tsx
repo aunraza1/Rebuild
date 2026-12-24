@@ -10,7 +10,7 @@ export default function LoginPage() {
       <div className="admin-login-card">
         <Image
           src="/brand/rebuild-logo.svg"
-          alt="Rebuild Design and Realty"
+          alt="Rebuild Design & Realty"
           width={666}
           height={227}
           unoptimized

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { ListPropertyCta } from '@/components/shared/list-property-cta';
 import { PageHero } from '@/components/shared/page-hero';
 import { photos } from '@/config/photos';
-import { filterProperties, purposeLabels, typeLabels } from '@/features/properties/properties';
+import { hasRealListings } from '@/features/listings/indexability';
 import { publicListings } from '@/features/listings/service';
 import {
   formatReference,
@@ -12,22 +12,18 @@ import {
   LISTING_PURPOSE_LABELS,
   LISTING_TYPE_LABELS,
 } from '@/features/listings/labels';
-import type { ListingType } from '@/lib/server/db/schema';
+import { LISTING_TYPES } from '@/lib/server/db/schema';
+import { pageMetadata } from '@/config/site';
 
-/** Maps the sample-listing type filter onto owner-listing types. */
-const OWNER_TYPE: Record<string, ListingType> = {
-  house: 'villa',
-  plot: 'plot',
-  apartment: 'apartment',
-  commercial: 'commercial',
-};
-
-export const metadata: Metadata = {
-  title: 'Property Listings',
-  description:
-    'Properties for sale and investment in Bahria Town Karachi listed by Rebuild Design & Realty.',
-  alternates: { canonical: '/properties' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: 'Property Listings',
+    description:
+      'Properties for sale and rent in Bahria Town Karachi listed by Rebuild Design & Realty.',
+    path: '/properties',
+    robots: (await hasRealListings()) ? undefined : { index: false, follow: true },
+  });
+}
 
 function single(value: string | string[] | undefined): string | undefined {
   return typeof value === 'string' && value ? value : undefined;
@@ -41,14 +37,9 @@ async function Listings({
   const params = await searchParams;
   const purpose = single(params.purpose);
   const type = single(params.type);
-  const results = filterProperties({ purpose, type });
-  // Owner listings are for sale or rent only, so an "investment" filter excludes them.
-  const ownerListings =
-    purpose === 'investment'
-      ? []
-      : (await publicListings(type ? OWNER_TYPE[type] : undefined)).filter(
-          (listing) => !purpose || listing.purpose === purpose,
-        );
+  const listings = (await publicListings(LISTING_TYPES.find((value) => value === type))).filter(
+    (listing) => !purpose || listing.purpose === purpose,
+  );
 
   return (
     <>
@@ -57,7 +48,7 @@ async function Listings({
           <span>Purpose</span>
           <select name="purpose" defaultValue={purpose ?? ''}>
             <option value="">Any</option>
-            {Object.entries(purposeLabels).map(([value, label]) => (
+            {Object.entries(LISTING_PURPOSE_LABELS).map(([value, label]) => (
               <option key={value} value={value}>
                 {label}
               </option>
@@ -68,7 +59,7 @@ async function Listings({
           <span>Type</span>
           <select name="type" defaultValue={type ?? ''}>
             <option value="">Any</option>
-            {Object.entries(typeLabels).map(([value, label]) => (
+            {Object.entries(LISTING_TYPE_LABELS).map(([value, label]) => (
               <option key={value} value={value}>
                 {label}
               </option>
@@ -79,9 +70,9 @@ async function Listings({
           Apply filters
         </button>
       </form>
-      {ownerListings.length > 0 ? (
+      {listings.length > 0 ? (
         <ul className="owner-listings" aria-label="Owner listings">
-          {ownerListings.map((listing) => (
+          {listings.map((listing) => (
             <li key={listing.id}>
               <span className="owner-listing-meta">
                 {LISTING_PURPOSE_LABELS[listing.purpose]} · Ref {formatReference(listing.reference)}
@@ -92,13 +83,12 @@ async function Listings({
               </span>
               <span className="owner-listing-area">Bahria Town Karachi</span>
               <Link className="owner-listing-link" href="/contact#inquiry">
-                Enquire about this property <span aria-hidden="true">→</span>
+                Ask about this property <span aria-hidden="true">→</span>
               </Link>
             </li>
           ))}
         </ul>
-      ) : null}
-      {results.length === 0 && ownerListings.length === 0 ? (
+      ) : (
         <div className="empty-state">
           <h2>No published listings{purpose || type ? ' match these filters' : ' yet'}.</h2>
           <p>
@@ -109,47 +99,7 @@ async function Listings({
             Share my requirements →
           </Link>
         </div>
-      ) : null}
-      {results.length > 0 ? (
-        <ul className="listing-cards">
-          {results.map((property) => (
-            <li key={property.slug}>
-              <Link href={`/properties/${property.slug}`}>
-                <span className="listing-media" aria-hidden="true">
-                  {property.images[0] && (
-                    <Image
-                      src={property.images[0].src}
-                      alt=""
-                      fill
-                      sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                    />
-                  )}
-                  {property.sample && <span className="sample-badge">Sample listing</span>}
-                </span>
-                <span className="listing-body">
-                  <span className="listing-meta">
-                    {purposeLabels[property.purpose]} · {typeLabels[property.type]}
-                  </span>
-                  <strong>{property.title}</strong>
-                  <span className="listing-facts">
-                    {[
-                      property.areaLabel,
-                      property.bedrooms !== undefined && `${property.bedrooms} bed`,
-                      property.bathrooms !== undefined && `${property.bathrooms} bath`,
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </span>
-                  <span className="listing-summary">{property.summary}</span>
-                  <span className="listing-more">
-                    {property.priceLabel} <span aria-hidden="true">→</span>
-                  </span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      )}
     </>
   );
 }
@@ -160,30 +110,14 @@ export default function PropertiesPage({ searchParams }: PageProps<'/properties'
       <PageHero
         image={photos.managementFamilyHouse}
         title="Properties in Bahria Town Karachi."
-        lead="Filter by purpose and property type. Entries marked “Sample listing” are examples with illustrative imagery, not available properties — share your requirements for current options."
+        lead="Filter by purpose and property type. Listings appear here once verified — share your requirements for current options."
       />
       <section className="band" aria-label="Listings">
         <Suspense fallback={<p className="loading">Loading listings…</p>}>
           <Listings searchParams={searchParams} />
         </Suspense>
       </section>
-      <section className="band band--tint list-cta" aria-labelledby="list-cta-title">
-        <div className="list-cta-inner">
-          <div>
-            <p className="eyebrow">Property owners</p>
-            <h2 id="list-cta-title">
-              Selling or renting out? <span className="accent">Leave it with us.</span>
-            </h2>
-            <p>
-              Share your plot, villa or apartment. We keep the details with our team and connect you
-              directly with suitable buyers and tenants.
-            </p>
-          </div>
-          <Link className="button button--primary" href="/list-your-property">
-            Share your property <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </section>
+      <ListPropertyCta tinted />
     </main>
   );
 }

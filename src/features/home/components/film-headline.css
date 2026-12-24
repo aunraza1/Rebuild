@@ -177,29 +177,3 @@
     animation: none;
   }
 }
-
-/* Light base for the services section, matching the inner pages; photo tiles are unchanged. */
-.film-hero + .showcase {
-  background: var(--surface-2);
-}
-.film-hero + .showcase .showcase-head h2 {
-  color: var(--navy);
-}
-.film-hero + .showcase .showcase-head h2 .accent {
-  color: var(--orange);
-}
-.film-hero + .showcase .showcase-head > p:not(.eyebrow),
-.film-hero + .showcase .showcase-head .eyebrow {
-  color: var(--muted);
-}
-
-/* Heading sits on the same left line as the header logo. */
-.film-hero + .showcase .showcase-head {
-  max-width: none;
-  margin-inline: 0;
-}
-
-/* Same top space as inner page sections. */
-.film-hero + .showcase {
-  padding-top: clamp(40px, 4.5vw, 68px);
-}

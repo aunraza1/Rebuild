@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useCallback, useRef } from 'react';
-import { type SolverItem } from '../problem-solver';
+import { type SolverItem } from '../solver-items';
 import { SceneDots } from './scene-dots';
 import { useScrollScene } from './use-scroll-scene';
 import './scenes.css';

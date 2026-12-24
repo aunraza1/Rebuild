@@ -59,6 +59,21 @@ const nextConfig: NextConfig = {
       { source: '/services/real-estate', destination: '/real-estate', permanent: true },
     ];
   },
+  async headers() {
+    const cache = (value: string) => [{ key: 'Cache-Control', value }];
+    return [
+      // Film folders are versioned: changed frames must go in a new folder.
+      {
+        source: '/film/:version(v2|v3)/:path*',
+        headers: cache('public, max-age=31536000, immutable'),
+      },
+      // Image file names are not versioned, so revalidate after a day.
+      {
+        source: '/images/:path*',
+        headers: cache('public, max-age=86400, stale-while-revalidate=2592000'),
+      },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

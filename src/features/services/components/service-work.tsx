@@ -15,7 +15,7 @@ export function ServiceWork() {
       <header className="swork-head">
         <p className="eyebrow">Seen on site</p>
         <h2 id="swork-title">
-          Our work, <span className="accent">not just our words.</span>
+          From our <span className="accent">project photos.</span>
         </h2>
         <Link className="swork-all" href="/projects">
           Browse every project

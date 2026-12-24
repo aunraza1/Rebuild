@@ -206,8 +206,8 @@ export function XrayStage({ heading }: { heading: ReactNode }) {
         </button>
       </div>
       <p className="xray-credit">
-        AI-generated concept illustration. Defects are drawn for illustration; this is not a real
-        project or an inspected property.
+        Concept illustration. Defects are drawn for illustration; this is not a real project or an
+        inspected property.
       </p>
     </div>
   );

@@ -10,7 +10,7 @@ const POINTS = [
     'We discuss the job first, visit where needed and confirm everything in a written quote.',
   ],
   [
-    'Local to Bahria Town',
+    'Two Karachi offices',
     'Offices in Bahria Town Karachi and DHA, so a site visit is never far away.',
   ],
 ] as const;

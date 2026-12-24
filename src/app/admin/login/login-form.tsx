@@ -27,7 +27,7 @@ export function LoginForm() {
   }
 
   return (
-    <form className="admin-login-form" onSubmit={onSubmit} noValidate>
+    <form className="admin-login-form" method="post" onSubmit={onSubmit} noValidate>
       <label className="field">
         <span>Email</span>
         <input

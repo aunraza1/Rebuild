@@ -5,18 +5,17 @@ import { useEffect } from 'react';
 
 /** Whole sections that fade up as they enter (CSS transition on `data-reveal-pending`). */
 const BLOCKS =
-  '.band > *, .stack-head, .showcase-head, .showcase-row, .page-hero-inner > *, .service-hero-inner > *, .footer-statement, .footer-grid > *';
+  '.band > *, .page-hero-inner > *, .service-hero-inner > *, .footer-statement, .footer-grid > *';
 /** Framed photographs: a curtain wipe opens the frame while the image settles from a zoom. */
-const PHOTOS =
-  '.showcase-media, .service-card-media, .listing-media, .industries-media, .photo-figure, .signature-visual--photo, .problem-media, .about-story-media, .contact-panel-media, .xray-stage, .related-thumb, .solver-stage, .work-photo, .reel-frame, .swork-tile';
+const PHOTOS = '.xray-stage, .reel-frame, .swork-tile';
 /**
  * Headings rise from behind a mask. Done with clip-path + transform rather than splitting into
  * lines: rewriting heading markup can race React hydration of streamed sections.
  */
-const HEADINGS = 'main h2, .showcase-copy h3';
+const HEADINGS = 'main h2';
 /** Items that cascade in one after another. */
 const CASCADES =
-  '.offers-list > li, .service-cards > li, .listing-cards > li, .showcase-list > li, .industries-list > li, .problem-cards > li, .solution-cards > li, .benefit-row > article, .svc-process > li, .audience-grid > li, .contact-ways-grid > li, .team-grid > li, .journey-cards > li, .risk-list > li, .report-benefits > li, .route > li, .reel-tiles > li, .swork-grid > li';
+  '.offers-list > li, .contact-ways-grid > li, .team-grid > li, .report-benefits > li, .route > li, .reel-tiles > li, .swork-grid > li';
 
 /** Large statements whose lines fill with ink as they scroll through the viewport. */
 const INK_FILL = '.about-statement p, .footer-big';
@@ -155,8 +154,7 @@ export function ScrollReveal() {
               clearProps: 'clipPath',
             },
           );
-          // Home photos already drift with scroll (data-parallax); don't fight their transform.
-          if (image && !image.hasAttribute('data-parallax')) {
+          if (image) {
             timeline.fromTo(
               image,
               { scale: 1.22 },

@@ -8,7 +8,7 @@ import './work-reel.css';
 
 const ALL = 'all';
 
-type Tile = { key: string; src: string; label: string; onSelect: () => void };
+type Tile = { key: string; src: string; alt: string; label: string; onSelect: () => void };
 
 /**
  * Habitt-style slider. Without filters each tile is a kind of space that opens its viewer. With
@@ -60,12 +60,14 @@ export function WorkReel({
       ? workFolders[folderIndex].photos.map((photo, index) => ({
           key: photo.src,
           src: photo.src,
+          alt: `${workFolders[folderIndex].alt}, photo ${index + 1}`,
           label: `${workFolders[folderIndex].name} · ${index + 1}`,
           onSelect: () => open(folderIndex, index),
         }))
       : workFolders.map((folder, index) => ({
           key: folder.id,
           src: folder.photos[0].src,
+          alt: `${folder.alt}, cover photo`,
           label: folder.name,
           onSelect: () => (withFilters ? setFilter(folder.id) : open(index)),
         }));
@@ -100,7 +102,7 @@ export function WorkReel({
             <li key={tile.key}>
               <button type="button" onClick={tile.onSelect}>
                 <span className="reel-frame">
-                  <Image src={tile.src} alt="" fill sizes="(max-width: 700px) 72vw, 34vw" />
+                  <Image src={tile.src} alt={tile.alt} fill sizes="(max-width: 700px) 72vw, 34vw" />
                 </span>
                 <span className="reel-label">{tile.label}</span>
               </button>

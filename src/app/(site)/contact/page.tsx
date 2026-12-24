@@ -4,16 +4,18 @@ import { ServiceIndex } from '@/components/shared/service-index';
 import { PageHero } from '@/components/shared/page-hero';
 import { photos } from '@/config/photos';
 import { InquiryForm } from '@/components/shared/inquiry-form';
-import { offices, serviceArea } from '@/config/contact';
-import { services } from '@/features/services/services';
+import { offices } from '@/config/contact';
+import { realEstate, services } from '@/features/services/services';
 import { HomeFaq } from '@/features/home/components/home-faq';
 import { ServiceIcon } from '@/features/services/components/service-icon';
+import { pageMetadata } from '@/config/site';
 
-export const metadata: Metadata = {
-  title: 'Contact Us',
-  description: `Contact Rebuild Design & Realty about property inspection, renovation, interiors, construction, property management, facility management and real estate in ${serviceArea}.`,
-  alternates: { canonical: '/contact' },
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Contact & Karachi Offices',
+  description:
+    'Write to Rebuild Design & Realty about your property, or visit our Karachi offices in Bahria Town and DHA Phase VI.',
+  path: '/contact',
+});
 
 const NEXT_STEPS = [
   ['You write to us', 'Share your property location and what you need help with.'],
@@ -29,9 +31,9 @@ const SERVICE_ROWS = [
     summary: service.summary,
   })),
   {
-    href: '/real-estate',
-    name: 'Real Estate',
-    summary: 'Property buying and selling and property investment consultancy.',
+    href: realEstate.href,
+    name: realEstate.navLabel,
+    summary: realEstate.summary,
   },
 ];
 
@@ -91,8 +93,8 @@ export default function ContactPage() {
                 ))}
               </ul>
               <p className="contact-panel-note">
-                We reply to every inquiry personally, and we discuss the scope before anything else.
-                You can also visit either office above. There is no online calendar booking.
+                We reply to every inquiry personally and discuss the scope before anything else. You
+                are also welcome at either office above.
               </p>
             </div>
           </aside>
@@ -104,7 +106,7 @@ export default function ContactPage() {
                 label: 'Service',
                 options: [
                   ...services.map((service) => service.navLabel),
-                  'Real Estate',
+                  realEstate.navLabel,
                   'Not sure yet',
                 ],
               },

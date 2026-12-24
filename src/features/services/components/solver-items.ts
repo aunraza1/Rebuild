@@ -1,6 +1,13 @@
 import { problemPhotos } from '@/config/photos';
 import type { Service } from '@/features/services/services';
-import type { SolverItem } from './problem-solver';
+
+export type SolverItem = {
+  title: string;
+  description: string;
+  answerTitle: string;
+  answer: string;
+  photo?: { src: string; alt: string };
+};
 
 /** Problems and solutions are listed in matching order in the service data. */
 export function solverItems(service: Service): SolverItem[] {

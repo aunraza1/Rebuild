@@ -18,13 +18,3 @@ export const filmStills = {
   interiorEvening: still('interior-evening', 'Living room and kitchen with warm evening lighting'),
   aerialNight: still('aerial-night', 'Aerial view of a residential community at night'),
 } as const satisfies Record<string, FilmStill>;
-
-/** Backdrop per service slug (and the real estate page). */
-export const serviceStills: Record<string, FilmStill> = {
-  renovation: filmStills.interiorDay,
-  'property-inspection': filmStills.inspection,
-  construction: filmStills.construction,
-  'property-management': filmStills.exteriorGolden,
-  'facility-management': filmStills.interiorEvening,
-  'real-estate': filmStills.aerialNight,
-};

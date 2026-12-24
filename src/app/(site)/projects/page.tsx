@@ -4,13 +4,14 @@ import { PageHero } from '@/components/shared/page-hero';
 import { photos } from '@/config/photos';
 import { HomeWork } from '@/features/home/components/home-work';
 import { workFolders } from '@/features/projects/work-photos';
+import { pageMetadata } from '@/config/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Projects & Portfolio',
   description:
-    'Inspection, renovation, construction, property and facility management projects by Rebuild Design & Realty in Bahria Town Karachi.',
-  alternates: { canonical: '/projects' },
-};
+    'Photographs of living rooms, kitchens, restaurants, offices, feature walls and bedrooms that Rebuild Design & Realty has worked on.',
+  path: '/projects',
+});
 
 /** Opens the slider on the space named in `?space=`, so service pages can deep-link to it. */
 async function FilteredWork({ searchParams }: { searchParams: Promise<{ space?: string }> }) {

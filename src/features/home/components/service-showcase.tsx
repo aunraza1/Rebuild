@@ -1,5 +1,5 @@
 import { servicePhotos } from '@/config/photos';
-import { services } from '@/features/services/services';
+import { realEstate, services } from '@/features/services/services';
 import { OfferCarousel } from './offer-carousel';
 
 type Feature = {
@@ -22,8 +22,8 @@ const FEATURES: readonly Feature[] = [
   })),
   {
     slug: 'real-estate',
-    id: '06',
-    href: '/real-estate',
+    id: realEstate.id,
+    href: realEstate.href,
     title: 'Real Estate Services',
     headline: 'The right property. The right beginning.',
     action: 'Explore real estate',

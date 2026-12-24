@@ -1,4 +1,6 @@
+import { revalidateTag } from 'next/cache';
 import { idSchema, listingStatusSchema } from '@/features/admin/schema';
+import { LISTINGS_TAG } from '@/features/listings/indexability';
 import { getListing, setListingStatus } from '@/features/listings/service';
 import { getAdmin } from '@/lib/server/auth/session';
 import { apiError, fieldErrors, json, readJson } from '@/lib/server/http';
@@ -19,5 +21,6 @@ export async function PATCH(
 
   if (!(await getListing(id))) return apiError(404, 'Listing not found.');
   await setListingStatus(id, parsed.data.status);
+  revalidateTag(LISTINGS_TAG, { expire: 0 });
   return json({ ok: true, status: parsed.data.status });
 }

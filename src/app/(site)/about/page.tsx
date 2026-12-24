@@ -7,15 +7,16 @@ import { JourneyRail } from '@/components/shared/journey-rail';
 import { ServiceIndex } from '@/components/shared/service-index';
 import { HomeOffices } from '@/features/home/components/home-offices';
 import { StatementList } from '@/components/shared/statement-list';
-import { services } from '@/features/services/services';
+import { realEstate, services } from '@/features/services/services';
 import { CtaPanel } from '@/components/shared/cta-panel';
 import { TeamGrid } from '@/features/team/team-grid';
+import { pageMetadata } from '@/config/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'About Us',
-  description: `Rebuild Design & Realty is a property and lifestyle partner in ${serviceArea}, covering inspection, renovation, construction, property and facility management and real estate.`,
-  alternates: { canonical: '/about' },
-};
+  description: `Rebuild Design & Realty, a subsidiary of ${parentCompany}. Our team, how we work, sectors served and offices in Bahria Town and DHA Karachi.`,
+  path: '/about',
+});
 
 const PRINCIPLES = [
   ['One point of contact', 'You speak to one coordinator, not a list of vendors.'],
@@ -52,9 +53,9 @@ const SERVICE_ROWS = [
     photo: servicePhotos[service.slug] ?? photos.heroHouseDusk,
   })),
   {
-    href: '/real-estate',
-    name: 'Real Estate',
-    summary: 'Property buying and selling and property investment consultancy.',
+    href: realEstate.href,
+    name: realEstate.navLabel,
+    summary: realEstate.summary,
     photo: servicePhotos['real-estate'],
   },
 ];

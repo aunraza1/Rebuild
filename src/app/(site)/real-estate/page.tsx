@@ -1,22 +1,25 @@
 import { JourneyRail } from '@/components/shared/journey-rail';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ListPropertyCta } from '@/components/shared/list-property-cta';
 import { PageHero } from '@/components/shared/page-hero';
 import { photos } from '@/config/photos';
 import { InquiryForm } from '@/components/shared/inquiry-form';
 import { FaqList } from '@/components/shared/faq-list';
 import { serviceArea } from '@/config/contact';
 import { DealScene } from '@/features/real-estate/deal-scene';
+import { pageMetadata } from '@/config/site';
 
-export const metadata: Metadata = {
-  title: 'Real Estate',
-  description: `Property buying and selling and property investment consultancy in ${serviceArea}, with inspection and valuation support from one partner.`,
-  alternates: { canonical: '/real-estate' },
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Buy & Sell Property in Karachi',
+  description:
+    'Property buying, selling and investment consultancy from Rebuild Design & Realty, with offices in Bahria Town and DHA Karachi.',
+  path: '/real-estate',
+});
 
 const PATHS = [
   ['Property Buying', 'Shortlisting, viewings and a pre-purchase inspection before you commit.'],
-  ['Property Selling', 'Preparing the property, presenting it well and handling enquiries.'],
+  ['Property Selling', 'Preparing the property, presenting it well and handling inquiries.'],
   [
     'Property Investment Consultancy',
     'Understanding options and value, then managing the property once you own it.',
@@ -92,23 +95,7 @@ export default function RealEstatePage() {
           />
         </div>
       </section>
-      <section className="band list-cta" aria-labelledby="list-cta-title">
-        <div className="list-cta-inner">
-          <div>
-            <p className="eyebrow">Property owners</p>
-            <h2 id="list-cta-title">
-              Selling or renting out? <span className="accent">Leave it with us.</span>
-            </h2>
-            <p>
-              Share your plot, villa or apartment. We keep the details with our team and connect you
-              directly with suitable buyers and tenants.
-            </p>
-          </div>
-          <Link className="button button--primary" href="/list-your-property">
-            Share your property <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </section>
+      <ListPropertyCta />
 
       <section className="band band--tint" aria-labelledby="re-faq">
         <div className="split-head">

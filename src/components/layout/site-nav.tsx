@@ -133,10 +133,10 @@ export function SiteNav({ services }: { services: readonly NavService[] }) {
   return (
     <header className="nav" data-scrolled={scrolled || megaOpen || undefined}>
       <div className="nav-bar">
-        <Link href="/" className="nav-logo" aria-label="Rebuild Design and Realty — home">
+        <Link href="/" className="nav-logo" aria-label="Rebuild Design & Realty — home">
           <Image
             src="/brand/rebuild-logo.svg"
-            alt="Rebuild Design and Realty"
+            alt="Rebuild Design & Realty"
             width={666}
             height={227}
             unoptimized
@@ -178,7 +178,7 @@ export function SiteNav({ services }: { services: readonly NavService[] }) {
             <div id="mega-services" className="mega-panel" hidden={!megaOpen}>
               <div className="mega-intro">
                 <span className="eyebrow">Services</span>
-                <p>One partner across the whole property journey.</p>
+                <p>One team for inspection, building, upkeep and sales.</p>
               </div>
               <ul>
                 {services.map((service) => (

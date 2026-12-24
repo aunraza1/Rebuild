@@ -1,7 +1,6 @@
 import Link from 'next/link';
-import { offices, parentCompany, serviceArea } from '@/config/contact';
+import { offices, parentCompany } from '@/config/contact';
 import { primaryNavigation } from '@/config/navigation';
-import { photos } from '@/config/photos';
 import { services } from '@/features/services/services';
 
 export function SiteFooter() {
@@ -18,7 +17,7 @@ export function SiteFooter() {
         <div className="footer-brand">
           <p>
             Inspection, renovation, construction, property and facility management and real estate
-            in {serviceArea}.
+            in Karachi, with offices in Bahria Town and DHA.
           </p>
           <p className="footer-parent">
             A subsidiary of <strong>{parentCompany}</strong>
@@ -39,6 +38,7 @@ export function SiteFooter() {
               {item.label}
             </Link>
           ))}
+          <Link href="/list-your-property">Share your property</Link>
         </nav>
         <div className="footer-col">
           <span className="eyebrow">Contact</span>

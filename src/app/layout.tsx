@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, Geist } from 'next/font/google';
-import { parentCompany } from '@/config/contact';
+import { siteName, siteUrl } from '@/config/site';
 import './globals.css';
 
 const geistSans = Geist({
@@ -16,29 +16,16 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: { default: 'Rebuild Design & Realty', template: '%s | Rebuild Design & Realty' },
+  metadataBase: new URL(siteUrl),
+  title: { default: siteName, template: `%s | ${siteName}` },
   description:
-    'Property inspection, renovation and interiors, construction, property management, facility management and real estate in Bahria Town Karachi. A subsidiary of NK Enterprises.',
-};
-
-/** Tells search engines that Rebuild is a subsidiary of NK Enterprises. */
-const organization = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'Rebuild Design & Realty',
-  parentOrganization: { '@type': 'Organization', name: parentCompany },
+    'Property inspection, renovation, construction, property and facility management and real estate from offices in Bahria Town and DHA Karachi.',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${cormorant.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
-        />
-        {children}
-      </body>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }

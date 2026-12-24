@@ -7,11 +7,14 @@ export type RailStep = { title: string; description?: string; kicker?: string; h
 export function JourneyRail({
   steps,
   vertical,
+  heading,
 }: {
   steps: readonly RailStep[];
   vertical?: boolean;
+  /** Screen-reader heading for a rail with no visible section heading above it. */
+  heading?: string;
 }) {
-  return (
+  const list = (
     <ol className={vertical ? 'journey-rail journey-rail--vertical' : 'journey-rail'}>
       {steps.map((step, index) => {
         const body = (
@@ -27,5 +30,11 @@ export function JourneyRail({
         return <li key={step.title}>{step.href ? <Link href={step.href}>{body}</Link> : body}</li>;
       })}
     </ol>
+  );
+  return (
+    <>
+      {heading && <h2 className="sr-only">{heading}</h2>}
+      {list}
+    </>
   );
 }

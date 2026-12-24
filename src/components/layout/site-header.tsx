@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { SiteNav, type NavService } from '@/components/layout/site-nav';
 import { consultationLink } from '@/config/navigation';
-import { services } from '@/features/services/services';
+import { realEstate, services } from '@/features/services/services';
 
 const navServices: NavService[] = services.map((service) => ({
   id: service.id,
@@ -12,10 +12,10 @@ const navServices: NavService[] = services.map((service) => ({
   summary: service.summary,
 }));
 navServices.push({
-  id: '06',
-  href: '/real-estate',
-  label: 'Real Estate',
-  summary: 'Property buying and selling and property investment consultancy.',
+  id: realEstate.id,
+  href: realEstate.href,
+  label: realEstate.navLabel,
+  summary: realEstate.summary,
 });
 
 /** Static bar shown while the route-aware navigation streams in on dynamic routes. */
@@ -23,10 +23,10 @@ function NavFallback() {
   return (
     <header className="nav" data-scrolled>
       <div className="nav-bar">
-        <Link href="/" className="nav-logo" aria-label="Rebuild Design and Realty — home">
+        <Link href="/" className="nav-logo" aria-label="Rebuild Design & Realty — home">
           <Image
             src="/brand/rebuild-logo.svg"
-            alt="Rebuild Design and Realty"
+            alt="Rebuild Design & Realty"
             width={666}
             height={227}
             unoptimized

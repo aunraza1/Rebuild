@@ -45,6 +45,7 @@ Decision: replace the WebGL villa with a photo-cinematic scroll story (framed fu
 ## Run 4 — 3D restored with a real house model (2026-12-11)
 
 User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep the 3D pattern with any real bungalow model.
+
 - `public/models/villa.glb`: "Modern Two-Story House", mint.gg free 3D models, CC0 1.0 (https://mint.gg/free-3d-models/modern-two-story-house). 1 mesh, textured, 1.5 MB. Its back face is plain, so camera keys stay on the front hemisphere.
 - `public/env/sky_1k.hdr`: Poly Haven kloofendal_38d_partly_cloudy, CC0 (image-based lighting).
 - `home-scene.ts` rewritten around the GLB: HDRI env, soft sun shadows, lawn plinth, inspection/maintenance markers anchored to the model bounds, overseas rings, golden-hour shift; villa-dusk photo is the fallback poster.
@@ -93,17 +94,20 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 - Verified: lint, typecheck, build; 13-page audit (images, alt, h1, links 200, no errors); home scroll 0–1 frames over 50 ms in headless Chrome.
 
 ## Run 10 — one-take film
+
 - Replaced the multi-clip film with a single continuous Flow shot (8s, 1280x720, 24fps): 192 WebP frames (17 MB); FILM_FRAME_COUNT=192.
 - Retimed captions: assembly 0.16–0.38, facade 0.42–0.72, interior 0.78–1.
 - lint, typecheck and build pass; a headless 1440px scroll shows every part and caption; no console errors and no overflow.
 
 ## Run 11 — mobile pass
+
 - Phone hero slimmed (heading and actions only, scrim at the bottom); hero and caption type reduced.
 - Fixed the mobile menu drawer, which was clipped to the header height by backdrop-filter.
 - Form fields at 16px (no iOS focus zoom); 44px journey links; small print raised to 11px.
 - Audit of 16 routes at 320/375/414/768: no horizontal overflow, no JS errors, images load at 750w on phones.
 
 ## Run 17 — logo, footer (2026-12-12)
+
 - Note: the working tree was reset to HEAD outside this session; Runs 13–16 are no longer on disk (staged copies remain as dangling git blobs). Owner has not yet said whether to recover them.
 - Logo: white background removed (colour-to-alpha) → `public/brand/rebuild-logo-dark.png`; white/orange variant `rebuild-logo-light.png` for the navy footer. Footer logo chip and the nav multiply blend removed.
 - Footer identical on all routes (the home-only rule hiding the statement band is gone), consultation button removed, compact sizing block at the end of globals.css. Footer height at 1432×692 ≈ 500px.
@@ -123,20 +127,24 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 - Run 30: phone number removed site-wide; offices (Bahria Town + DHA) with Google Maps links on contact page and footer; About team section + split CTA.
 
 ## Run 31 — Home corporate section system (stsginc.com as inspiration)
+
 - Home after the film: TrustStrip (factual counts from config) → HomeServices (6-card grid: photo, number, "What we do", 3 scope bullets) → marquee → HomeWhy (numbered 01–04 on navy) → Industries → Process → ClosingStatement → CtaPanel.
 - `// LABEL //` eyebrow (`.slash-eyebrow`). No invented stats, logos or testimonials.
 - Services page from Run 30: stacking cards, journey cards, CtaPanel. Secondary text links removed site-wide.
 - Checks: typecheck 0, lint 0 errors (1 pre-existing footer warning), 1432/390 screenshots, overflow 0.
 
 ## Run 32 — Home eye-catch pass
+
 - HomeServices → expanding full-photo panels (CSS hover/focus, vertical titles, chips, orange Explore); stacked on mobile.
 - ClosingStatement → full-bleed construction photo band with large white statement.
 - Checks: typecheck 0, lint 0 errors, 1432/390 overflow 0.
 
 ## Run 33 — Reverted Runs 31–32 on home (owner preferred previous version)
+
 - Home restored to the committed (HEAD) original: FilmHero, ServiceShowcase rows, HomeMotion, Process. Industries moved from Home to About ("Industries we have served", owner-confirmed). Services page keeps the stacking cards via new ServiceStack component.
 
 ## Run 34 — Leads database + admin portal
+
 - Drizzle ORM + postgres.js + Zod. Tables: leads, admins, admin_sessions (migration drizzle/0000, applied).
 - Public InquiryForm now saves to DB via server action (honeypot, server validation). No WhatsApp.
 - Public pages moved into src/app/(site) route group (URLs unchanged); /admin has its own chrome, noindex.
@@ -146,18 +154,22 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 - Blocker: the running dev server must be restarted after the route-group move before build/QA.
 
 ## Run 35 — Property listing submissions
+
 - /list-your-property (public form) → property_listings (pending). Admin /admin/listings approve/reject.
 - Approved listings show on /properties with type, purpose, size and RB reference only.
 - Initial admin account created. Login placeholders added. E2E verified in headless Chrome; test rows deleted. Build passes.
 
 ## Run 36 — Admin shell
+
 - Admin email corrected. Portal pages moved to src/app/admin/(portal) with sidebar (grouped nav from features/admin/shell/nav.ts) + sticky header (section title, account, sign out); off-canvas drawer under 960px.
 
 ## Run 37 — JSON APIs for all forms
+
 - Replaced Server Actions with Route Handlers: POST /api/inquiries, /api/listings, /api/admin/login, /api/admin/logout; PATCH /api/admin/leads/[id], /api/admin/listings/[id]. Consistent JSON + HTTP status; same-origin + JSON content-type required; session cookie path now "/".
 - Honeypot renamed (Chrome autofilled "company", silently dropping real submissions).
 
 ## Run 38 — Listing photos + admin review UX
+
 - Private Vercel Blob store "rebuild-listings" (prod/preview/dev). Optional owner photos (max 6, 5MB, JPG/PNG/WebP) via client upload + /api/listings/upload token route; served to admins only via /api/admin/listing-photo.
 - Migration 0002 adds property_listings.photos. Admin list: thumbnail, inline Approve/Reject, Review link. New listing detail screen (gallery, property/owner cards, timeline, public preview).
 
@@ -255,11 +267,13 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 - Smaller headings and padding on challenge and walkthrough (scoped to `.inspection-page`). CSS only; lint and build not rerun. Open: owner to decide whether to remove the challenge rows, which repeat the lens section.
 
 ## Run 56: section layout and related services
+
 - Owner keeps the "What usually goes wrong" section. Booking form stays unchanged.
 - Light sections are inset rounded panels with a gap (owner preferred this over all full width); the navy walkthrough and booking sections run edge to edge.
 - Related services (all service pages): plain list with small photos (owner's choice after trying cards, hover stage and magazine layout).
 
 ## Run 57: home hero and all inner pages
+
 - Home hero: original typography; bottom placement, line reveal, animated five-service rail on desktop. Area eyebrow removed. Scroll captions are white.
 - All inner pages: banner without breadcrumbs or eyebrow, orange italic closing words, content at the bottom (`src/styles/inner-pages.css`). Light sections are inset panels; navy ones are full width. Property detail facts now include purpose and type.
 - `components/shared/breadcrumbs.tsx` is no longer imported (kept).
@@ -267,6 +281,7 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 - Not visually checked: list-your-property, project detail, construction/management/facility pages, device touch, reduced motion, keyboard. Nothing committed.
 
 ## Run 58: card grids replaced
+
 - Owner does not want card grids on any inner page.
 - Service pages (inspection included): problems and solutions are one draggable comparison (`problem-solver.tsx`); benefits are ink-filling lines (`statement-list.tsx`); process is a drawn rail (`journey-rail.tsx`).
 - About: services list (`service-rows.tsx`), principles rail, audience lines. Services: journey rail. Contact: offices without boxes. Renovation and construction solutions reordered to match their problems.
@@ -276,6 +291,7 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 - Run 59: compact spacing and light list sections on all inner pages; owner removed the problem comparison from the inspection page only (the lens already covers it).
 
 ## Run 60: 3D scenes on service pages
+
 - Owner-supplied renders in `public/images/scenes/`. Construction: scroll builds the house; renovation: torch over before/after room; facility: floors light up on scroll (`services/components/scenes/`).
 - Management still uses the old comparison: `care-night` render is a different house from `care-day` and `care-issues` was not supplied. Both need regenerating from `care-day`.
 - Passed: typecheck, ESLint (1 existing warning), build; browser desktop all three, phone construction and renovation. Not viewed: facility on phone, reduced motion, keyboard.
@@ -332,3 +348,16 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 - Run 86 (2026-12-19): home service cards are tall, square-cornered, 3px gap. Card-only photo (construction) and crop focus (inspection, construction) in service-showcase.tsx; prettier, tsc, eslint src/features/home pass. Checked 1440 and 390 screenshots of the first cards; cards 5-6, arrows and swipe not checked.
 
 - Run 87 (2026-12-19): StoryScenes (home and renovation/construction/management pages) is now a growing chat panel beside a large scene, step bars under the picture; pointer tilt removed. prettier, tsc, eslint pass; home (1440, 390) and renovation (1440) screenshots, no horizontal overflow. Step-bar clicks, live animation and short viewports not checked.
+
+## Run 88: production polish audit (2026-12-25)
+
+- Removed unreachable components, unused CSS and starter SVGs; tightened wording; no layout change. Report: docs/audits/production-polish-report.md.
+- Open for the owner: sample listings, footer disclaimer against "Our work", rate limiting, unused film assets and dependencies.
+- Verified: lint, typecheck, build (dummy DATABASE_URL); computed-style comparison on 17 routes at 1440 and 390. Nothing committed.
+
+## Update 2026-12-25: sample listings and projects removed (owner approved)
+
+- Removed the 5 sample listings, 5 sample projects, both `[slug]` detail routes, their data modules and unused styles. Old sample URLs now return 404.
+- `/properties` shows approved owner listings or the empty state. Its filters now use the owner-listing options (sale/rent; plot, villa, apartment, commercial).
+- Verified locally: lint, typecheck, build, Prettier on src and scripts, `validate:seo`. Not verified: `/properties` with a real database, and no browser check.
+- Earlier mentions of sample entries in these documents describe the state before this change.

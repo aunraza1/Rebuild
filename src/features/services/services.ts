@@ -29,10 +29,12 @@ export type Service = {
   faqs: readonly Faq[];
   inquirySubject: string;
   cta: string;
+  /** Search title; the visible heading keeps the official `title`. */
+  metaTitle: string;
   metaDescription: string;
 };
 
-const quoteFaq: Faq = {
+export const quoteFaq: Faq = {
   question: 'How is pricing decided?',
   answer:
     'Every property and scope is different. We visit or review the details first and confirm a written quote before any work begins.',
@@ -139,8 +141,9 @@ export const services: readonly Service[] = [
     ],
     inquirySubject: 'a property inspection or assessment',
     cta: 'Book an inspection',
+    metaTitle: 'Property Inspection in Karachi',
     metaDescription:
-      'Pre-purchase property inspection, condition reports, renovation cost estimates and market valuation in Bahria Town Karachi.',
+      'Pre-purchase property inspection, condition reports, renovation cost estimates and market valuation. Offices in Bahria Town and DHA Karachi.',
   },
   {
     id: '02',
@@ -237,8 +240,9 @@ export const services: readonly Service[] = [
     ],
     inquirySubject: 'renovation, remodeling or interior work',
     cta: 'Discuss your renovation',
+    metaTitle: 'Home & Office Renovation, Karachi',
     metaDescription:
-      'Residential and commercial renovation, interior design, space planning, remodeling and furnishing in Bahria Town Karachi.',
+      'Residential and commercial renovation, interior design, space planning, remodeling and furnishing. Offices in Bahria Town and DHA Karachi.',
   },
   {
     id: '03',
@@ -329,8 +333,9 @@ export const services: readonly Service[] = [
     ],
     inquirySubject: 'construction or development',
     cta: 'Discuss your project',
+    metaTitle: 'Construction Company in Karachi',
     metaDescription:
-      'Residential and commercial construction, grey structure, civil and structural works and property extensions in Bahria Town Karachi.',
+      'Residential and commercial construction, grey structure, civil and structural works and property extensions. Offices in Bahria Town and DHA Karachi.',
   },
   {
     id: '04',
@@ -341,7 +346,7 @@ export const services: readonly Service[] = [
     headline: 'Miles away. Never out of touch.',
     summary: 'Overseas management, caretaking, maintenance, housekeeping and expense management.',
     intro:
-      'For owners abroad or simply busy, we look after the property: supervision, repairs, housekeeping and the bills that come with it, with updates you can rely on.',
+      'For owners who live abroad or cannot spare the time, we look after the property: supervision, repairs, housekeeping and bills, with photographs and notes after visits.',
     problems: [
       {
         title: 'No one on the ground',
@@ -413,8 +418,9 @@ export const services: readonly Service[] = [
     ],
     inquirySubject: 'property management',
     cta: 'Manage my property',
+    metaTitle: 'Property Management in Karachi',
     metaDescription:
-      'Overseas property management, caretaking, maintenance, housekeeping and expense management in Bahria Town Karachi.',
+      'Overseas property management, caretaking, maintenance, housekeeping and expense management. Offices in Bahria Town and DHA Karachi.',
   },
   {
     id: '05',
@@ -513,6 +519,7 @@ export const services: readonly Service[] = [
     ],
     inquirySubject: 'facility management',
     cta: 'Request a proposal',
+    metaTitle: 'Facility Management in Karachi',
     metaDescription:
       'Facility management in Karachi: manpower supply, housekeeping, building, electrical, plumbing and HVAC maintenance and site operations.',
   },
@@ -521,3 +528,11 @@ export const services: readonly Service[] = [
 export function getService(slug: string): Service | undefined {
   return services.find((service) => service.slug === slug);
 }
+
+/** Real Estate is listed beside the services but has its own page at `/real-estate`. */
+export const realEstate = {
+  id: '06',
+  href: '/real-estate',
+  navLabel: 'Real Estate',
+  summary: 'Property buying and selling and property investment consultancy.',
+} as const;

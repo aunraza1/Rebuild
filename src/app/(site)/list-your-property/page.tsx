@@ -3,19 +3,23 @@ import type { Metadata } from 'next';
 import { PageHero } from '@/components/shared/page-hero';
 import { photos } from '@/config/photos';
 import { ListingForm } from '@/features/listings/listing-form';
+import { pageMetadata } from '@/config/site';
 
-export const metadata: Metadata = {
-  title: 'Share Your Property',
+export const metadata: Metadata = pageMetadata({
+  title: 'Sell or Rent Out Your Property',
   description:
-    'Submit your plot, villa, apartment or commercial property in Bahria Town Karachi with Rebuild Design & Realty, who connect it with suitable buyers and tenants.',
-  alternates: { canonical: '/list-your-property' },
-};
+    'Submit your plot, villa, apartment or commercial property in Bahria Town Karachi. Our team reviews it and connects you with suitable buyers and tenants.',
+  path: '/list-your-property',
+});
 
 const STEPS = [
   ['Submit the details', 'Share the property type, size, location and your contact details.'],
   ['We review it', 'Our team contacts you to verify the property and agree what you want.'],
   ['We connect you with clients', 'We introduce it to buyers or tenants whose requirements fit.'],
-  ['Your details stay private', 'Enquiries come to our team first, so your details stay with us.'],
+  [
+    'Your details stay private',
+    'Inquiries come to our team first, and your contact details are not published.',
+  ],
 ] as const;
 
 export default function ListYourPropertyPage() {
@@ -30,6 +34,7 @@ export default function ListYourPropertyPage() {
         <div className="inquiry-layout inquiry-layout--light">
           <JourneyRail
             vertical
+            heading="What happens after you submit"
             steps={STEPS.map(([title, description]) => ({ title, description }))}
           />
           <ListingForm />

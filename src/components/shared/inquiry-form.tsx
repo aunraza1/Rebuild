@@ -60,6 +60,8 @@ export function InquiryForm({
     <form
       ref={formRef}
       className="inquiry-form"
+      // A submit before hydration must not put personal details in the URL.
+      method="post"
       onSubmit={onSubmit}
       noValidate
       aria-labelledby={`${id}-title`}

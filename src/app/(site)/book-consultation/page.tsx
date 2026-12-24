@@ -3,14 +3,15 @@ import type { Metadata } from 'next';
 import { PageHero } from '@/components/shared/page-hero';
 import { photos } from '@/config/photos';
 import { InquiryForm } from '@/components/shared/inquiry-form';
-import { services } from '@/features/services/services';
+import { realEstate, services } from '@/features/services/services';
+import { pageMetadata } from '@/config/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Book a Consultation',
   description:
-    'Request a consultation with Rebuild Design & Realty about your property in Bahria Town Karachi.',
-  alternates: { canonical: '/book-consultation' },
-};
+    'Request a consultation about your property with Rebuild Design & Realty, with offices in Bahria Town and DHA Karachi.',
+  path: '/book-consultation',
+});
 
 const STEPS = [
   ['Send your request', 'Choose the service and share your property details.'],
@@ -25,12 +26,13 @@ export default function BookConsultationPage() {
       <PageHero
         image={photos.renovationLivingKitchen}
         title="Book a consultation."
-        lead="Tell us about your property and what you are planning. We confirm every request personally — there is no online calendar booking."
+        lead="Tell us about your property and what you are planning. We reply to agree a time with you; nothing is booked automatically."
       />
       <section className="band" aria-label="Consultation request">
         <div className="inquiry-layout inquiry-layout--light">
           <JourneyRail
             vertical
+            heading="How a consultation works"
             steps={STEPS.map(([title, description]) => ({ title, description }))}
           />
           <InquiryForm
@@ -42,7 +44,7 @@ export default function BookConsultationPage() {
                 label: 'Service',
                 options: [
                   ...services.map((service) => service.navLabel),
-                  'Real Estate',
+                  realEstate.navLabel,
                   'Several services',
                 ],
               },
