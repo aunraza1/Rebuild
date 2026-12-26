@@ -5,6 +5,8 @@ import { upload } from '@vercel/blob/client';
 import { useId, useState } from 'react';
 import { LISTING_PURPOSES, LISTING_TYPES, SIZE_UNITS } from '@/lib/server/db/schema';
 import { trackLead } from '@/lib/analytics';
+import { FormToast } from '@/components/shared/toast';
+import { useHydrated } from '@/hooks/use-hydrated';
 import { useJsonForm } from '@/hooks/use-json-form';
 import { LISTING_PURPOSE_LABELS, LISTING_TYPE_LABELS, SIZE_UNIT_LABELS } from './labels';
 import type { ListingField } from './schema';
@@ -34,6 +36,7 @@ async function uploadPhotos(photos: readonly PickedPhoto[]): Promise<string[]> {
 /** Public "list your property" form. Saved for review; nothing is published automatically. */
 export function ListingForm() {
   const id = useId();
+  const hydrated = useHydrated();
   const [photos, setPhotos] = useState<PickedPhoto[]>([]);
   const { formRef, state, pending, errors, onSubmit } = useJsonForm(
     '/api/listings',
@@ -170,16 +173,14 @@ export function ListingForm() {
         </label>
         <PhotoPicker photos={photos} onChange={setPhotos} error={errors.photos} />
       </div>
-      <button className="button button--primary" type="submit" disabled={pending}>
+      <button className="button button--primary" type="submit" disabled={pending || !hydrated}>
         {pending ? (photos.length ? 'Uploading…' : 'Sending…') : 'Submit property'}{' '}
         <span aria-hidden="true">→</span>
       </button>
-      <p className="form-note" role="status">
-        {state.status === 'success'
-          ? 'Thank you. Your property has been submitted for review. Our team will contact you before anything is published.'
-          : null}
-        {state.status === 'error' ? state.message : null}
-      </p>
+      <FormToast
+        state={state}
+        success="Thank you. Your property has been submitted for review. Our team will contact you before anything is published."
+      />
     </form>
   );
 }

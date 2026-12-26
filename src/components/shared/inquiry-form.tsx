@@ -3,6 +3,8 @@
 import { HONEYPOT_FIELD } from '@/features/leads/honeypot';
 import { useId } from 'react';
 import { trackLead } from '@/lib/analytics';
+import { FormToast } from '@/components/shared/toast';
+import { useHydrated } from '@/hooks/use-hydrated';
 import { useJsonForm } from '@/hooks/use-json-form';
 import type { InquiryField } from '@/features/leads/schema';
 
@@ -28,6 +30,7 @@ export function InquiryForm({
   locationPlaceholder = 'e.g. Precinct 10, Bahria Town',
 }: Props) {
   const id = useId();
+  const hydrated = useHydrated();
   const toBody = (values: Record<string, string>) => {
     const details: Record<string, string> = {};
     for (const [key, value] of Object.entries(values)) {
@@ -116,15 +119,13 @@ export function InquiryForm({
           {error('message')}
         </label>
       </div>
-      <button className="button button--primary" type="submit" disabled={pending}>
+      <button className="button button--primary" type="submit" disabled={pending || !hydrated}>
         {pending ? 'Sending…' : submitLabel} <span aria-hidden="true">→</span>
       </button>
-      <p className="form-note" role="status">
-        {state.status === 'success'
-          ? 'Thank you. Your inquiry has been received and our team will contact you shortly.'
-          : null}
-        {state.status === 'error' ? state.message : null}
-      </p>
+      <FormToast
+        state={state}
+        success="Thank you. Your inquiry has been received and our team will contact you shortly."
+      />
     </form>
   );
 }

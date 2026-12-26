@@ -7,6 +7,7 @@ import { requireAdmin } from '@/lib/server/auth/session';
 import { LEAD_STATUSES } from '@/lib/server/db/schema';
 import { getLead } from '@/features/leads/service';
 import { formatDate, STATUS_LABELS } from '@/features/leads/labels';
+import { DeleteLeadButton } from '@/features/admin/shell/delete-lead-button';
 import { LeadStatusForm } from '@/features/admin/shell/status-controls';
 
 export const metadata: Metadata = { title: 'Lead' };
@@ -50,15 +51,18 @@ async function LeadDetail({ params }: { params: PageProps<'/admin/leads/[id]'>['
               {STATUS_LABELS[lead.status]}
             </span>
           </div>
-          <LeadStatusForm
-            key={lead.status}
-            id={lead.id}
-            current={lead.status}
-            options={LEAD_STATUSES.map((status) => ({
-              value: status,
-              label: STATUS_LABELS[status],
-            }))}
-          />
+          <div className="admin-head-actions">
+            <LeadStatusForm
+              key={lead.status}
+              id={lead.id}
+              current={lead.status}
+              options={LEAD_STATUSES.map((status) => ({
+                value: status,
+                label: STATUS_LABELS[status],
+              }))}
+            />
+            <DeleteLeadButton id={lead.id} name={lead.name} redirectTo="/admin/leads" />
+          </div>
         </div>
 
         <div className="admin-detail-grid">

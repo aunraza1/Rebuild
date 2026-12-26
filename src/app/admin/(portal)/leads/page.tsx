@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { DeleteLeadButton } from '@/features/admin/shell/delete-lead-button';
 import { FilterView } from '@/features/admin/shell/filter-view';
 import { requireAdmin } from '@/lib/server/auth/session';
 import { LEAD_STATUSES } from '@/lib/server/db/schema';
@@ -112,6 +113,9 @@ async function Leads({
                     <th scope="col">Inquiry</th>
                     <th scope="col">Location</th>
                     <th scope="col">Status</th>
+                    <th scope="col">
+                      <span className="sr-only">Actions</span>
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -128,6 +132,9 @@ async function Leads({
                         <span className="admin-status" data-status={lead.status}>
                           {STATUS_LABELS[lead.status]}
                         </span>
+                      </td>
+                      <td>
+                        <DeleteLeadButton id={lead.id} name={lead.name} />
                       </td>
                     </tr>
                   ))}

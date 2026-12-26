@@ -5,7 +5,7 @@ export type ApiResult<T = object> =
 export async function sendJson<T = object>(
   url: string,
   body: unknown,
-  method: 'POST' | 'PATCH' = 'POST',
+  method: 'POST' | 'PATCH' | 'DELETE' = 'POST',
 ): Promise<ApiResult<T>> {
   try {
     const response = await fetch(url, {

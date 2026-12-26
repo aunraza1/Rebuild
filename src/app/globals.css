@@ -3548,3 +3548,38 @@ body:has(.service-hero) .nav:not([data-scrolled]) .nav-cta {
   font-size: 16px;
   line-height: 1.5;
 }
+
+/* Admin: permanent lead deletion. */
+.admin-delete {
+  border-color: #c0362c;
+  color: #a62b22;
+}
+.admin-confirm {
+  width: min(420px, calc(100vw - 32px));
+  margin: auto;
+  padding: 24px;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px #0b143059;
+  white-space: normal;
+}
+.admin-confirm::backdrop {
+  background: #0b143099;
+}
+.admin-confirm h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+.admin-confirm div {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.admin-head-actions {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}

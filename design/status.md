@@ -383,3 +383,8 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 ## Run 93: wording (owner request)
 
 - Public copy says "Powered by NK Enterprises" instead of "subsidiary of". Structured data parentOrganization unchanged.
+
+## Run 94: form toasts and lead deletion (owner request)
+
+- Toasts for inquiry and listing forms; submit disabled until hydrated (prevents native reload). Admin can permanently delete a lead (list and detail, confirm dialog, DELETE /api/admin/leads/[id]).
+- Verified: lint, typecheck, build, toasts in headless Chrome with a simulated API, DELETE returns 401 signed out. Not tested: a real deletion or the admin screens (no local database).

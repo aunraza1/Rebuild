@@ -80,3 +80,9 @@ export async function setLeadStatus(id: string, status: LeadStatus): Promise<voi
 export async function exportLeads(filters: Omit<LeadFilters, 'page'>) {
   return db.select().from(leads).where(where(filters)).orderBy(desc(leads.createdAt)).limit(10000);
 }
+
+/** Permanent removal. Returns false when no lead had that id. */
+export async function deleteLead(id: string): Promise<boolean> {
+  const removed = await db.delete(leads).where(eq(leads.id, id)).returning({ id: leads.id });
+  return removed.length > 0;
+}
