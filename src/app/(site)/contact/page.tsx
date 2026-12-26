@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { JourneyRail } from '@/components/shared/journey-rail';
 import { ServiceIndex } from '@/components/shared/service-index';
 import { PageHero } from '@/components/shared/page-hero';
@@ -49,6 +50,7 @@ export default function ContactPage() {
     <main id="main">
       <PageHero
         image={photos.renovationLivingKitchen}
+        kicker="Contact our Karachi offices"
         title="Let’s talk about your property."
         lead="Visit one of our offices or send the details below. We discuss the scope first and arrange a visit where needed."
       />
@@ -61,6 +63,9 @@ export default function ContactPage() {
               </span>
               <h2>{office.name}</h2>
               <address>{office.address}</address>
+              <Link className="contact-ways-link" href={`/locations/${office.slug}`}>
+                Services in {office.area} <span aria-hidden="true">→</span>
+              </Link>
               <a
                 className="contact-ways-link"
                 href={office.mapUrl}

@@ -17,6 +17,8 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  // Search Console HTML-tag verification; omitted when the variable is unset.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   title: { default: siteName, template: `%s | ${siteName}` },
   description:
     'Property inspection, renovation, construction, property and facility management and real estate from offices in Bahria Town and DHA Karachi.',

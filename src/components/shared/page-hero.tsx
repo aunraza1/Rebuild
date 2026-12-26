@@ -4,6 +4,8 @@ import { HeroTitle } from '@/components/shared/hero-title';
 
 type Props = {
   title: ReactNode;
+  /** Descriptive line that opens the H1 above a creative title. */
+  kicker?: string;
   lead: string;
   variant?: 'light' | 'navy';
   /** Full-bleed cinematic backdrop; switches the hero to light-on-dark type. */
@@ -12,17 +14,26 @@ type Props = {
   aside?: ReactNode;
 };
 
-export function PageHero({ title, lead, variant = 'light', image, children, aside }: Props) {
+export function PageHero({
+  title,
+  kicker,
+  lead,
+  variant = 'light',
+  image,
+  children,
+  aside,
+}: Props) {
   return (
     <section className="page-hero" data-variant={image ? 'cinema' : variant}>
       {image && (
         <div className="cinema-backdrop" aria-hidden="true">
-          <Image src={image.src} alt="" fill priority sizes="100vw" />
+          <Image src={image.src} alt="" fill preload fetchPriority="high" sizes="100vw" />
         </div>
       )}
       <div className="page-hero-inner">
         <div>
           <h1>
+            {kicker && <span className="hero-kicker">{kicker}</span>}{' '}
             {typeof title === 'string' ? (
               <HeroTitle text={title} />
             ) : (

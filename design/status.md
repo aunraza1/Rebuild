@@ -361,3 +361,8 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 - `/properties` shows approved owner listings or the empty state. Its filters now use the owner-listing options (sale/rent; plot, villa, apartment, commercial).
 - Verified locally: lint, typecheck, build, Prettier on src and scripts, `validate:seo`. Not verified: `/properties` with a real database, and no browser check.
 - Earlier mentions of sample entries in these documents describe the state before this change.
+
+## Run 89: SEO second pass (2026-12-26)
+
+- Descriptive first line inside hero H1s; new `/locations/[slug]` office pages; FAQs, metadata, sitemap lastmod, GA4 hook (off without ID); construction scene layout shift fixed. Report: docs/seo/implementation-report.md.
+- Verified: prettier, lint, typecheck, build (dummy DATABASE_URL), validate:seo, headless 390 and 1432. Not committed; real devices not checked.

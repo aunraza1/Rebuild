@@ -140,6 +140,7 @@ export function FilmHero() {
 
         <div className="film-intro">
           <h1 id="home-title">
+            <span className="hero-kicker">Property services in Karachi</span>{' '}
             <span className="hero-line">Your property,</span>{' '}
             <em className="accent hero-line">in one capable team.</em>
           </h1>

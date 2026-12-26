@@ -47,6 +47,7 @@ export default function RealEstatePage() {
     <main id="main">
       <PageHero
         image={photos.realEstateAerialCommunity}
+        kicker="Real estate services in Karachi"
         title={
           <>
             The right property.

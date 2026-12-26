@@ -7,7 +7,12 @@
 
 export type Signature = 'renovation' | 'inspection' | 'construction' | 'management' | 'facility';
 
-export type Faq = { question: string; answer: string };
+export type Faq = {
+  question: string;
+  answer: string;
+  /** Follow-on page for this answer, shown as a link under it. */
+  link?: { href: string; label: string };
+};
 export type Step = { title: string; description: string };
 export type Point = { title: string; description: string };
 
@@ -17,6 +22,8 @@ export type Service = {
   signature: Signature;
   navLabel: string;
   title: string;
+  /** Descriptive line that opens the visible H1, above the creative `headline`. */
+  heading: string;
   headline: string;
   summary: string;
   intro: string;
@@ -47,6 +54,7 @@ export const services: readonly Service[] = [
     signature: 'inspection',
     navLabel: 'Inspection & Assessment',
     title: 'Property Inspection & Assessment',
+    heading: 'Property inspection in Karachi',
     headline: 'Know before you own.',
     summary:
       'Pre-purchase inspection, condition reports, renovation estimates and market valuation.',
@@ -137,6 +145,12 @@ export const services: readonly Service[] = [
         answer:
           'Yes. Once access is arranged we carry out the visit and share the report with you remotely.',
       },
+      {
+        question: 'Do you check for seepage and leakage?',
+        answer:
+          'Yes. The property condition report identifies seepage, leakage, structural issues and other defects we find during the inspection.',
+        link: { href: '/services/renovation', label: 'Plan the repairs with our renovation team' },
+      },
       quoteFaq,
     ],
     inquirySubject: 'a property inspection or assessment',
@@ -151,6 +165,7 @@ export const services: readonly Service[] = [
     signature: 'renovation',
     navLabel: 'Renovation & Interiors',
     title: 'Renovation, Remodeling & Interior Solutions',
+    heading: 'Home renovation & interior design in Karachi',
     headline: 'Reimagine. Redesign. Rebuild.',
     summary: 'Residential and commercial renovation, interior design, remodeling and furnishing.',
     intro:
@@ -236,13 +251,25 @@ export const services: readonly Service[] = [
         question: 'Can you handle furnishing as well as construction work?',
         answer: 'Yes. Finishing and furnishing can be included in the same scope.',
       },
+      {
+        question: 'Do you renovate kitchens and bathrooms?',
+        answer:
+          'Yes. Kitchens, bathrooms, flooring, facades and structural layout changes are part of interior and exterior remodeling.',
+        link: { href: '/projects?space=kitchen', label: 'See photographs of kitchen work' },
+      },
+      {
+        question: 'Can the property be assessed before the renovation is planned?',
+        answer:
+          'Yes. Hidden defects can be assessed first, so repairs are part of the scope and quote.',
+        link: { href: '/services/property-inspection', label: 'About property inspection' },
+      },
       quoteFaq,
     ],
     inquirySubject: 'renovation, remodeling or interior work',
     cta: 'Discuss your renovation',
-    metaTitle: 'Home & Office Renovation, Karachi',
+    metaTitle: 'Home Renovation & Interiors in Karachi',
     metaDescription:
-      'Residential and commercial renovation, interior design, space planning, remodeling and furnishing. Offices in Bahria Town and DHA Karachi.',
+      'Home and office renovation, interior design, kitchen and bathroom remodeling and furnishing. Offices in Bahria Town and DHA Karachi.',
   },
   {
     id: '03',
@@ -250,6 +277,7 @@ export const services: readonly Service[] = [
     signature: 'construction',
     navLabel: 'Construction & Development',
     title: 'Construction & Development',
+    heading: 'Construction company in Karachi',
     headline: 'Built right from the ground up.',
     summary: 'Residential and commercial construction, grey structure, civil works and extensions.',
     intro:
@@ -329,6 +357,15 @@ export const services: readonly Service[] = [
         question: 'Can you extend an existing property?',
         answer: 'Yes. Extensions and additional development are part of this service.',
       },
+      {
+        question: 'Can I follow the work if I live abroad?',
+        answer:
+          'Yes. Work is supervised on site and progress is shared with you, whether you are in Karachi or abroad.',
+        link: {
+          href: '/services/property-management',
+          label: 'Looking after the property once it is built',
+        },
+      },
       quoteFaq,
     ],
     inquirySubject: 'construction or development',
@@ -343,6 +380,7 @@ export const services: readonly Service[] = [
     signature: 'management',
     navLabel: 'Property Management',
     title: 'Property Management',
+    heading: 'Overseas property management in Karachi',
     headline: 'Miles away. Never out of touch.',
     summary: 'Overseas management, caretaking, maintenance, housekeeping and expense management.',
     intro:
@@ -414,13 +452,27 @@ export const services: readonly Service[] = [
         question: 'Do you need my approval before repairs?',
         answer: 'Yes. Repairs are quoted and approved by you before work begins.',
       },
+      {
+        question: 'Do you handle home maintenance and repairs?',
+        answer:
+          'Yes. Electrical, plumbing, AC, paint and general repairs are part of property maintenance.',
+      },
+      {
+        question: 'Can overseas Pakistanis arrange this without visiting Karachi?',
+        answer:
+          'Tell us the location and how the property can be accessed. We agree visit frequency, services and reporting with you before care begins.',
+        link: {
+          href: '/services/property-inspection',
+          label: 'Start with a condition report of the property',
+        },
+      },
       quoteFaq,
     ],
     inquirySubject: 'property management',
     cta: 'Manage my property',
-    metaTitle: 'Property Management in Karachi',
+    metaTitle: 'Overseas Property Management, Karachi',
     metaDescription:
-      'Overseas property management, caretaking, maintenance, housekeeping and expense management. Offices in Bahria Town and DHA Karachi.',
+      'Property management for overseas Pakistanis: caretaking, home maintenance and repairs, housekeeping and bills. Offices in Bahria Town and DHA Karachi.',
   },
   {
     id: '05',
@@ -428,6 +480,7 @@ export const services: readonly Service[] = [
     signature: 'facility',
     navLabel: 'Facility Management',
     title: 'Facility Management',
+    heading: 'Facility management in Karachi',
     headline: 'Facilities that keep running.',
     summary: 'Manpower, housekeeping, building maintenance and site operations for organizations.',
     intro:

@@ -1,8 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { offices } from '@/config/contact';
 import { services } from '@/features/services/services';
 
 const slugs: Record<string, ReadonlySet<string>> = {
   services: new Set(services.map((service) => service.slug)),
+  locations: new Set(offices.map((office) => office.slug)),
 };
 
 /**
@@ -16,5 +18,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/services/:slug'],
+  matcher: ['/services/:slug', '/locations/:slug'],
 };

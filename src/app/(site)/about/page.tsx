@@ -10,7 +10,7 @@ import { StatementList } from '@/components/shared/statement-list';
 import { realEstate, services } from '@/features/services/services';
 import { CtaPanel } from '@/components/shared/cta-panel';
 import { TeamGrid } from '@/features/team/team-grid';
-import { pageMetadata } from '@/config/site';
+import { pageMetadata, siteName } from '@/config/site';
 
 export const metadata: Metadata = pageMetadata({
   title: 'About Us',
@@ -65,6 +65,7 @@ export default function AboutPage() {
     <main id="main" className="about-page">
       <PageHero
         image={photos.modernVillaPool}
+        kicker={`About ${siteName}`}
         title={
           <>
             Beyond property.

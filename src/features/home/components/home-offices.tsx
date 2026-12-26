@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { offices, parentCompany } from '@/config/contact';
 import { ServiceIcon } from '@/features/services/components/service-icon';
 
@@ -20,6 +21,9 @@ export function HomeOffices() {
             </span>
             <h3>{office.name}</h3>
             <address>{office.address}</address>
+            <Link className="contact-ways-link" href={`/locations/${office.slug}`}>
+              Services in {office.area} <span aria-hidden="true">→</span>
+            </Link>
             <a
               className="contact-ways-link"
               href={office.mapUrl}

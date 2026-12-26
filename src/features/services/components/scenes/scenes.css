@@ -98,13 +98,20 @@
 .scene-layer[data-finished] img {
   transform: translateY(3.9%) scale(0.957);
 }
+/* Full-height carrier moved with `translate`, so the scan line causes no layout shift. */
 .scene-scan {
   position: absolute;
-  inset-inline: 8%;
+  inset: 0 8%;
+  pointer-events: none;
+  opacity: 0;
+}
+.scene-scan::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--orange) 20% 80%, transparent);
   box-shadow: 0 0 18px 3px color-mix(in srgb, var(--orange) 50%, transparent);
-  opacity: 0;
 }
 .scene-light {
   opacity: 0;
@@ -159,6 +166,10 @@
   }
   .scene-steps {
     display: grid;
+  }
+  /* Same height for every step, so the picture above does not jump. */
+  .scene-steps p {
+    min-height: 3lh;
   }
   .scene-steps li:not([data-active]) {
     display: none;

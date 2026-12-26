@@ -244,3 +244,36 @@
 #main#main > section.process-band:nth-of-type(n) {
   background: var(--white);
 }
+
+/* Descriptive first line of a hero H1. Sits above the creative headline. */
+h1 .hero-kicker,
+:is(.page-hero, .service-hero):is(.page-hero, .service-hero) h1 .hero-kicker {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: clamp(13px, 1.25vw, 17px);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.faq-list details p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Office block on a location page: plain text, no card. */
+.office-detail address {
+  max-width: 46ch;
+  font-style: normal;
+}
+.office-detail p {
+  margin-top: 16px;
+}
+.office-detail p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

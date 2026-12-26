@@ -4,7 +4,7 @@
  */
 const base = new URL(process.argv[2] ?? 'http://localhost:3000').origin;
 const SITE = 'https://www.rebuildgroup.net';
-const SECTIONS = ['services', 'projects', 'properties'];
+const SECTIONS = ['services', 'locations', 'projects', 'properties'];
 
 /** JSON-LD types each page must carry, with the minimum count of each. */
 const SITE_JSON_LD = { Organization: 1, WebSite: 1, LocalBusiness: 2 };

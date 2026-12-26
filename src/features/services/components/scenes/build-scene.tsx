@@ -46,7 +46,7 @@ export function BuildScene() {
     });
     if (line.current) {
       line.current.style.opacity = scan === null ? '0' : '1';
-      if (scan !== null) line.current.style.top = `${scan}%`;
+      if (scan !== null) line.current.style.translate = `0 ${scan}%`;
     }
     return current;
   }, []);

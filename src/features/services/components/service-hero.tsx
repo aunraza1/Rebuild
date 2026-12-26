@@ -15,10 +15,11 @@ export function ServiceHero({ service }: { service: Service }) {
   return (
     <section className="service-hero" data-variant="cinema">
       <div className="cinema-backdrop" aria-hidden="true">
-        <Image src={backdrop.src} alt="" fill priority sizes="100vw" />
+        <Image src={backdrop.src} alt="" fill preload fetchPriority="high" sizes="100vw" />
       </div>
       <div className="service-hero-inner">
         <h1>
+          <span className="hero-kicker">{service.heading}</span>{' '}
           <HeroTitle text={service.headline} />
         </h1>
         <div className="hero-foot">

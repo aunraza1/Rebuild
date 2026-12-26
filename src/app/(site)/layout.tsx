@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
+import { Analytics } from '@/components/shared/analytics';
 import { JsonLd } from '@/components/shared/json-ld';
 import { ScrollReveal } from '@/components/shared/scroll-reveal';
 import { offices, parentCompany } from '@/config/contact';
@@ -30,7 +31,7 @@ const siteData = {
       '@type': 'LocalBusiness',
       '@id': `${siteUrl}/#${office.id}`,
       name: `${siteName}, ${office.name}`,
-      url: `${siteUrl}/contact`,
+      url: `${siteUrl}/locations/${office.slug}`,
       image: `${siteUrl}/brand/og-image.jpg`,
       parentOrganization: { '@id': organizationId },
       address: {
@@ -49,6 +50,7 @@ export default function SiteLayout({ children }: LayoutProps<'/'>) {
   return (
     <>
       <JsonLd data={siteData} />
+      <Analytics />
       <SiteHeader />
       {children}
       <SiteFooter />

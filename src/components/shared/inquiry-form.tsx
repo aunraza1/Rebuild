@@ -2,6 +2,7 @@
 
 import { HONEYPOT_FIELD } from '@/features/leads/honeypot';
 import { useId } from 'react';
+import { trackLead } from '@/lib/analytics';
 import { useJsonForm } from '@/hooks/use-json-form';
 import type { InquiryField } from '@/features/leads/schema';
 
@@ -14,6 +15,7 @@ type Props = {
   selects?: readonly SelectField[];
   messageLabel?: string;
   submitLabel?: string;
+  locationPlaceholder?: string;
 };
 
 /** Inquiry form: validated and stored on the server, then shown in the admin portal. */
@@ -23,9 +25,10 @@ export function InquiryForm({
   selects = [],
   messageLabel = 'Tell us what you need',
   submitLabel = 'Submit',
+  locationPlaceholder = 'e.g. Precinct 10, Bahria Town',
 }: Props) {
   const id = useId();
-  const { formRef, state, pending, errors, onSubmit } = useJsonForm('/api/inquiries', (values) => {
+  const toBody = (values: Record<string, string>) => {
     const details: Record<string, string> = {};
     for (const [key, value] of Object.entries(values)) {
       if (key.startsWith('detail:')) details[key.slice(7)] = value;
@@ -41,7 +44,10 @@ export function InquiryForm({
       sourcePath: window.location.pathname,
       details,
     };
-  });
+  };
+  const { formRef, state, pending, errors, onSubmit } = useJsonForm('/api/inquiries', toBody, () =>
+    trackLead(subject === 'booking a consultation' ? 'consultation' : 'property_inquiry'),
+  );
 
   const field = (name: InquiryField) => ({
     id: `${id}-${name}`,
@@ -87,11 +93,7 @@ export function InquiryForm({
         </label>
         <label className="field">
           <span>Property location</span>
-          <input
-            id={`${id}-location`}
-            name="location"
-            placeholder="e.g. Precinct 10, Bahria Town"
-          />
+          <input id={`${id}-location`} name="location" placeholder={locationPlaceholder} />
         </label>
         <label className="field">
           <span>Preferred date</span>

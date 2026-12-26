@@ -1,4 +1,60 @@
-# SEO implementation report (final)
+# SEO implementation report
+
+## 2026-12-26 pass
+
+Status: in the working tree. **Not committed or deployed.** Baseline: `baseline-audit.md`.
+
+### Changed
+
+| Area | Change |
+| --- | --- |
+| Headings | Home, five services, about, contact and real estate H1s now open with a descriptive line; the slogan stays beneath it in the same H1 |
+| Titles, descriptions | Management targets overseas owners; renovation mentions interiors, kitchens and bathrooms |
+| FAQs | New questions on inspection, renovation, construction and management, built from the service list, some with a contextual link |
+| Office pages | `/locations/bahria-town-karachi`, `/locations/dha-karachi`, each with its own services, preparation list, form and FAQ |
+| Internal links | Footer, contact, home and about offices link to the office pages |
+| Structured data | Each office `LocalBusiness` `url` now points to its page |
+| Sitemap, 404 | 14 URLs, `lastmod` on the 11 whose content changed; unknown office slugs return 404 |
+| Disclaimer | Footer now limits "illustrative" to stock photography, the film and 3D visuals |
+| Analytics | GA4 `generate_lead`, off until an ID is set; Search Console tag from an env variable |
+| Performance | Hero images use `preload` with high fetch priority; construction scan line and step text no longer shift the layout |
+
+Visible design change: the small uppercase line above each hero headline.
+
+Not added: BreadcrumbList (no visible breadcrumbs; removed by design), FAQ rich-result markup, ratings, prices, hours, phone.
+
+### Verification (local production build, dummy database)
+
+- Prettier (`src`, `scripts`), ESLint, typecheck, build: pass. No unit test suite exists.
+- `validate:seo`: pass, 14 pages, 139 images.
+- Headless Chrome at 390 and 1432 px on 11 pages: one H1, no horizontal overflow, hero CTA above the fold where the page has one.
+- Consultation submit, answered inside the browser so nothing was stored: `generate_lead` fired once.
+
+### Lab performance, local build before and after
+
+| Page | Mobile LCP | Mobile CLS | Desktop CLS |
+| --- | --- | --- | --- |
+| `/` | 3.6 s to 3.6 s | 0.012 to 0.014 | 0.057 to 0.057 |
+| construction | 1.2 s to 1.2 s | 0.079 to 0.004 | 0.069 to 0.006 |
+| facility-management | 2.9 s to 2.9 s | 0.016 to 0.015 | 0.005 to 0.005 |
+| other services, real estate | 1.1-1.2 s, about unchanged | under 0.02 | under 0.01 |
+
+The priority change produced **no measurable LCP gain**. Local and production numbers are not comparable (no CDN locally). Mobile LCP on facility management (and on the home page locally, 2.0 s live) is above or near target and needs a PageSpeed run after deploy.
+
+Trade-off not taken: the home film transfers about 10 MB in the first nine seconds on desktop. Loading fewer frames would reduce it but can make scrolling rougher; that is your call.
+
+### Unresolved
+
+- Indexing: needs Search Console.
+- Client permission to show the "street" restaurant and other work photos.
+- Both offices are presented as open to visitors; confirm.
+- `/projects` says Rebuild worked on all its photographs; confirm.
+- `/properties` has no internal link and stays `noindex` until a listing exists.
+- Not tested: real database, real GA4 property, real devices, keyboard, Rich Results Test.
+
+Manual actions: `search-console-setup.md`, `owner-action-checklist.md`.
+
+## Earlier pass, 2026-12-25 (now committed and live)
 
 Dated 2026-12-25. Site: https://www.rebuildgroup.net. Status: implemented in the working tree; **not committed or deployed**.
 

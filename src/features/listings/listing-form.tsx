@@ -4,6 +4,7 @@ import { HONEYPOT_FIELD } from '@/features/leads/honeypot';
 import { upload } from '@vercel/blob/client';
 import { useId, useState } from 'react';
 import { LISTING_PURPOSES, LISTING_TYPES, SIZE_UNITS } from '@/lib/server/db/schema';
+import { trackLead } from '@/lib/analytics';
 import { useJsonForm } from '@/hooks/use-json-form';
 import { LISTING_PURPOSE_LABELS, LISTING_TYPE_LABELS, SIZE_UNIT_LABELS } from './labels';
 import type { ListingField } from './schema';
@@ -40,6 +41,7 @@ export function ListingForm() {
     () => {
       photos.forEach((photo) => URL.revokeObjectURL(photo.preview));
       setPhotos([]);
+      trackLead('property_listing');
     },
   );
 

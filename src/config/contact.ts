@@ -4,6 +4,10 @@ export const parentCompany = 'NK Enterprises';
 
 export type Office = {
   id: string;
+  /** Path segment of the office page under `/locations`. */
+  slug: string;
+  /** Short locality name used in links and headings. */
+  area: string;
   name: string;
   /** Street part of `address`, for structured data. */
   street: string;
@@ -18,6 +22,8 @@ const mapsSearch = (query: string) =>
 export const offices: readonly Office[] = [
   {
     id: 'office-bahria-town',
+    slug: 'bahria-town-karachi',
+    area: 'Bahria Town Karachi',
     name: 'Bahria Town Karachi Office',
     street:
       'Office No. 403, 4th Floor, Plot No. 239-B, Commercial Lane No. 12, Midway-B Commercial, Bahria Town',
@@ -27,6 +33,8 @@ export const offices: readonly Office[] = [
   },
   {
     id: 'office-dha',
+    slug: 'dha-karachi',
+    area: 'DHA Karachi',
     name: 'DHA Karachi Office',
     street: 'Plot No. 6-C, Nishat Commercial, Lane No. 7, Phase VI, DHA',
     address: 'Plot No. 6-C, Nishat Commercial, Lane No. 7, Phase VI, DHA, Karachi, Pakistan.',
