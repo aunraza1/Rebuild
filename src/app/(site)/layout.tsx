@@ -4,7 +4,7 @@ import { SiteFooter } from '@/components/layout/site-footer';
 import { Analytics } from '@/components/shared/analytics';
 import { JsonLd } from '@/components/shared/json-ld';
 import { ScrollReveal } from '@/components/shared/scroll-reveal';
-import { offices, parentCompany } from '@/config/contact';
+import { contactEmail, offices, parentCompany } from '@/config/contact';
 import { organizationId, siteName, siteUrl } from '@/config/site';
 import '@/styles/inner-pages.css';
 
@@ -17,6 +17,7 @@ const siteData = {
       '@id': organizationId,
       name: siteName,
       url: siteUrl,
+      email: contactEmail,
       logo: `${siteUrl}/brand/rebuild-logo.svg`,
       parentOrganization: { '@type': 'Organization', name: parentCompany },
     },

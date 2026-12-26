@@ -6,7 +6,7 @@ import { InquiryForm } from '@/components/shared/inquiry-form';
 import { PageHero } from '@/components/shared/page-hero';
 import { ServiceIndex } from '@/components/shared/service-index';
 import { StatementList } from '@/components/shared/statement-list';
-import { offices } from '@/config/contact';
+import { contactEmail, offices } from '@/config/contact';
 import { photos } from '@/config/photos';
 import { pageMetadata } from '@/config/site';
 import { getLocation, locations } from '@/features/locations/locations';
@@ -79,6 +79,9 @@ export default async function LocationPage({ params }: PageProps<'/locations/[sl
           </h2>
         </div>
         <div className="office-detail">
+          <p>
+            Email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          </p>
           <address>{office.address}</address>
           <a
             className="contact-ways-link"

@@ -15,7 +15,7 @@ Status: in the working tree. **Not committed or deployed.** Baseline: `baseline-
 | Internal links | Footer, contact, home and about offices link to the office pages |
 | Structured data | Each office `LocalBusiness` `url` now points to its page |
 | Sitemap, 404 | 14 URLs, `lastmod` on the 11 whose content changed; unknown office slugs return 404 |
-| Disclaimer | Footer now limits "illustrative" to stock photography, the film and 3D visuals |
+| Labels, email | On owner request all visible illustrative, concept, sample and photo-credit labels were removed (footer sentence included); info@rebuildgroup.net added to the footer, contact and office pages and Organization data |
 | Analytics | GA4 `generate_lead`, off until an ID is set; Search Console tag from an env variable |
 | Performance | Hero images use `preload` with high fetch priority; construction scan line and step text no longer shift the layout |
 

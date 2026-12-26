@@ -72,7 +72,7 @@ export function RenovationScene({ items }: { items: SolverItem[] }) {
             <div className="scene-layer">
               <Image
                 src="/images/scenes/room-old.jpg"
-                alt="Concept illustration of a worn living room before renovation"
+                alt="A worn living room before renovation"
                 fill
                 sizes="(max-width: 900px) 100vw, 65vw"
               />

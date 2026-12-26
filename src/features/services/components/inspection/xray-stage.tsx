@@ -205,10 +205,6 @@ export function XrayStage({ heading }: { heading: ReactNode }) {
           {showAll ? 'Back to fresh paint' : 'See behind it all'}
         </button>
       </div>
-      <p className="xray-credit">
-        Concept illustration. Defects are drawn for illustration; this is not a real project or an
-        inspected property.
-      </p>
     </div>
   );
 }

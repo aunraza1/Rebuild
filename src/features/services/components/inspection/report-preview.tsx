@@ -23,7 +23,6 @@ export function ReportPreview() {
       </div>
       {reportTabs.map((tab) => (
         <div key={tab.id} className="report-sheet" hidden={tab.id !== activeId}>
-          <p className="report-stamp">Sample · illustrative</p>
           <h3>{tab.heading}</h3>
           <ul>
             {tab.rows.map((row) => (

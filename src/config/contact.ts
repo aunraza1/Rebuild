@@ -1,4 +1,5 @@
 export const serviceArea = 'Bahria Town Karachi';
+export const contactEmail = 'info@rebuildgroup.net';
 /** Rebuild Design & Realty is a subsidiary of this company (owner decision, 2026-12-21). */
 export const parentCompany = 'NK Enterprises';
 

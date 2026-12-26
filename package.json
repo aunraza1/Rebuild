@@ -18,6 +18,7 @@
     "admin:create": "node --env-file=.env.local scripts/create-admin.ts"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^2.9.0",
     "drizzle-orm": "^0.45.4",
     "gsap": "^3.15.1",

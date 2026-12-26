@@ -29,7 +29,7 @@ const INSPECTION: Walkthrough = {
   title: ['How our team ', 'inspects', ' a property.'],
   intro: 'Scroll through a typical visit, from the first walk-through to the written report.',
   hud: 'Inspection in progress',
-  sampleLabel: 'Sample finding (illustrative)',
+  sampleLabel: 'Typical finding',
   steps: [
     {
       id: 'walk',
@@ -88,7 +88,7 @@ const RENOVATION: Walkthrough = {
   title: ['How a ', 'renovation', ' comes together.'],
   intro: 'Scroll through a typical project, from choosing finishes to the final handover.',
   hud: 'Renovation in progress',
-  sampleLabel: 'Example (illustrative)',
+  sampleLabel: 'In practice',
   steps: [
     {
       id: 'design',
@@ -147,7 +147,7 @@ const CONSTRUCTION: Walkthrough = {
   title: ['How we ', 'build', ', phase by phase.'],
   intro: 'Scroll through the main stages of a build, from drawings to a finished home.',
   hud: 'Construction in progress',
-  sampleLabel: 'Site note (illustrative)',
+  sampleLabel: 'Site note',
   steps: [
     {
       id: 'plans',
@@ -206,7 +206,7 @@ const MANAGEMENT: Walkthrough = {
   title: ['How we ', 'look after', ' your property.'],
   intro: 'Scroll through what managing a property with us looks like, month to month.',
   hud: 'Property under care',
-  sampleLabel: 'Example update (illustrative)',
+  sampleLabel: 'Typical update',
   steps: [
     {
       id: 'handover',
@@ -264,7 +264,7 @@ const FACILITY: Walkthrough = {
   title: ['How we ', 'run', ' your facility.'],
   intro: 'Scroll through how a facility contract works, from the first survey to daily upkeep.',
   hud: 'Facility check in progress',
-  sampleLabel: 'Example (illustrative)',
+  sampleLabel: 'In practice',
   steps: [
     {
       id: 'survey',

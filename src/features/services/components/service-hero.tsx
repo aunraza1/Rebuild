@@ -6,16 +6,14 @@ import type { Service } from '@/features/services/services';
 /** Full-bleed photo banner, identical on every service page. */
 export function ServiceHero({ service }: { service: Service }) {
   const photo = servicePhotos[service.slug] ?? photos.heroHouseDusk;
-  // Inspection happens inside the house, so its banner shows an interior (a concept still).
+  // Inspection happens inside the house, so its banner shows an interior.
   const backdrop =
-    service.slug === 'property-inspection'
-      ? { src: '/images/film/interior-evening.webp', note: 'Concept illustration' }
-      : { src: photo.src, note: `Photo: ${photo.credit} / Unsplash` };
+    service.slug === 'property-inspection' ? '/images/film/interior-evening.webp' : photo.src;
 
   return (
     <section className="service-hero" data-variant="cinema">
       <div className="cinema-backdrop" aria-hidden="true">
-        <Image src={backdrop.src} alt="" fill preload fetchPriority="high" sizes="100vw" />
+        <Image src={backdrop} alt="" fill preload fetchPriority="high" sizes="100vw" />
       </div>
       <div className="service-hero-inner">
         <h1>
@@ -31,7 +29,6 @@ export function ServiceHero({ service }: { service: Service }) {
           </div>
         </div>
       </div>
-      <p className="cinema-note">{backdrop.note}</p>
     </section>
   );
 }

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { offices, parentCompany } from '@/config/contact';
+import { contactEmail, offices, parentCompany } from '@/config/contact';
 import { primaryNavigation } from '@/config/navigation';
 import { services } from '@/features/services/services';
 
@@ -52,13 +52,12 @@ export function SiteFooter() {
               {office.name} <span aria-hidden="true">↗</span>
             </a>
           ))}
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
           <Link href="/contact">Contact us</Link>
         </div>
       </div>
       <small className="footer-note">
-        © Rebuild Design &amp; Realty, a subsidiary of {parentCompany}. Stock photography, the home
-        film and 3D visuals are illustrative and are not property listings or completed client
-        projects.
+        © Rebuild Design &amp; Realty, a subsidiary of {parentCompany}.
       </small>
     </footer>
   );

@@ -75,7 +75,6 @@ export function ServiceWalkthrough({ walkthrough }: { walkthrough: Walkthrough }
           <div className="insp-progress">
             <span style={{ transform: `scaleX(${(active + 1) / STEPS.length})` }} />
           </div>
-          <p className="insp-credit">Photo: {current.photo.credit} / Unsplash · illustrative</p>
         </div>
 
         <ol className="insp-steps">

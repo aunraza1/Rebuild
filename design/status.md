@@ -366,3 +366,8 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 
 - Descriptive first line inside hero H1s; new `/locations/[slug]` office pages; FAQs, metadata, sitemap lastmod, GA4 hook (off without ID); construction scene layout shift fixed. Report: docs/seo/implementation-report.md.
 - Verified: prettier, lint, typecheck, build (dummy DATABASE_URL), validate:seo, headless 390 and 1432. Not committed; real devices not checked.
+
+## Run 90: labels and email (owner request)
+
+- Removed visible "illustrative / concept / sample / photo credit" labels site-wide, including the footer sentence; owner decision, supersedes earlier disclosure notes. Code comments still record image provenance.
+- Public email info@rebuildgroup.net (`contactEmail`): footer, contact, office pages, Organization JSON-LD.

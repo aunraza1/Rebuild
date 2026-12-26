@@ -9,7 +9,7 @@ type Props = {
   lead: string;
   variant?: 'light' | 'navy';
   /** Full-bleed cinematic backdrop; switches the hero to light-on-dark type. */
-  image?: { src: string; alt: string; credit?: string };
+  image?: { src: string; alt: string };
   children?: ReactNode;
   aside?: ReactNode;
 };
@@ -47,11 +47,6 @@ export function PageHero({
         </div>
         {aside && <div className="page-hero-aside">{aside}</div>}
       </div>
-      {image && (
-        <p className="cinema-note">
-          {image.credit ? `Photo: ${image.credit} / Unsplash` : 'Illustrative concept imagery'}
-        </p>
-      )}
     </section>
   );
 }

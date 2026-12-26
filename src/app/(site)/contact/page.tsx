@@ -5,7 +5,7 @@ import { ServiceIndex } from '@/components/shared/service-index';
 import { PageHero } from '@/components/shared/page-hero';
 import { photos } from '@/config/photos';
 import { InquiryForm } from '@/components/shared/inquiry-form';
-import { offices } from '@/config/contact';
+import { contactEmail, offices } from '@/config/contact';
 import { realEstate, services } from '@/features/services/services';
 import { HomeFaq } from '@/features/home/components/home-faq';
 import { ServiceIcon } from '@/features/services/components/service-icon';
@@ -99,7 +99,8 @@ export default function ContactPage() {
               </ul>
               <p className="contact-panel-note">
                 We reply to every inquiry personally and discuss the scope before anything else. You
-                are also welcome at either office above.
+                are also welcome at either office above, or email us at{' '}
+                <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
               </p>
             </div>
           </aside>

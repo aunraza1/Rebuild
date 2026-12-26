@@ -70,7 +70,6 @@ export function StoryScenes({ titleId, title, steps }: StoryScenesProps) {
               <p className="story-chat-head">
                 <span aria-hidden="true">R</span>
                 <strong>Rebuild</strong>
-                <small>Illustrative conversation</small>
               </p>
               <ol className="story-thread">
                 {SCENES.map((scene, index) => (
