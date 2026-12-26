@@ -1,0 +1,33 @@
+.whatsapp-button {
+  position: fixed;
+  right: 14px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 6px 20px #0b143059;
+  transition: scale 0.2s ease;
+}
+.whatsapp-button:hover {
+  scale: 1.08;
+}
+.whatsapp-button:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+/* Room to scroll the last footer line clear of the button. */
+@media (max-width: 700px) {
+  .footer-note {
+    padding-bottom: 76px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-button {
+    transition: none;
+  }
+}

@@ -1,9 +1,11 @@
+import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { Suspense } from 'react';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { Analytics } from '@/components/shared/analytics';
 import { JsonLd } from '@/components/shared/json-ld';
 import { ScrollReveal } from '@/components/shared/scroll-reveal';
+import { WhatsAppButton } from '@/components/shared/whatsapp-button';
 import { contactEmail, offices, parentCompany } from '@/config/contact';
 import { organizationId, siteName, siteUrl } from '@/config/site';
 import '@/styles/inner-pages.css';
@@ -52,9 +54,11 @@ export default function SiteLayout({ children }: LayoutProps<'/'>) {
     <>
       <JsonLd data={siteData} />
       <Analytics />
+      <VercelAnalytics />
       <SiteHeader />
       {children}
       <SiteFooter />
+      <WhatsAppButton />
       <Suspense fallback={null}>
         <ScrollReveal />
       </Suspense>

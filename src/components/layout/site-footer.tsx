@@ -20,7 +20,7 @@ export function SiteFooter() {
             in Karachi, with offices in Bahria Town and DHA.
           </p>
           <p className="footer-parent">
-            A subsidiary of <strong>{parentCompany}</strong>
+            Powered by <strong>{parentCompany}</strong>
           </p>
         </div>
         <nav aria-label="Footer services" className="footer-col">
@@ -57,7 +57,7 @@ export function SiteFooter() {
         </div>
       </div>
       <small className="footer-note">
-        © Rebuild Design &amp; Realty, a subsidiary of {parentCompany}.
+        © Rebuild Design &amp; Realty. Powered by {parentCompany}.
       </small>
     </footer>
   );

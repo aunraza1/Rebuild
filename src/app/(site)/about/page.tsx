@@ -14,7 +14,7 @@ import { pageMetadata, siteName } from '@/config/site';
 
 export const metadata: Metadata = pageMetadata({
   title: 'About Us',
-  description: `Rebuild Design & Realty, a subsidiary of ${parentCompany}. Our team, how we work, sectors served and offices in Bahria Town and DHA Karachi.`,
+  description: `Rebuild Design & Realty, powered by ${parentCompany}. Our team, how we work, sectors served and offices in Bahria Town and DHA Karachi.`,
   path: '/about',
 });
 
@@ -73,7 +73,7 @@ export default function AboutPage() {
             <span className="accent">Built around your life.</span>
           </>
         }
-        lead={`Rebuild Design & Realty brings inspection, renovation, construction, property management, facility management and real estate together for homeowners, tenants and overseas owners in ${serviceArea}. A subsidiary of ${parentCompany}.`}
+        lead={`Rebuild Design & Realty brings inspection, renovation, construction, property management, facility management and real estate together for homeowners, tenants and overseas owners in ${serviceArea}. Powered by ${parentCompany}.`}
       />
       <section className="band about-story" aria-labelledby="story-title">
         <div className="about-story-layout">
@@ -95,7 +95,7 @@ export default function AboutPage() {
               starting again with someone new.
             </p>
             <p className="about-parent">
-              Rebuild Design &amp; Realty is a subsidiary of <strong>{parentCompany}</strong>.
+              Rebuild Design &amp; Realty is powered by <strong>{parentCompany}</strong>.
             </p>
             <dl className="about-facts">
               <div>

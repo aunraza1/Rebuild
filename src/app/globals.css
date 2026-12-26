@@ -3530,7 +3530,7 @@ body:has(.service-hero) .nav:not([data-scrolled]) .nav-cta {
   line-height: 1.65;
 }
 
-/* Parent company: "a subsidiary of NK Enterprises". */
+/* Parent company: "powered by NK Enterprises". */
 .footer-parent {
   margin-top: 14px !important;
   color: var(--on-navy);

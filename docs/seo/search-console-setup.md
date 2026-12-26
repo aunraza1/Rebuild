@@ -29,7 +29,7 @@ Indexing also depends on outside signals: claim both Google Business Profiles wi
 | `property_inquiry` | any other inquiry form |
 | `property_listing` | `/list-your-property` |
 
-No form values are sent. The site has no WhatsApp or phone links, so there is nothing to track for them.
+No form values are sent. The floating WhatsApp button sends `whatsapp_click`; mark it as a key event too. There are no phone links.
 
 Decide before enabling: whether you need a privacy page and consent notice. The site has neither.
 
@@ -42,3 +42,7 @@ Decide before enabling: whether you need a privacy page and consent notice. The 
 - Add real photos of the office exterior, signage, interior and team. None of these exist on the site yet.
 - Ask real clients for reviews; offer nothing in return.
 - More detail: `local-seo-checklist.md`.
+
+## 5. Vercel Web Analytics
+
+`@vercel/analytics` is installed and loads on public pages only, not `/admin`. Enable Web Analytics for the project in the Vercel dashboard, then deploy. Page views work on every plan; the `generate_lead` custom event appears only on paid plans.

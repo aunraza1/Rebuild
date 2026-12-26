@@ -371,3 +371,15 @@ User rejected the photo-only home ("site bekar lag rahi hai") and asked to keep 
 
 - Removed visible "illustrative / concept / sample / photo credit" labels site-wide, including the footer sentence; owner decision, supersedes earlier disclosure notes. Code comments still record image provenance.
 - Public email info@rebuildgroup.net (`contactEmail`): footer, contact, office pages, Organization JSON-LD.
+
+## Run 91: Vercel Web Analytics (owner request)
+
+- Added @vercel/analytics 2.0.1; public pages only; lead forms also call `track`. Verified build and script injection; data not verifiable until deployed with Web Analytics enabled.
+
+## Run 92: WhatsApp button (owner request)
+
+- Floating icon on public pages, number only in the wa.me link; click event tracked. CLAUDE.md rule updated with the exception.
+
+## Run 93: wording (owner request)
+
+- Public copy says "Powered by NK Enterprises" instead of "subsidiary of". Structured data parentOrganization unchanged.

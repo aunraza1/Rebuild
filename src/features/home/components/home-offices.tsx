@@ -11,7 +11,7 @@ export function HomeOffices() {
         <h2 id="home-offices-title">
           Two offices, <span className="accent">both in Karachi.</span>
         </h2>
-        <p>Rebuild Design &amp; Realty is a subsidiary of {parentCompany}.</p>
+        <p>Rebuild Design &amp; Realty is powered by {parentCompany}.</p>
       </div>
       <ul className="contact-ways-grid">
         {offices.map((office) => (
